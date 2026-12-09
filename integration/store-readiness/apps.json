@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "catalog_source": "riccardopinato/App-Factory-Core",
+  "catalog_candidate_sha": "f88c9c6492b0b15ea976561f2156c9082da7cc06",
+  "snapshot_date": "2026-12-09",
+  "apps": [
+    {
+      "name": "Battery Guard",
+      "repository": "riccardopinato/Battery_Guard",
+      "source_sha": "86666e9678ecd2765283d263f05b0190b3b9afb1",
+      "manifest": "snapshots/Battery_Guard_manifest.json",
+      "manifest_blob_sha": "2f290c0d23b64555c0f1b1cef746d2f1e21daa56",
+      "known_external_blockers": [
+        "Produzione: verifica firma e certificato",
+        "Play Billing: backend acquisti e revoche",
+        "Test fisici Samsung e Xiaomi/Redmi",
+        "Play Internal Testing e dichiarazioni FGS",
+        "Privacy pubblica, Data Safety, Ads/UMP"
+      ]
+    },
+    {
+      "name": "Android Omni Cleaner",
+      "repository": "riccardopinato/Android-Omni-Cleaner",
+      "source_sha": "59bbe00dd50e03b589b3826d545c1cd5fb3d5aae",
+      "manifest": "snapshots/Android_Omni_Cleaner_manifest.json",
+      "manifest_blob_sha": "476a1a49bcba008dcf23810a5d8325988c111c26",
+      "known_external_blockers": []
+    },
+    {
+      "name": "Anna's Diary",
+      "repository": "riccardopinato/Agenda-per-Anna",
+      "source_sha": null,
+      "manifest": null,
+      "manifest_blob_sha": null,
+      "known_external_blockers": []
+    },
+    {
+      "name": "Art Drift",
+      "repository": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
+      "source_sha": null,
+      "manifest": null,
+      "manifest_blob_sha": null,
+      "known_external_blockers": []
+    },
+    {
+      "name": "World Days",
+      "repository": "riccardopinato/World-Days",
+      "source_sha": null,
+      "manifest": null,
+      "manifest_blob_sha": null,
+      "known_external_blockers": []
+    },
+    {
+      "name": "Cooking Anime",
+      "repository": "riccardopinato/In-Cucina-con-gli-Anime",
+      "source_sha": null,
+      "manifest": null,
+      "manifest_blob_sha": null,
+      "known_external_blockers": []
+    },
+    {
+      "name": "TrailPath",
+      "repository": "riccardopinato/TrailPath",
+      "source_sha": null,
+      "manifest": null,
+      "manifest_blob_sha": null,
+      "known_external_blockers": []
+    }
+  ]
+}
