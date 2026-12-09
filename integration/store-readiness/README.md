@@ -22,3 +22,7 @@ Repo `riccardopinato/Battery_Guard`, source `86666e9678ecd2765283d263f05b0190b3b
 
 ## Espansione
 Rotate 180°, Send to PC e TasteAI sono inclusi con manifest esatti e stati dichiarati non promossi a PASS.\n\nIl lotto 09/12/2026 ha aggiunto Anna's Diary, Art Drift, World Days, Cooking Anime e TrailPath (manifest esatto sul main di ciascuna app). Inventario: **10/10 con snapshot**, nessun PASS indipendente, tutte le app NOT_STORE_READY. Send to PC usa il nuovo SHA postmerge della PR #72, con la v1.28.4 limitata al ramo signed-QA. I source SHA non sono una certificazione device/Store; World Days mantiene il blocco pubblicazione imposto dal proprietario. Ogni aggiornamento futuro dello stato richiede una nuova acquisizione esplicita e rigenerazione del report, non avviene in tempo reale.
+
+## Fascicoli di preparazione Play Console
+
+Vedi [Store Operations](STORE_OPERATIONS.md) per generare dieci handoff distinti con obblighi di codice, QA fisica e completamento manuale di Play Console. Il generatore è advisory, non firma né pubblica alcun AAB.
