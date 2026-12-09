@@ -397,6 +397,7 @@ jobs:
           python scripts/ecosystem_core_contract.py --self-test
           python scripts/cross_app_verification.py --self-test
           python scripts/release_assurance.py --self-test
+          python -m unittest discover -s tests/store_readiness -v
           python scripts/simulated_human_qa.py --self-test
           python scripts/studio_simulated_human.py
           python scripts/design_system_advisor.py --self-test
