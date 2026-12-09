@@ -94,14 +94,33 @@ def project(app: dict, base: Path, controls: list) -> dict:
         summary["verdict"] = "INVALID_SOURCE"
         summary["blockers"].append("Release Kit v1 identity or shape mismatch")
         return summary
+    # A malformed per-app manifest is isolated instead of aborting the dashboard.
+    # A declarative PASS is not trusted proof; reject malformed gate structures.
+    mapped_gate_names = {
+        row["manifest_gate"] for row in controls if row.get("manifest_gate")
+    }
+    for gate_name in sorted(mapped_gate_names):
+        gate = gates.get(gate_name)
+        if not isinstance(gate, dict):
+            summary["verdict"] = "INVALID_SOURCE"
+            summary["blockers"].append(f"Release Kit gate {gate_name}: missing/malformed object")
+            return summary
+        declared = gate.get("status")
+        if not isinstance(declared, str) or declared not in VALID:
+            summary["verdict"] = "INVALID_SOURCE"
+            summary["blockers"].append(f"Release Kit gate {gate_name}: invalid status")
+            return summary
+    for gate_name, gate in gates.items():
+        if not isinstance(gate, dict) or not isinstance(gate.get("status"), str) or gate["status"] not in VALID:
+            summary["verdict"] = "INVALID_SOURCE"
+            summary["blockers"].append(f"Release Kit gate {gate_name}: malformed value")
+            return summary
+
     summary["package_id"] = identity.get("application_id")
     for item in controls:
         gate_name = item.get("manifest_gate")
-        gate = gates.get(gate_name, {}) if gate_name else {}
+        gate = gates[gate_name] if gate_name else {}
         declared = gate.get("status", "NOT_VERIFIED")
-        if declared not in VALID:
-            declared = "NOT_VERIFIED"
-            summary["blockers"].append(f"{gate_name}: invalid declared status")
         # A self-declared PASS is not trusted proof. Fail-closed by default.
         status = declared if declared in {"FAIL", "BLOCKED", "NOT_APPLICABLE"} else "NOT_VERIFIED"
         row = {
