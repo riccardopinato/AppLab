@@ -3,10 +3,10 @@
   "sources": [
     {
       "branch": "main",
-      "commit_date": "2026-12-03T23:27:44Z",
+      "commit_date": "2026-12-09T08:08:31Z",
       "purpose": "Master, Golden e policy",
       "repository": "riccardopinato/App-Factory-Core",
-      "sha": "814302aedbe1c2de8b7890b7a901ecb7211ef47e"
+      "sha": "24971bfc4913d4d9be399c138185fb089e30c970"
     },
     {
       "branch": "main",
