@@ -21,7 +21,7 @@
     "account_deletion": null
   },
   "documents": {
-    "privacy_in_app": null,
+    "privacy_in_app": "lib/src/screens/backup_settings.dart",
     "data_inventory": "docs/PLAY_STORE_DATA_SAFETY.md",
     "release_checklist": "docs/V100_E_DISTRIBUTION_STORE_READINESS.md",
     "store_listing": "docs/PLAY_STORE_LISTING.md"
