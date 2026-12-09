@@ -28,7 +28,7 @@ class StoreOperationsTests(unittest.TestCase):
         self.assertGreater(len(by_repo["riccardopinato/Send-to-pc"]["tasks"]["device"]), 2)
         self.assertTrue(any("app-ads.txt" in item for item in
                             by_repo["riccardopinato/Send-to-pc"]["tasks"]["owner"]))
-        self.assertTrue(any("cancellazione" in item for item in
+        self.assertTrue(any("eliminazione" in item for item in
                             by_repo["riccardopinato/Agenda-per-Anna"]["tasks"]["engineering"]))
         self.assertFalse(any("app-ads.txt" in item for item in
                              by_repo["riccardopinato/ArtDrift-Infinite-Art-Gallery"]["tasks"]["owner"]))
@@ -51,6 +51,7 @@ class StoreOperationsTests(unittest.TestCase):
                 "integration/store-readiness/apps.json",
                 "frontend/public/store-readiness/reports.json",
                 "integration/store-readiness/snapshots/Send_to_PC_manifest.json",
+                "integration/store-readiness/catalog_snapshot.json",
             ]:
                 (fake / path).write_bytes((ROOT / path).read_bytes())
             inv_file = fake / "integration/store-readiness/apps.json"
@@ -64,6 +65,14 @@ class StoreOperationsTests(unittest.TestCase):
             tampered = fake / "integration/store-readiness/snapshots/Send_to_PC_manifest.json"
             tampered.write_bytes(source.read_bytes() + b" ")
             with self.assertRaisesRegex(ops.HandoffError, "Snapshot integrity"):
+                ops.build(fake)
+            # Restoring the manifest must not let duplicated/invented control rows pass.
+            tampered.write_bytes(source.read_bytes())
+            altered_report = json.loads(report_file.read_text())
+            controls = altered_report["apps"][0]["controls"]
+            altered_report["apps"][0]["controls"] = [dict(controls[0]) for _ in range(100)]
+            report_file.write_text(json.dumps(altered_report))
+            with self.assertRaisesRegex(ops.HandoffError, "Control catalog mapping drift"):
                 ops.build(fake)
 
     def test_missing_or_untrusted_report_is_rejected(self):

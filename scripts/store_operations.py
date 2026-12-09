@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import sys
 
-from store_readiness import git_blob_sha
+from store_readiness import git_blob_sha, validate_catalog
 
 SHA = re.compile(r"^[0-9a-f]{40}$")
 VALID = {"PASS", "FAIL", "BLOCKED", "NOT_VERIFIED", "NOT_APPLICABLE"}
@@ -70,6 +70,17 @@ def build(root: Path) -> dict:
             or projection.get("authority") != "ADVISORY_ONLY"
             or projection.get("release_authority") != "NONE"):
         raise HandoffError("Invalid source inventory or advisory report")
+    catalog_path = directory / "catalog_snapshot.json"
+    if not catalog_path.is_file():
+        raise HandoffError("Missing canonical catalog snapshot")
+    catalog_raw = catalog_path.read_bytes()
+    if (git_blob_sha(catalog_raw) != inventory.get("catalog_blob_sha")
+            or projection.get("catalog_blob_sha") != inventory.get("catalog_blob_sha")):
+        raise HandoffError("Catalog snapshot/source pin mismatch")
+    controls = validate_catalog(json.loads(catalog_raw))
+    mapped_gates = {c.get("manifest_gate") for c in controls if c.get("manifest_gate")}
+    if mapped_gates != set(GATE_ACTIONS):
+        raise HandoffError("Catalog Release Kit mapping drift")
     if len({a.get("repository") for a in records}) != len(records):
         raise HandoffError("Duplicate repo in source inventory")
     by_repo = {a["repository"]: a for a in checks}
@@ -106,6 +117,29 @@ def build(root: Path) -> dict:
                 or report.get("counts", {}).get("PASS", 0) != 0
                 or any(c.get("independently_verified") is not False for c in report["controls"])):
             raise HandoffError("Untrusted/mismatched report: " + repo)
+        gates_from_source = {k: v.get("status") for k, v in gates.items()}
+        if report.get("gates") != gates_from_source:
+            raise HandoffError("Gate projection differs from source: " + repo)
+        actual = report["controls"]
+        if ([ (x.get("id"), x.get("group"), x.get("title"), x.get("manifest_gate"))
+              for x in actual ] !=
+            [ (x["id"], x["group"], x["title"], x.get("manifest_gate"))
+              for x in controls ]):
+            raise HandoffError("Control catalog mapping drift: " + repo)
+        if len({x["id"] for x in actual}) != 100:
+            raise HandoffError("Repeated or missing control ID: " + repo)
+        counts = {s: sum(c.get("status") == s for c in actual) for s in VALID}
+        if report.get("counts") != counts:
+            raise HandoffError("Report status counts drift: " + repo)
+        for control in actual:
+            gate = control["manifest_gate"]
+            claimed = gates_from_source[gate] if gate else None
+            expected = (claimed if claimed in {"FAIL", "BLOCKED", "NOT_APPLICABLE"}
+                        else "NOT_VERIFIED")
+            if (control.get("declared_status") != claimed
+                    or control.get("status") != expected
+                    or control.get("independently_verified") is not False):
+                raise HandoffError("Untrusted control state: " + repo)
         tasks = {"engineering": ["Verificare targetSdk >= 36 per nuove app e aggiornamenti Android smartphone da agosto 2026; controllare merged manifest e requisiti Play correnti."], "device": list(COMMON_DEVICE), "owner": list(OWNER_CHOICES)}
         gate_states = {}
         for gate, (actor, description) in GATE_ACTIONS.items():
@@ -129,7 +163,12 @@ def build(root: Path) -> dict:
         block = app.get("known_external_blockers", [])
         if not isinstance(block, list) or any(not isinstance(x, str) for x in block):
             raise HandoffError("Invalid external blockers: " + repo)
-        hold = repo == "riccardopinato/World-Days" and any("Sospensione pubblicazione" in x for x in block)
+        # Explicit owner-controlled release hold: never infer authorization from a free-text note.
+        hold = app.get("release_hold", False)
+        if type(hold) is not bool:
+            raise HandoffError("Release hold must be Boolean: " + repo)
+        if repo == "riccardopinato/World-Days" and hold is not True:
+            raise HandoffError("World Days release HOLD must be explicitly preserved")
         links = manifest.get("links", {})
         output.append({
             "name": name, "repository": repo, "package_id": manifest["app"].get("application_id"),

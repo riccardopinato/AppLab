@@ -60,7 +60,8 @@
         "Sospensione pubblicazione/Android signing e test fisici per decisione proprietario",
         "Verifica locale widget/notifiche e dati editoriali",
         "UMP/AdMob, Billing e Data Safety in futuro"
-      ]
+      ],
+      "release_hold": true
     },
     {
       "name": "Cooking Anime",
