@@ -1,39 +1,41 @@
 # Portafoglio Google Play — tutte le app App Factory (09/12/2026)
 
-**Ambito:** 45 repository GitHub del titolare, 31 progetti di app o prototipi installabili in futuro, 14 repository di infrastruttura/riferimento esclusi dalla burocrazia Play. Fonte: ricognizione diretta `riccardopinato` e PDF «Checklist burocratica Google Play Store — App Factory», 09/12/2026.
+**Ambito:** 45 repository accessibili, 31 app/prototipi potenzialmente distribuibili, 14 repository infrastrutturali o di riferimento. Origine: ricognizione GitHub e PDF «Checklist burocratica Google Play Store — App Factory», 09/12/2026.
 
-**Importante:** questo inventario **NON sostituisce** la dashboard dettagliata Release Kit delle 10 app esistenti, i 100 controlli/app né la CI. `apps.json` è *source-only*: nessuna app è dichiarata Store Ready e nessun provider Play è stato interpellato.
+**Confine di autorità:** `apps.json` è un inventario **SOURCE_ONLY_ADVISORY**. Nessuna certificazione Play, firma, prova fisica, attestazione GDPR o autorizzazione di release è deducibile da un manifest o dal CI verde. La dashboard dei 100 controlli resta distinta e contiene solo gli snapshot immutabili in `integration/store-readiness/apps.json`.
 
-| Coorte | Quantità | Significato |
+| Coorte osservata il 09/12/2026 | N | Stato esatto |
 |---|---:|---|
-| Release Kit già su main | 10 | Inventario stabile pre-esistente; non certificazione Play |
-| Release Kit nuovo via PR | 16 | Android applicationId identificato, PR in corso, 14 gate senza PASS, CI pinned |
-| Staging di sviluppo via PR | 5 | Pacchetto Android non verificabile o progetto web/design; niente manifest v1 inventato |
-| Infra/donor/riferimenti | 14 | Non sono singole app Android da caricare su Play |
+| Release Kit storico già nel registro AppLab | 10 | `ON_MAIN_DECLARATION` — attuale cohort dei 100 controlli; non certificato |
+| Nuovo Release Kit **già mergiato** su main | 8 | `MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT` — SHA main e blob manifest verificati, **non ancora acquisito** nei 100 controlli |
+| Nuovo Release Kit ancora in PR | 8 | `OPEN_PR_NOT_ON_MAIN` — non su main |
+| Progetti non ancora rilasciabili, staging **già mergiato** | 1 | `STAGING_ON_MAIN` — niente identità Android verificata |
+| Progetti non rilasciabili, staging ancora in PR | 4 | `STAGING_PR_NOT_ON_MAIN` — niente manifest v1 inventato |
+| Infrastruttura / donor / referenze | 14 | Fuori dal conteggio delle app Play |
 
-## Due P0 trasversali
+**Tracciabilità:** ogni riga applicativa conserva lo SHA `main` osservato. Per le 8 integrazioni nuove già su main conserva anche `manifest_blob_sha` e la PR storica marcata `MERGED`. Non usare lo SHA della PR come SHA di main. `proposal_pr_state` è una fotografia GitHub, non una verifica live né una certificazione.
 
-1. **FrameLab:** `app-fotografia` e `FrameLab-Google-AI-Studio` condividono `com.framelab.framelab`. Stabilire la source of truth di distribuzione; non cambiare identificativi o firme senza piano di aggiornamento. Entrambe le PR adottano un inventario, non certificano la doppia pubblicazione.
-2. **CamperBoss:** targetSdk del main rilevato 35; la nuova PR #34 propone 36 con build/QA da verificare. Non attribuire API 36 al main fino al merge.
+## Package Android generati e cinque PR di Release Kit aggiuntive
 
-**World Days:** `release_hold=true` obbligatorio per tutto il portafoglio. Nessuna firma, APK, test fisico o Play può riprendere per semplice generazione di questa tabella.
+Wonderlog, Notes Ecosistema, GalleryDrift, Adaptive Landscape e Corpo Umano hanno identità Android deterministiche tramite Gradle/Flutter e workflow di generazione: non è corretto ignorarle solo perché l'Android tree non è persistito. Le PR sono **proposte**, non prove di AAB firmato o QA fisica. Nuovo percorso:
+- Wonderlog `com.aistudio.wanderlogmemories.pqrzmx` — conservare la compatibilità legacy Room/Drift e la firma;
+- Notes Ecosistema `it.notes.ecosystem.lymlyc` — verifica Flutter e patch del package;
+- GalleryDrift `com.riccardopinato.gallerydrift` — distinguere foto private e contenuti artistici;
+- Adaptive Landscape `it.riccardopinato.adaptive_landscape` — bootstrap Flutter deterministico;
+- Corpo Umano `com.riccardopinato.edu_01` — org e project_name fissi nel workflow.
 
-## Flusso di riallineamento
+## Rischi P0 da non eliminare
 
-- Dopo la CI/review delle PR, confermare i merge e aggiornare `source_main_sha`, `release_kit`, `proposal_pr` (conservare PR nei riferimenti di audit).
-- Per un'app con manifest Release Kit su main, acquisire Git blob SHA e usare il processo immutabile AppLab prima di aggiungerla all'analisi dei 100 controlli; **non ampliare silenziosamente** i conteggi della dashboard esistente.
-- Dove mancano package/Android source, lasciare il progetto in STAGING finché esiste una vera candidata.
-- Mantenere account merchant/trader/fiscalità/contatti come decisioni del titolare; non inventare policy GDPR, certificazioni o attività Play Console.
-- Eseguire `python3 scripts/check_play_portfolio.py` e i test in `tests/store_readiness` dopo ogni modifica.
+1. **FrameLab:** `app-fotografia` e `FrameLab-Google-AI-Studio` utilizzano entrambi `com.framelab.framelab`. Pur avendo ora il Release Kit su main, la collisione di identità resta: scegliere il consumer di distribuzione senza cambiare arbitrariamente package o signing.
+2. **CamperBoss:** targetSdk 35 sul main osservato; la PR #34 propone 36. Il manifest burocratico e l'upgrade non valgono finché non risultano su main, con CI e collaudo pertinente.
+3. **World Days:** `release_hold=true` vincolante. Il lavoro documentale non autorizza firma, pubblicazione o attivazione commerciale.
 
-## Correzione del censimento dopo ispezione degli script Android
+## Ordine corretto dei passaggi
 
-La prima classificazione STAGING di **Wonderlog**, **Notes Ecosistema**, **GalleryDrift**, **Adaptive Landscape** e **Corpo Umano** era eccessivamente prudente: il manifest Gradle è generato in CI ma il package è esplicitamente fissato da script e procedure. Le rispettive PR sono state promosse a **Release Kit v1 con 14 gate senza PASS**, mantenendo separato il rilascio Play.
+1. Verificare le 8 PR Android ancora aperte e 4 di staging mediante CI/review/exact-head, conservando i blocchi effettivi.
+2. Per le 8 app col nuovo manifest su main, leggere i byte da quel `source_main_sha`, controllare il `manifest_blob_sha` e prepararne gli snapshot immutabili senza falsi PASS. **Questa PR non amplia la dashboard storica né ne dichiara completata l'acquisizione.**
+3. Soltanto dopo, estendere esplicitamente `integration/store-readiness/apps.json`, `reports.json`, i test e `store_operations.py` con i nuovi manifest. Non cambiare in modo tacito `10` in `18` negli indicatori e non confondere un'integrazione di schema con prove Play.
+4. App prive di source Android distribuibile rimangono in staging, senza ID, URL Privacy, Ads, acquisti, certificazioni o chiavi inventate.
+5. Il titolare mantiene le decisioni fiscali, identità merchant/trader, fasce di età, contatti e invii Play Console. Verificare le policy ufficiali correnti prima di un invio.
 
-- Wonderlog: `com.aistudio.wanderlogmemories.pqrzmx`; **preservare identità legacy** per upgrade Room→Drift e firme.
-- Notes Ecosistema: `it.notes.ecosystem.lymlyc`; CI Flutter con patch package protetta.
-- GalleryDrift: `com.riccardopinato.gallerydrift`; workflow Flutter e documentazione firma.
-- Adaptive Landscape: `it.riccardopinato.adaptive_landscape`; bootstrap Flutter deterministico.
-- Corpo Umano: `com.riccardopinato.edu_01`; Android generato da workflow con org/project name fissi.
-
-Dopo la revisione le coorti sono **10 su main + 16 PR Release Kit + 5 PR STAGING + 14 esclusioni**. Le PR non sono contate integrate finché non risultano realmente merged.
+Controllo: `python3 scripts/check_play_portfolio.py`, poi `python3 -m unittest discover -s tests/store_readiness -v`. **Nessuna spunta è prova indipendente**.

@@ -177,14 +177,15 @@
       "release_hold": false,
       "owner_blockers": [
         "PR migrates targetSdk 35->36; requires CI and device QA"
-      ]
+      ],
+      "proposal_pr_state": "OPEN"
     },
     {
       "name": "FrameLab (app-fotografia)",
       "repository": "riccardopinato/app-fotografia",
-      "source_main_sha": "d310ab4e549f4c9cdb6f081e902cba3e469635e9",
+      "source_main_sha": "a732bfb1ea540127638d7b267e4ff18184df3ab8",
       "proposal_pr": 20,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "com.framelab.framelab",
       "store_certified": false,
@@ -192,14 +193,16 @@
       "release_hold": false,
       "owner_blockers": [
         "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
-      ]
+      ],
+      "manifest_blob_sha": "f6951039b5f3cc2d2e4d337ffa5087e672a30489",
+      "proposal_pr_state": "MERGED"
     },
     {
       "name": "FrameLab (Google AI Studio)",
       "repository": "riccardopinato/FrameLab-Google-AI-Studio",
-      "source_main_sha": "5ce96a6f312acb57b6b1f1e2dc3727eae3f7a209",
+      "source_main_sha": "440a643def7858e609a9b20747bada10908f00ba",
       "proposal_pr": 11,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "com.framelab.framelab",
       "store_certified": false,
@@ -207,20 +210,24 @@
       "release_hold": false,
       "owner_blockers": [
         "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
-      ]
+      ],
+      "manifest_blob_sha": "696f35d14d074cbd3b3ada2b8831063d3d6cf9a3",
+      "proposal_pr_state": "MERGED"
     },
     {
       "name": "PDF Unifier",
       "repository": "riccardopinato/PDF-Unifier",
-      "source_main_sha": "03acc73ad8122a8aac4ee1c728f9875791bb4c49",
+      "source_main_sha": "dd3bf82a6365780199f17af0a7ee4eafcb4569aa",
       "proposal_pr": 4,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "com.aistudio.pdfunifier.bkmwzq",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
-      "owner_blockers": []
+      "owner_blockers": [],
+      "manifest_blob_sha": "b3c6d369206332593d7593798e0b0fc722994681",
+      "proposal_pr_state": "MERGED"
     },
     {
       "name": "Notification Control",
@@ -233,46 +240,53 @@
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
-      "owner_blockers": []
+      "owner_blockers": [],
+      "proposal_pr_state": "OPEN"
     },
     {
       "name": "Tabletop Motion Alarm",
       "repository": "riccardopinato/Tabletop-Motion-Alarm",
-      "source_main_sha": "04bb247a736289eb85de7506ae7abdd315a72a7b",
+      "source_main_sha": "425af4a2da8e9475b38f1c7935a4d4f7311ba6f6",
       "proposal_pr": 11,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "com.riccardopinato.tabletopalarm",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
-      "owner_blockers": []
+      "owner_blockers": [],
+      "manifest_blob_sha": "e29c1cbe439b61ffe9b3aed75cf93be1169b2290",
+      "proposal_pr_state": "MERGED"
     },
     {
       "name": "FocuSense",
       "repository": "riccardopinato/FocuSense",
-      "source_main_sha": "99cce9e78963238854e3bbf4fb9c3f6e5e79d6ed",
+      "source_main_sha": "8ac0b00f480572eea05e2b217b56990697513f6c",
       "proposal_pr": 9,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "com.utilitylab.focussense",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
-      "owner_blockers": []
+      "owner_blockers": [],
+      "manifest_blob_sha": "86278ddf57d7892b7312a097fa969525f3049dc7",
+      "proposal_pr_state": "MERGED"
     },
     {
       "name": "Pockara / Pocket Guard",
       "repository": "riccardopinato/Pocket-Guard",
-      "source_main_sha": "fbe2dbdabe4f6b7c90c12c906b8a48d41dbef6fd",
+      "source_main_sha": "c0a773116295f98846a84d6da10ef570d19a969d",
       "proposal_pr": 11,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "com.riccardopinato.pocketguard",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
-      "owner_blockers": []
+      "owner_blockers": [],
+      "manifest_blob_sha": "8534d907183416527f5c380ec3b3db38b6923804",
+      "proposal_pr_state": "MERGED"
     },
     {
       "name": "Phone Guard",
@@ -285,33 +299,38 @@
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
-      "owner_blockers": []
+      "owner_blockers": [],
+      "proposal_pr_state": "OPEN"
     },
     {
       "name": "CashMate AI",
       "repository": "riccardopinato/CashMateAI",
-      "source_main_sha": "14035dbfd630d860da83adad08ba216cbcb31b7c",
+      "source_main_sha": "a0c9ee1740d32e80f9a7d895cfaa5bf259aa4019",
       "proposal_pr": 6,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "com.aistudio.cashmate.aqzwlx",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
-      "owner_blockers": []
+      "owner_blockers": [],
+      "manifest_blob_sha": "57b8263e571ae600a9aa4e91ca24f849dccfb229",
+      "proposal_pr_state": "MERGED"
     },
     {
       "name": "GenitoriAI / ParentsAI",
       "repository": "riccardopinato/ParentsAI",
-      "source_main_sha": "283ba90bb337b36bfb3487f63a32022acf266894",
+      "source_main_sha": "ac01f55ceee050481abcd8d9db740157814e081d",
       "proposal_pr": 3,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "com.aistudio.genitoriai.vpxmbq",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
-      "owner_blockers": []
+      "owner_blockers": [],
+      "manifest_blob_sha": "303fa2ae03d1d6ffe36bda4d4009220590c94065",
+      "proposal_pr_state": "MERGED"
     },
     {
       "name": "Corpo Umano",
@@ -326,7 +345,8 @@
       "release_hold": false,
       "owner_blockers": [
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
-      ]
+      ],
+      "proposal_pr_state": "OPEN"
     },
     {
       "name": "Notes Ecosistema",
@@ -341,7 +361,8 @@
       "release_hold": false,
       "owner_blockers": [
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
-      ]
+      ],
+      "proposal_pr_state": "OPEN"
     },
     {
       "name": "Wonderlog",
@@ -356,7 +377,8 @@
       "release_hold": false,
       "owner_blockers": [
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
-      ]
+      ],
+      "proposal_pr_state": "OPEN"
     },
     {
       "name": "Adaptive Landscape / Deskland",
@@ -371,7 +393,8 @@
       "release_hold": false,
       "owner_blockers": [
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
-      ]
+      ],
+      "proposal_pr_state": "OPEN"
     },
     {
       "name": "GalleryDrift",
@@ -386,14 +409,15 @@
       "release_hold": false,
       "owner_blockers": [
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
-      ]
+      ],
+      "proposal_pr_state": "OPEN"
     },
     {
       "name": "Neon Arcade Runner",
       "repository": "riccardopinato/Neon-arcade-runner",
-      "source_main_sha": "53cfae4b6cca45ce0e3b9d5c74a483a16329f374",
+      "source_main_sha": "083d3990d93e9f68b83545667fe5fa98d288307d",
       "proposal_pr": 7,
-      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "release_kit": "STAGING_ON_MAIN",
       "platform_stage": "WEB_CAPACITOR_ANDROID_BRIDGE_MISSING",
       "application_id": null,
       "store_certified": false,
@@ -401,7 +425,8 @@
       "release_hold": false,
       "owner_blockers": [
         "No verified releasable Android applicationId for current active source"
-      ]
+      ],
+      "proposal_pr_state": "MERGED"
     },
     {
       "name": "Cozy Game",
@@ -416,7 +441,8 @@
       "release_hold": false,
       "owner_blockers": [
         "No verified releasable Android applicationId for current active source"
-      ]
+      ],
+      "proposal_pr_state": "OPEN"
     },
     {
       "name": "MagnetoMetalli",
@@ -431,7 +457,8 @@
       "release_hold": false,
       "owner_blockers": [
         "No verified releasable Android applicationId for current active source"
-      ]
+      ],
+      "proposal_pr_state": "OPEN"
     },
     {
       "name": "Gitiasei / Leonida Signal",
@@ -446,7 +473,8 @@
       "release_hold": false,
       "owner_blockers": [
         "No verified releasable Android applicationId for current active source"
-      ]
+      ],
+      "proposal_pr_state": "OPEN"
     },
     {
       "name": "Interview Prep Coach",
@@ -461,7 +489,8 @@
       "release_hold": false,
       "owner_blockers": [
         "No verified releasable Android applicationId for current active source"
-      ]
+      ],
+      "proposal_pr_state": "OPEN"
     }
   ],
   "excluded_repositories": [
