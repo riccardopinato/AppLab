@@ -383,6 +383,7 @@ function LiveApp() {
           <p className="eyebrow">ANDROID VERIFICATION LAB</p>
           <div className="title-row">
             <h1>AppLab</h1>
+            <a href="/store-readiness/" style={{ color: "#acbaff", fontSize: "12px" }}>Store Readiness</a>
             <span className="version">v5.3.5</span>
           </div>
           <p className="subtitle">Live Android Emulator · WebRTC · ADB · Maestro · Diagnostics</p>
@@ -728,6 +729,7 @@ function ReadOnlyApp() {
           <p className="eyebrow">READ-ONLY WEB PREVIEW</p>
           <div className="title-row">
             <h1>AppLab Studio</h1>
+            <a href="/store-readiness/" style={{ color: "#acbaff", fontSize: "12px" }}>Store Readiness</a>
             <span className="version">v5.3.5</span>
           </div>
           <p className="subtitle">

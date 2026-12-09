@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "catalog_source": "riccardopinato/App-Factory-Core",
+  "catalog_candidate_sha": "14244316b1808d9d825486905e724f81a2538c5f",
+  "snapshot_date": "2026-12-09",
+  "apps": [
+    {
+      "name": "Battery Guard",
+      "repository": "riccardopinato/Battery_Guard",
+      "source_sha": "86666e9678ecd2765283d263f05b0190b3b9afb1",
+      "manifest": "snapshots/Battery_Guard_manifest.json",
+      "manifest_blob_sha": "2f290c0d23b64555c0f1b1cef746d2f1e21daa56",
+      "known_external_blockers": [
+        "Produzione: verifica firma e certificato",
+        "Play Billing: backend acquisti e revoche",
+        "Test fisici Samsung e Xiaomi/Redmi",
+        "Play Internal Testing e dichiarazioni FGS",
+        "Privacy pubblica, Data Safety, Ads/UMP"
+      ]
+    },
+    {
+      "name": "Android Omni Cleaner",
+      "repository": "riccardopinato/Android-Omni-Cleaner",
+      "source_sha": "59bbe00dd50e03b589b3826d545c1cd5fb3d5aae",
+      "manifest": "snapshots/Android_Omni_Cleaner_manifest.json",
+      "manifest_blob_sha": "476a1a49bcba008dcf23810a5d8325988c111c26",
+      "known_external_blockers": []
+    },
+    {
+      "name": "Anna's Diary",
+      "repository": "riccardopinato/Agenda-per-Anna",
+      "source_sha": null,
+      "manifest": null,
+      "manifest_blob_sha": null,
+      "known_external_blockers": []
+    },
+    {
+      "name": "Art Drift",
+      "repository": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
+      "source_sha": null,
+      "manifest": null,
+      "manifest_blob_sha": null,
+      "known_external_blockers": []
+    },
+    {
+      "name": "World Days",
+      "repository": "riccardopinato/World-Days",
+      "source_sha": null,
+      "manifest": null,
+      "manifest_blob_sha": null,
+      "known_external_blockers": []
+    },
+    {
+      "name": "Cooking Anime",
+      "repository": "riccardopinato/In-Cucina-con-gli-Anime",
+      "source_sha": null,
+      "manifest": null,
+      "manifest_blob_sha": null,
+      "known_external_blockers": []
+    },
+    {
+      "name": "TrailPath",
+      "repository": "riccardopinato/TrailPath",
+      "source_sha": null,
+      "manifest": null,
+      "manifest_blob_sha": null,
+      "known_external_blockers": []
+    },
+    {
+      "name": "Rotate 180°",
+      "repository": "riccardopinato/180FlipCharge",
+      "source_sha": "7de721f33b3013d19c48d20ee719988f232a90c8",
+      "manifest": "snapshots/180FlipCharge_manifest.json",
+      "manifest_blob_sha": "8491d4812d96f2013e9aef6e2915645bddeff7e1",
+      "known_external_blockers": []
+    },
+    {
+      "name": "Send to PC",
+      "repository": "riccardopinato/Send-to-pc",
+      "source_sha": "eeab25b52dfe963938d02df6b424c22f77738c46",
+      "manifest": "snapshots/Send_to_PC_manifest.json",
+      "manifest_blob_sha": "3ca4598b456b4b48e385a2ea89d73262521bcc7f",
+      "known_external_blockers": []
+    },
+    {
+      "name": "TasteAI",
+      "repository": "riccardopinato/TasteAI",
+      "source_sha": "3f9cd5d7abfe477f828396ae1dd99c4450b31923",
+      "manifest": "snapshots/TasteAI_manifest.json",
+      "manifest_blob_sha": "0c6df484404ae9cdd1cd2635b81b10a45e17bc71",
+      "known_external_blockers": []
+    }
+  ],
+  "catalog_blob_sha": "8c8918b2526cb74ac9fcb0f00f140f686d83618e"
+}

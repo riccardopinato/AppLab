@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppLab · Store Readiness</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,Arial,sans-serif;background:#0b0d12;color:#ebeff7}*{box-sizing:border-box}
+body{max-width:1180px;margin:auto;padding:28px 20px}a{color:#a7b5ff}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(28px,4vw,40px);margin:7px 0}h2{font-size:17px;margin:0 0 12px}.muted{color:#9aa8bb}
+small{font-size:12px}.panel{background:#121722;border:1px solid #293247;border-radius:16px;padding:17px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{border:1px solid #30394b;border-radius:13px;padding:15px;background:#111a26}
+.card h3{margin:0 0 6px;font-size:16px}.metric{font-size:29px;font-weight:700}
+mark{background:#483623;color:#ffda90;padding:4px 8px;border-radius:9px}
+input{width:100%;padding:12px;border-radius:11px;background:#0d121d;color:#eef;border:1px solid #354157}
+details{margin-top:9px;border-top:1px solid #293247;padding-top:10px}summary{cursor:pointer;color:#a8b8d5}
+ol{padding-left:22px;max-height:300px;overflow:auto}li{margin:9px 0;line-height:1.35}
+.bad{color:#ffaaa9}.neutral{color:#eec58d}.note{font-size:13px;line-height:1.6}
+@media (max-width:600px){body{padding:18px 12px}}
+</style></head>
+<body><header><div><div class="muted">APPLAB · FACTORY RELEASE KIT</div><h1>Store Readiness</h1></div><a href="/">Torna ad AppLab</a></header>
+<p class="muted">Dashboard inventario pre-store. <strong>Non</strong> emette certificazioni e non sostituisce la Console o il collaudo fisico.</p>
+<div class="panel"><div id="stamp" class="muted">Caricamento snapshot…</div><p class="note">Una dichiarazione PASS nel manifest non equivale a prova indipendente. Le app senza manifest sono in attesa di onboarding. I dati sono uno snapshot, non uno stato live.</p><input id="filter" type="search" placeholder="Filtra applicazioni o repository" aria-label="Filtra applicazioni"></div>
+<div id="items" class="grid"></div><p class="muted note">Fonte: catalogo Store Readiness 100 in App-Factory-Core. AppLab mantiene distinta la sua autorità Release Assurance trusted.</p>
+<script>
+let records=[];
+const add=(parent,tag,text,klass)=>{const el=document.createElement(tag);el.textContent=String(text);if(klass)el.className=klass;parent.appendChild(el);return el};
+function render(){
+  const target=document.getElementById("items");target.replaceChildren();const q=document.getElementById("filter").value.toLowerCase();
+  for(const a of records.filter(x=>(x.name+" "+x.repository).toLowerCase().includes(q))){
+    const box=document.createElement("article");box.className="card";
+    add(box,"h3",a.name);add(box,"small",a.repository,"muted");
+    add(box,"p",a.verdict,a.verdict==="FAIL"||a.verdict==="INVALID_SOURCE"?"bad":"neutral");
+    const count=a.counts||{};add(box,"div",a.verdict==="ONBOARDING_PENDING"?"—":(count.PASS||0)+"/100 PASS indipendenti","metric");
+    add(box,"small",(count.NOT_VERIFIED||0)+" non verificati · "+(count.NOT_APPLICABLE||0)+" N/A dichiarati","muted");
+    if(a.source_sha)add(box,"p","SHA: "+a.source_sha.slice(0,12),"muted");
+    const d=document.createElement("details");const s=document.createElement("summary");s.textContent="Blocchi registrati";d.appendChild(s);
+    const list=document.createElement("ol");
+    for(const t of [...(a.blockers||[]),...(a.known_external_blockers||[])])add(list,"li",t);
+    if(!list.children.length)add(list,"li","Nessun dettaglio registrato; non equivale a verifica");
+    d.appendChild(list);box.appendChild(d);
+    if((a.controls||[]).length){
+      const audit=document.createElement("details");const summary=document.createElement("summary");
+      summary.textContent="Checklist completa ("+a.controls.length+" controlli)";audit.appendChild(summary);
+      const ul=document.createElement("ol");
+      for(const check of a.controls){
+        add(ul,"li",check.id+" · "+check.title+" — "+check.status+(check.declared_status==="PASS"?" (PASS solo dichiarato)":""));
+      }
+      audit.appendChild(ul);box.appendChild(audit);
+    }
+    target.appendChild(box);
+  }
+  if(!target.children.length)add(target,"p","Nessuna app corrispondente.");
+}
+fetch("./reports.json",{cache:"no-store"}).then(x=>{if(!x.ok)throw Error("Snapshot non disponibile");return x.json()}).then(data=>{
+  records=Array.isArray(data.apps)?data.apps:[];
+  document.getElementById("stamp").textContent="Snapshot "+(data.snapshot_date||"data ignota")+" · "+records.length+" app · Catalogo "+(data.catalog_id||"n/d");
+  render();
+}).catch(e=>{document.getElementById("stamp").textContent="ERRORE: "+e.message});
+document.getElementById("filter").addEventListener("input",render);
+</script></body></html>
