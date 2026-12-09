@@ -21,17 +21,20 @@ class PortfolioCensusTests(unittest.TestCase):
         def count(state):
             return sum(r["release_kit"] == state for r in rows)
         self.assertEqual(count("ON_MAIN_DECLARATION"), 10)
-        self.assertEqual(count("MAIN_MANIFEST_IN_APPLAB_SNAPSHOT"), 11)
+        self.assertEqual(count("MAIN_MANIFEST_IN_APPLAB_SNAPSHOT"), 15)
         inventory = json.loads((ROOT / "integration/store-readiness/apps.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(inventory["apps"]), 21)
+        self.assertEqual(len(inventory["apps"]), 25)
         by_repo = {r["repository"]: r for r in inventory["apps"]}
         for row in rows:
             if row["release_kit"] == "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT":
                 self.assertEqual(by_repo[row["repository"]]["source_sha"], row["source_main_sha"])
                 self.assertEqual(by_repo[row["repository"]]["manifest_blob_sha"], row["manifest_blob_sha"])
-        self.assertEqual(count("OPEN_PR_NOT_ON_MAIN"), 5)
-        self.assertEqual(count("STAGING_ON_MAIN"), 1)
-        self.assertEqual(count("STAGING_PR_NOT_ON_MAIN"), 4)
+        self.assertEqual(count("OPEN_PR_NOT_ON_MAIN"), 1)
+        self.assertEqual(count("STAGING_ON_MAIN"), 5)
+        self.assertEqual(count("STAGING_PR_NOT_ON_MAIN"), 0)
+        stages = [r for r in rows if r["release_kit"] == "STAGING_ON_MAIN"]
+        self.assertEqual(len(stages), 5)
+        self.assertTrue(all(len(r["staging_blob_sha"]) == 40 and len(r["staging_source_sha"]) == 40 and r["application_id"] is None for r in stages))
         self.assertEqual(sum(r["release_authorized"] for r in rows), 0)
         self.assertEqual(sum(r["store_certified"] for r in rows), 0)
 

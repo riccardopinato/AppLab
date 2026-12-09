@@ -1,6 +1,6 @@
 # Store Operations — fascicoli Google Play (solo preparazione)
 
-Generatore deterministico dai **21 snapshot SHA-pinned** del Release Kit presenti in AppLab.
+Generatore deterministico dai **25 snapshot SHA-pinned** del Release Kit presenti in AppLab.
 Divide il lavoro per ciascuna app in **codice/documenti**, **collaudo fisico** e
 **account/Play Console**. Le attività del titolare sono scelte/dichiarazioni,
 non passaggi delegati silenziosamente a un agente.
