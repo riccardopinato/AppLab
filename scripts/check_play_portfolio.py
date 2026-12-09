@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 P = ROOT / "integration/store-readiness/portfolio/apps.json"
 TARGETS = {
     "ON_MAIN_DECLARATION",
-    "MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT",
+    "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
     "OPEN_PR_NOT_ON_MAIN",
     "STAGING_ON_MAIN",
     "STAGING_PR_NOT_ON_MAIN",
@@ -58,7 +58,7 @@ def validate():
         if type(pr) is not int or pr <= 0:
             raise ValueError("Missing provenance PR: " + repo)
         status = row.get("proposal_pr_state")
-        if state in ("MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT", "STAGING_ON_MAIN"):
+        if state in ("MAIN_MANIFEST_IN_APPLAB_SNAPSHOT", "STAGING_ON_MAIN"):
             if status != "MERGED":
                 raise ValueError("Main state requires merged proposal: " + repo)
         elif status != "OPEN":
@@ -68,7 +68,7 @@ def validate():
                 raise ValueError("Staging cannot invent an Android identity: " + repo)
         elif not isinstance(row.get("application_id"), str) or not row["application_id"]:
             raise ValueError("Android release identity missing: " + repo)
-        if state == "MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT":
+        if state == "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT":
             if not SHA.fullmatch(row.get("manifest_blob_sha", "")):
                 raise ValueError("Merged manifest must pin Git blob identity: " + repo)
         elif row.get("manifest_blob_sha") is not None:
@@ -80,10 +80,17 @@ def validate():
     if len(framelab) != 2 or any("IDENTITY_COLLISION" not in str(r["owner_blockers"]) for r in framelab):
         raise ValueError("FrameLab duplicate package hazard must stay explicit")
     fixed = json.loads((ROOT / "integration/store-readiness/apps.json").read_text(encoding="utf-8"))
-    fixed_ids = {a["repository"] for a in fixed["apps"]}
-    declared = {r["repository"] for r in rows if r["release_kit"] == "ON_MAIN_DECLARATION"}
-    if fixed_ids != declared or len(fixed_ids) != 10:
-        raise ValueError("Existing 10-app Release Kit cohort drift")
+    by_repo = {a["repository"]: a for a in fixed["apps"]}
+    declared = {r["repository"] for r in rows
+                if r["release_kit"] in ("ON_MAIN_DECLARATION", "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT")}
+    if set(by_repo) != declared or len(by_repo) != 21:
+        raise ValueError("AppLab detailed snapshot cohort drift")
+    for row in rows:
+        if row["release_kit"] == "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT":
+            pinned = by_repo[row["repository"]]
+            if (pinned.get("source_sha") != row["source_main_sha"]
+                    or pinned.get("manifest_blob_sha") != row["manifest_blob_sha"]):
+                raise ValueError("Snapshot and portfolio immutable pin mismatch: " + row["repository"])
     return len(rows), len(excluded)
 
 

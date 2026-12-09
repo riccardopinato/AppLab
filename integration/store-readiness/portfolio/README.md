@@ -7,7 +7,7 @@
 | Coorte osservata il 09/12/2026 | N | Stato esatto |
 |---|---:|---|
 | Release Kit storico già nel registro AppLab | 10 | `ON_MAIN_DECLARATION` — attuale cohort dei 100 controlli; non certificato |
-| Nuovo Release Kit **già mergiato** su main | 11 | `MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT` — SHA main e blob manifest verificati, **non ancora acquisito** nei 100 controlli |
+| Nuovo Release Kit **acquisito in AppLab** | 11 | `MAIN_MANIFEST_IN_APPLAB_SNAPSHOT` — SHA main e blob manifest verificati, **acquisito** nel registro SHA-pinned dei 100 controlli |
 | Nuovo Release Kit ancora in PR | 5 | `OPEN_PR_NOT_ON_MAIN` — non su main |
 | Progetti non ancora rilasciabili, staging **già mergiato** | 1 | `STAGING_ON_MAIN` — niente identità Android verificata |
 | Progetti non rilasciabili, staging ancora in PR | 4 | `STAGING_PR_NOT_ON_MAIN` — niente manifest v1 inventato |
@@ -39,3 +39,7 @@ Wonderlog, Notes Ecosistema, GalleryDrift, Adaptive Landscape e Corpo Umano hann
 5. Il titolare mantiene le decisioni fiscali, identità merchant/trader, fasce di età, contatti e invii Play Console. Verificare le policy ufficiali correnti prima di un invio.
 
 Controllo: `python3 scripts/check_play_portfolio.py`, poi `python3 -m unittest discover -s tests/store_readiness -v`. **Nessuna spunta è prova indipendente**.
+
+## Acquisizione snapshot 21 app — 09/12/2026
+
+Le 11 Release Kit già su main sono ora `MAIN_MANIFEST_IN_APPLAB_SNAPSHOT`: l'inventario dettagliato conserva lo stesso `source_sha` e `manifest_blob_sha`. L'identità dei documenti non prova QA, privacy, firme, Play o status di release. Restano 5 PR Release Kit non acquisite e 5 progetti di staging. Zero certificazioni indipendenti. Il blocco World Days è invariato.

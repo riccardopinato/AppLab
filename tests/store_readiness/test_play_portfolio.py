@@ -21,7 +21,14 @@ class PortfolioCensusTests(unittest.TestCase):
         def count(state):
             return sum(r["release_kit"] == state for r in rows)
         self.assertEqual(count("ON_MAIN_DECLARATION"), 10)
-        self.assertEqual(count("MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT"), 11)
+        self.assertEqual(count("MAIN_MANIFEST_IN_APPLAB_SNAPSHOT"), 11)
+        inventory = json.loads((ROOT / "integration/store-readiness/apps.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(inventory["apps"]), 21)
+        by_repo = {r["repository"]: r for r in inventory["apps"]}
+        for row in rows:
+            if row["release_kit"] == "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT":
+                self.assertEqual(by_repo[row["repository"]]["source_sha"], row["source_main_sha"])
+                self.assertEqual(by_repo[row["repository"]]["manifest_blob_sha"], row["manifest_blob_sha"])
         self.assertEqual(count("OPEN_PR_NOT_ON_MAIN"), 5)
         self.assertEqual(count("STAGING_ON_MAIN"), 1)
         self.assertEqual(count("STAGING_PR_NOT_ON_MAIN"), 4)
@@ -43,7 +50,7 @@ class PortfolioCensusTests(unittest.TestCase):
                         row = next(r for r in rows if r["release_kit"] == "STAGING_ON_MAIN")
                         row["application_id"] = "not.a.real.release"
                     else:
-                        row = next(r for r in rows if r["release_kit"] == "MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT")
+                        row = next(r for r in rows if r["release_kit"] == "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT")
                         row.pop("manifest_blob_sha")
                     path.write_text(json.dumps(data), encoding="utf-8")
                     with self.subTest(corrupted=corrupted), self.assertRaises(ValueError):

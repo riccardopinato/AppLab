@@ -26,3 +26,9 @@ Rotate 180°, Send to PC e TasteAI sono inclusi con manifest esatti e stati dich
 ## Fascicoli di preparazione Play Console
 
 Vedi [Store Operations](STORE_OPERATIONS.md) per generare dieci handoff distinti con obblighi di codice, QA fisica e completamento manuale di Play Console. Il generatore è advisory, non firma né pubblica alcun AAB.
+
+## Seconda ondata — 11 acquisizioni source-pinned (09/12/2026)
+
+AppLab conserva ora i manifest esatti di **21 app**: i dieci storici più undici copie da commit `main` identificati per `source_sha` e `manifest_blob_sha`. `apps.json` è il registro completo, mentre `portfolio/apps.json` conserva separatamente i restanti progetti non pronti per l'inventario dettagliato. Sono **2.100 controlli**, 100 per app, senza PASS indipendenti; `EXACT_BLOB_MATCH` significa solo integrità del documento.
+
+La collisione `com.framelab.framelab` nei due FrameLab resta esplicitamente registrata; `World-Days` mantiene l'owner HOLD. Nessuna autorizzazione alla firma, test fisico o Play. La visualizzazione è uno snapshot statico, non una certificazione.
