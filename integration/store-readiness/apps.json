@@ -65,6 +65,30 @@
       "manifest": null,
       "manifest_blob_sha": null,
       "known_external_blockers": []
+    },
+    {
+      "name": "Rotate 180°",
+      "repository": "riccardopinato/180FlipCharge",
+      "source_sha": "7de721f33b3013d19c48d20ee719988f232a90c8",
+      "manifest": "snapshots/180FlipCharge_manifest.json",
+      "manifest_blob_sha": "8491d4812d96f2013e9aef6e2915645bddeff7e1",
+      "known_external_blockers": []
+    },
+    {
+      "name": "Send to PC",
+      "repository": "riccardopinato/Send-to-pc",
+      "source_sha": "eeab25b52dfe963938d02df6b424c22f77738c46",
+      "manifest": "snapshots/Send_to_PC_manifest.json",
+      "manifest_blob_sha": "3ca4598b456b4b48e385a2ea89d73262521bcc7f",
+      "known_external_blockers": []
+    },
+    {
+      "name": "TasteAI",
+      "repository": "riccardopinato/TasteAI",
+      "source_sha": "3f9cd5d7abfe477f828396ae1dd99c4450b31923",
+      "manifest": "snapshots/TasteAI_manifest.json",
+      "manifest_blob_sha": "0c6df484404ae9cdd1cd2635b81b10a45e17bc71",
+      "known_external_blockers": []
     }
   ],
   "catalog_blob_sha": "9d2375df15a89d2f29902b0cd0adf16250f52c53"

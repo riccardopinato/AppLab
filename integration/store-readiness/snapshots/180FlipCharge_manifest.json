@@ -1,0 +1,87 @@
+{
+  "release_kit_version": 1,
+  "app": {
+    "name": "Rotate 180°",
+    "repository": "riccardopinato/180FlipCharge",
+    "platform": "android",
+    "framework": "kotlin",
+    "application_id": "com.flipcharge.app"
+  },
+  "capabilities": {
+    "accounts": false,
+    "ads": false,
+    "in_app_purchases": false,
+    "cloud_sync": false,
+    "foreground_service": true,
+    "sensitive_permissions": true
+  },
+  "links": {
+    "privacy_policy": "https://rotate180-privacy.vercel.app/",
+    "support": "https://github.com/riccardopinato/180FlipCharge/issues/new",
+    "account_deletion": null
+  },
+  "documents": {
+    "privacy_in_app": "app/src/main/java/com/flipcharge/app/PrivacyPolicyActivity.kt",
+    "data_inventory": "docs/PRIVACY_DATA_SAFETY_V081.md",
+    "release_checklist": "RELEASE_CHECKLIST.md",
+    "store_listing": "store/listings/it-IT.md"
+  },
+  "gates": {
+    "privacy_public": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "privacy_in_app": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "data_safety": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "permission_disclosures": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "support_contact": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "signed_release": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "physical_qa": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "store_listing": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "store_assets": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "play_console": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "account_deletion": {
+      "status": "NOT_APPLICABLE",
+      "evidence": []
+    },
+    "ads_consent": {
+      "status": "NOT_APPLICABLE",
+      "evidence": []
+    },
+    "billing_verification": {
+      "status": "NOT_APPLICABLE",
+      "evidence": []
+    },
+    "fgs_declaration": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    }
+  }
+}
