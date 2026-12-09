@@ -212,6 +212,42 @@
       "known_external_blockers": [
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ]
+    },
+    {
+      "name": "Notification Control",
+      "repository": "riccardopinato/Notification-Control",
+      "source_sha": "0a0c46c0c283a10f25c3b603f0d9d5c2818f0f3f",
+      "manifest": "snapshots/Notification_Control_manifest.json",
+      "manifest_blob_sha": "39bf340ddcd74c51bcb3d7de6f73bfcbeb705604",
+      "known_external_blockers": []
+    },
+    {
+      "name": "Phone Guard",
+      "repository": "riccardopinato/Phone-Guard",
+      "source_sha": "3cb3922ea6649e3a817525dfb44a1385b0ba5b43",
+      "manifest": "snapshots/Phone_Guard_manifest.json",
+      "manifest_blob_sha": "bfed3eee4d7c90bc9d36ef9681d114c1f4de3db3",
+      "known_external_blockers": []
+    },
+    {
+      "name": "Adaptive Landscape (Deskland)",
+      "repository": "riccardopinato/Adaptive-Landscape-Android",
+      "source_sha": "ac7a613e2b049535a413f1ba2ab71127254186b7",
+      "manifest": "snapshots/Adaptive_Landscape_Android_manifest.json",
+      "manifest_blob_sha": "7f09c486676fb3d9a94f2531339e4c79edea17af",
+      "known_external_blockers": [
+        "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
+      ]
+    },
+    {
+      "name": "Gallery Drift",
+      "repository": "riccardopinato/GalleryDrift",
+      "source_sha": "18b8703774787121a0ce7a53d0c1a0765cd4e864",
+      "manifest": "snapshots/GalleryDrift_manifest.json",
+      "manifest_blob_sha": "717742756f52cc390d13329ae691e9809349dddd",
+      "known_external_blockers": [
+        "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
+      ]
     }
   ],
   "catalog_blob_sha": "8c8918b2526cb74ac9fcb0f00f140f686d83618e"

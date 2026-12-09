@@ -232,16 +232,17 @@
     {
       "name": "Notification Control",
       "repository": "riccardopinato/Notification-Control",
-      "source_main_sha": "3a38648f730fff591a85e48b5f4757073adc4663",
+      "source_main_sha": "0a0c46c0c283a10f25c3b603f0d9d5c2818f0f3f",
       "proposal_pr": 38,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "com.riccardopinato.notificationcontrol",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [],
-      "proposal_pr_state": "OPEN"
+      "proposal_pr_state": "MERGED",
+      "manifest_blob_sha": "39bf340ddcd74c51bcb3d7de6f73bfcbeb705604"
     },
     {
       "name": "Tabletop Motion Alarm",
@@ -291,16 +292,17 @@
     {
       "name": "Phone Guard",
       "repository": "riccardopinato/Phone-Guard",
-      "source_main_sha": "0586b41ef439b4ac20a834ac74c9c3d8186fa82a",
+      "source_main_sha": "3cb3922ea6649e3a817525dfb44a1385b0ba5b43",
       "proposal_pr": 15,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "com.riccardopinato.phoneguard",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [],
-      "proposal_pr_state": "OPEN"
+      "proposal_pr_state": "MERGED",
+      "manifest_blob_sha": "bfed3eee4d7c90bc9d36ef9681d114c1f4de3db3"
     },
     {
       "name": "CashMate AI",
@@ -386,9 +388,9 @@
     {
       "name": "Adaptive Landscape / Deskland",
       "repository": "riccardopinato/Adaptive-Landscape-Android",
-      "source_main_sha": "ae76dea3af9e23dfd078107ad9ee40af2e7041ed",
+      "source_main_sha": "ac7a613e2b049535a413f1ba2ab71127254186b7",
       "proposal_pr": 43,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "it.riccardopinato.adaptive_landscape",
       "store_certified": false,
@@ -397,14 +399,15 @@
       "owner_blockers": [
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ],
-      "proposal_pr_state": "OPEN"
+      "proposal_pr_state": "MERGED",
+      "manifest_blob_sha": "7f09c486676fb3d9a94f2531339e4c79edea17af"
     },
     {
       "name": "GalleryDrift",
       "repository": "riccardopinato/GalleryDrift",
-      "source_main_sha": "469cdb3463734dcecc8f72d16947a2240a7a4667",
+      "source_main_sha": "18b8703774787121a0ce7a53d0c1a0765cd4e864",
       "proposal_pr": 26,
-      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
       "application_id": "com.riccardopinato.gallerydrift",
       "store_certified": false,
@@ -413,7 +416,8 @@
       "owner_blockers": [
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ],
-      "proposal_pr_state": "OPEN"
+      "proposal_pr_state": "MERGED",
+      "manifest_blob_sha": "717742756f52cc390d13329ae691e9809349dddd"
     },
     {
       "name": "Neon Arcade Runner",
@@ -429,14 +433,16 @@
       "owner_blockers": [
         "No verified releasable Android applicationId for current active source"
       ],
-      "proposal_pr_state": "MERGED"
+      "proposal_pr_state": "MERGED",
+      "staging_blob_sha": "3764a7d2233ba961bb81e23c7aaf2dce07196958",
+      "staging_source_sha": "53cfae4b6cca45ce0e3b9d5c74a483a16329f374"
     },
     {
       "name": "Cozy Game",
       "repository": "riccardopinato/Cozy-game-nome-da-scegliere-",
-      "source_main_sha": "09709a681ed25c9e9be43db71b9b5fd284b08e90",
+      "source_main_sha": "b606a36ea689aa65538b5379388d895f747be766",
       "proposal_pr": 4,
-      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "release_kit": "STAGING_ON_MAIN",
       "platform_stage": "DESIGN_ONLY_NO_APP_CODE",
       "application_id": null,
       "store_certified": false,
@@ -445,14 +451,16 @@
       "owner_blockers": [
         "No verified releasable Android applicationId for current active source"
       ],
-      "proposal_pr_state": "OPEN"
+      "proposal_pr_state": "MERGED",
+      "staging_blob_sha": "e18c1539a19a21fb6f444d23f05fc25f92a52c8a",
+      "staging_source_sha": "09709a681ed25c9e9be43db71b9b5fd284b08e90"
     },
     {
       "name": "MagnetoMetalli",
       "repository": "riccardopinato/Magnetometro",
-      "source_main_sha": "c6a83694f11d3faac5eb391acb81a5197622cfc1",
+      "source_main_sha": "ceef6121ad98897c162f8a3a8c61db6b541e7f33",
       "proposal_pr": 2,
-      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "release_kit": "STAGING_ON_MAIN",
       "platform_stage": "SOURCE_NOT_IMPORTED",
       "application_id": null,
       "store_certified": false,
@@ -461,14 +469,16 @@
       "owner_blockers": [
         "No verified releasable Android applicationId for current active source"
       ],
-      "proposal_pr_state": "OPEN"
+      "proposal_pr_state": "MERGED",
+      "staging_blob_sha": "fcc616a9f46f749cbd5b5bf5ced16308c7d9b015",
+      "staging_source_sha": "c6a83694f11d3faac5eb391acb81a5197622cfc1"
     },
     {
       "name": "Gitiasei / Leonida Signal",
       "repository": "riccardopinato/gitiasei",
-      "source_main_sha": "1042529990aba6476e7e3cd6c871522cc26fbe94",
+      "source_main_sha": "0faf04e9e1c27f023a3a9a02bd00518e19e2c6a6",
       "proposal_pr": 10,
-      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "release_kit": "STAGING_ON_MAIN",
       "platform_stage": "WEB_PWA_CONCEPT_NO_ANDROID_RELEASE",
       "application_id": null,
       "store_certified": false,
@@ -477,14 +487,16 @@
       "owner_blockers": [
         "No verified releasable Android applicationId for current active source"
       ],
-      "proposal_pr_state": "OPEN"
+      "proposal_pr_state": "MERGED",
+      "staging_blob_sha": "ea0adc0bbdb562a071cda71bc2c6f040cc5938a9",
+      "staging_source_sha": "1042529990aba6476e7e3cd6c871522cc26fbe94"
     },
     {
       "name": "Interview Prep Coach",
       "repository": "riccardopinato/desktop-tutorial",
-      "source_main_sha": "02c814d0c4fbb0b1c6e907e15f2d22a2519e4bc7",
+      "source_main_sha": "55a048559c8e12395b521e38eda69f1ee1db91ed",
       "proposal_pr": 9,
-      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "release_kit": "STAGING_ON_MAIN",
       "platform_stage": "WEB_PWA_NO_ANDROID_RELEASE",
       "application_id": null,
       "store_certified": false,
@@ -493,7 +505,9 @@
       "owner_blockers": [
         "No verified releasable Android applicationId for current active source"
       ],
-      "proposal_pr_state": "OPEN"
+      "proposal_pr_state": "MERGED",
+      "staging_blob_sha": "ec1266abd3f11ae3eebaa1e0352ecf7ab7ae0824",
+      "staging_source_sha": "02c814d0c4fbb0b1c6e907e15f2d22a2519e4bc7"
     }
   ],
   "excluded_repositories": [
