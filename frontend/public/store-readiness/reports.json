@@ -1922,117 +1922,4772 @@
     {
       "name": "Anna's Diary",
       "repository": "riccardopinato/Agenda-per-Anna",
-      "source_sha": null,
-      "manifest_git_blob_sha": null,
-      "manifest_integrity": "NOT_VERIFIED",
-      "verdict": "ONBOARDING_PENDING",
+      "source_sha": "42748e0a0fe484dfe710c29ca4643c1c5e964fe4",
+      "manifest_git_blob_sha": "f4c005a4e57396b4c01ab407307f0448199a6a48",
+      "manifest_integrity": "EXACT_BLOB_MATCH",
+      "verdict": "NOT_STORE_READY",
       "store_certified": false,
-      "controls": [],
-      "counts": {
-        "PASS": 0,
-        "FAIL": 0,
-        "BLOCKED": 0,
-        "NOT_VERIFIED": 0,
-        "NOT_APPLICABLE": 0
-      },
-      "gates": {},
-      "blockers": [
-        "No per-app Release Kit v1 manifest snapshot available"
+      "controls": [
+        {
+          "id": "SEC-01",
+          "group": "SEC",
+          "title": "Nessun segreto nel codice o nell'APK",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-02",
+          "group": "SEC",
+          "title": "Dipendenze senza vulnerabilità critiche note",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-03",
+          "group": "SEC",
+          "title": "Analisi statica di sicurezza pertinente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-04",
+          "group": "SEC",
+          "title": "Archiviazione sicura dei dati sensibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-05",
+          "group": "SEC",
+          "title": "Autenticazione e autorizzazione verificate dove presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-06",
+          "group": "SEC",
+          "title": "Connessioni sicure e certificati validati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-07",
+          "group": "SEC",
+          "title": "Input non attendibili gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-08",
+          "group": "SEC",
+          "title": "Log senza dati personali o segreti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-09",
+          "group": "SEC",
+          "title": "Chiavi e firma gestite in sicurezza",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-10",
+          "group": "SEC",
+          "title": "Componenti esportati e intent verificati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-01",
+          "group": "PRI",
+          "title": "Informativa privacy pubblica HTTPS",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "privacy_public",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-02",
+          "group": "PRI",
+          "title": "Informativa privacy accessibile nell'app",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "privacy_in_app",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-03",
+          "group": "PRI",
+          "title": "Inventario SDK e flussi dati effettivi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-04",
+          "group": "PRI",
+          "title": "Data Safety coerente con release reale",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "data_safety",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-05",
+          "group": "PRI",
+          "title": "Consenso annunci applicabile verificato",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "ads_consent",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-06",
+          "group": "PRI",
+          "title": "Tracking e identificatori soggetti a consenso",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-07",
+          "group": "PRI",
+          "title": "Conservazione e cancellazione dati documentate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-08",
+          "group": "PRI",
+          "title": "Cancellazione account se applicabile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "account_deletion",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-09",
+          "group": "PRI",
+          "title": "Permessi minimi e informative contestuali",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "permission_disclosures",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-10",
+          "group": "PRI",
+          "title": "Portabilità/esportazione se prevista",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-01",
+          "group": "FUN",
+          "title": "Avvio a freddo riuscito",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-02",
+          "group": "FUN",
+          "title": "Navigazione principale verificata",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-03",
+          "group": "FUN",
+          "title": "Funzioni principali con esiti attesi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-04",
+          "group": "FUN",
+          "title": "Schermate di errore e recupero",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-05",
+          "group": "FUN",
+          "title": "Comportamento offline coerente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-06",
+          "group": "FUN",
+          "title": "Nuova installazione corretta",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-07",
+          "group": "FUN",
+          "title": "Aggiornamento senza perdita dati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-08",
+          "group": "FUN",
+          "title": "Validazione moduli e input",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-09",
+          "group": "FUN",
+          "title": "Integrazioni native testate se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-10",
+          "group": "FUN",
+          "title": "Nessun crash bloccante in scenari critici",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-01",
+          "group": "PER",
+          "title": "Tempo avvio accettabile sul target",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-02",
+          "group": "PER",
+          "title": "Crash e ANR analizzati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-03",
+          "group": "PER",
+          "title": "Memoria entro limiti ragionevoli",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-04",
+          "group": "PER",
+          "title": "CPU senza lavoro superfluo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-05",
+          "group": "PER",
+          "title": "Occupazione disco e cache controllate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-06",
+          "group": "PER",
+          "title": "Consumo batteria in background misurato se pertinente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-07",
+          "group": "PER",
+          "title": "Rete e timeout gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-08",
+          "group": "PER",
+          "title": "Asset compressi senza degradare qualità",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-09",
+          "group": "PER",
+          "title": "Lavori pesanti non bloccano UI",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-10",
+          "group": "PER",
+          "title": "Verifica dispositivi meno potenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-01",
+          "group": "UXA",
+          "title": "Navigazione accessibile e semantica",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-02",
+          "group": "UXA",
+          "title": "TalkBack/VoiceOver dove applicabile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-03",
+          "group": "UXA",
+          "title": "Dimensioni testo dinamiche",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-04",
+          "group": "UXA",
+          "title": "Contrasto colore sufficiente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-05",
+          "group": "UXA",
+          "title": "Stati vuoto/caricamento/errore chiari",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-06",
+          "group": "UXA",
+          "title": "Traduzioni e formati locali coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-07",
+          "group": "UXA",
+          "title": "Layout su schermi supportati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-08",
+          "group": "UXA",
+          "title": "Target tocco e gesture accessibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-09",
+          "group": "UXA",
+          "title": "Screenshot con contenuti reali",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-10",
+          "group": "UXA",
+          "title": "Animazioni e movimento ridotto rispettati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-01",
+          "group": "DAT",
+          "title": "Migrazioni dati verificate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-02",
+          "group": "DAT",
+          "title": "Rollback/recupero dopo errore",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-03",
+          "group": "DAT",
+          "title": "Ripristino backup verificato se previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-04",
+          "group": "DAT",
+          "title": "Cancellazioni reversibili dove promesso",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-05",
+          "group": "DAT",
+          "title": "Operazioni ripetute idempotenti quando necessario",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-06",
+          "group": "DAT",
+          "title": "Isolamento dati fra account/spazi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-07",
+          "group": "DAT",
+          "title": "Conflitti sincronizzazione gestiti se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-08",
+          "group": "DAT",
+          "title": "Integrità dopo interruzioni/crash",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-09",
+          "group": "DAT",
+          "title": "Compatibilità dati tra versioni",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-10",
+          "group": "DAT",
+          "title": "Copia locale/backup coerente con privacy",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-01",
+          "group": "AND",
+          "title": "Target SDK e requisiti piattaforma verificati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-02",
+          "group": "AND",
+          "title": "Compilazione release riproducibile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-03",
+          "group": "AND",
+          "title": "Permessi e API native compatibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-04",
+          "group": "AND",
+          "title": "Package e firma identici al canale previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "signed_release",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-05",
+          "group": "AND",
+          "title": "Hash esatto artefatto e fonte associati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-06",
+          "group": "AND",
+          "title": "ABI e configurazioni supportate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-07",
+          "group": "AND",
+          "title": "Orientamento e dimensioni schermo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-08",
+          "group": "AND",
+          "title": "Versioni OS e OEM pertinenti collaudati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "physical_qa",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-09",
+          "group": "AND",
+          "title": "Foreground service dichiarato se applicabile",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "fgs_declaration",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-10",
+          "group": "AND",
+          "title": "Permessi speciali giustificati se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-01",
+          "group": "STR",
+          "title": "Scheda Store conforme e coerente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "store_listing",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-02",
+          "group": "STR",
+          "title": "Asset grafici Store conformi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "store_assets",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-03",
+          "group": "STR",
+          "title": "Privacy e termini obbligatori presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-04",
+          "group": "STR",
+          "title": "Contatto supporto verificato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "support_contact",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-05",
+          "group": "STR",
+          "title": "Dichiarazioni Data Safety controllate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-06",
+          "group": "STR",
+          "title": "Dichiarazione annunci reale",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-07",
+          "group": "STR",
+          "title": "Pubblico target e contenuti approvati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-08",
+          "group": "STR",
+          "title": "Classificazione età verificata",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-09",
+          "group": "STR",
+          "title": "Stato Play Console/App Store dimostrato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "play_console",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-10",
+          "group": "STR",
+          "title": "Distribuzione interna e installazione testate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-01",
+          "group": "MON",
+          "title": "Acquisti validati nel canale Store se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "billing_verification",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "MON-02",
+          "group": "MON",
+          "title": "Ripristino acquisti verificato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-03",
+          "group": "MON",
+          "title": "Revoca/rimborso entitlements corretti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-04",
+          "group": "MON",
+          "title": "Protezione privilegi Premium",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-05",
+          "group": "MON",
+          "title": "Consenso ads applicato dove necessario",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-06",
+          "group": "MON",
+          "title": "Rimozione ads Pro se promessa",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-07",
+          "group": "MON",
+          "title": "SDK annunci e identificativi produzione corretti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-08",
+          "group": "MON",
+          "title": "Errori acquisto e rete gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-09",
+          "group": "MON",
+          "title": "Test sandbox o internal test eseguiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-10",
+          "group": "MON",
+          "title": "Prezzi e disclosure commerciali coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-01",
+          "group": "OPS",
+          "title": "Canale assistenza attivo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-02",
+          "group": "OPS",
+          "title": "Telemetria conforme privacy se presente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-03",
+          "group": "OPS",
+          "title": "Crash reporting configurato se presente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-04",
+          "group": "OPS",
+          "title": "Alert operativi proporzionati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-05",
+          "group": "OPS",
+          "title": "Note di rilascio corrispondenti alle funzioni",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-06",
+          "group": "OPS",
+          "title": "Registro cambiamenti e versione coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-07",
+          "group": "OPS",
+          "title": "Rollout controllato e piano arresto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-08",
+          "group": "OPS",
+          "title": "Piano rollback/mitigazione",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-09",
+          "group": "OPS",
+          "title": "Comunicazione aggiornamenti privacy",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-10",
+          "group": "OPS",
+          "title": "Monitoraggio post-release previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        }
       ],
-      "known_external_blockers": [],
-      "authority": "ADVISORY_ONLY"
+      "counts": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "NOT_VERIFIED": 98,
+        "PASS": 0
+      },
+      "gates": {
+        "privacy_public": "NOT_VERIFIED",
+        "privacy_in_app": "NOT_VERIFIED",
+        "data_safety": "NOT_VERIFIED",
+        "permission_disclosures": "NOT_VERIFIED",
+        "support_contact": "NOT_VERIFIED",
+        "signed_release": "NOT_VERIFIED",
+        "physical_qa": "NOT_VERIFIED",
+        "store_listing": "NOT_VERIFIED",
+        "store_assets": "NOT_VERIFIED",
+        "play_console": "NOT_VERIFIED",
+        "account_deletion": "NOT_VERIFIED",
+        "ads_consent": "NOT_APPLICABLE",
+        "billing_verification": "NOT_VERIFIED",
+        "fgs_declaration": "NOT_APPLICABLE"
+      },
+      "blockers": [
+        "Release Kit gate privacy_public: NOT_VERIFIED",
+        "Release Kit gate privacy_in_app: NOT_VERIFIED",
+        "Release Kit gate data_safety: NOT_VERIFIED",
+        "Release Kit gate permission_disclosures: NOT_VERIFIED",
+        "Release Kit gate support_contact: NOT_VERIFIED",
+        "Release Kit gate signed_release: NOT_VERIFIED",
+        "Release Kit gate physical_qa: NOT_VERIFIED",
+        "Release Kit gate store_listing: NOT_VERIFIED",
+        "Release Kit gate store_assets: NOT_VERIFIED",
+        "Release Kit gate play_console: NOT_VERIFIED",
+        "Release Kit gate account_deletion: NOT_VERIFIED",
+        "Release Kit gate billing_verification: NOT_VERIFIED"
+      ],
+      "known_external_blockers": [
+        "Verifica dispositivo Android e aggiornamento installato",
+        "Accettazione account, cloud sync e cancellazione",
+        "Premium/RevenueCat, privacy e Play"
+      ],
+      "authority": "ADVISORY_ONLY",
+      "package_id": "com.riccardopinato.agenda_per_anna"
     },
     {
       "name": "Art Drift",
       "repository": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
-      "source_sha": null,
-      "manifest_git_blob_sha": null,
-      "manifest_integrity": "NOT_VERIFIED",
-      "verdict": "ONBOARDING_PENDING",
+      "source_sha": "7d8260a50c5639348b3bb7d7cce2313fbc4fb1e0",
+      "manifest_git_blob_sha": "9c113db79a811441bd700b24d9c229e7b8f6fe93",
+      "manifest_integrity": "EXACT_BLOB_MATCH",
+      "verdict": "NOT_STORE_READY",
       "store_certified": false,
-      "controls": [],
-      "counts": {
-        "PASS": 0,
-        "FAIL": 0,
-        "BLOCKED": 0,
-        "NOT_VERIFIED": 0,
-        "NOT_APPLICABLE": 0
-      },
-      "gates": {},
-      "blockers": [
-        "No per-app Release Kit v1 manifest snapshot available"
+      "controls": [
+        {
+          "id": "SEC-01",
+          "group": "SEC",
+          "title": "Nessun segreto nel codice o nell'APK",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-02",
+          "group": "SEC",
+          "title": "Dipendenze senza vulnerabilità critiche note",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-03",
+          "group": "SEC",
+          "title": "Analisi statica di sicurezza pertinente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-04",
+          "group": "SEC",
+          "title": "Archiviazione sicura dei dati sensibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-05",
+          "group": "SEC",
+          "title": "Autenticazione e autorizzazione verificate dove presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-06",
+          "group": "SEC",
+          "title": "Connessioni sicure e certificati validati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-07",
+          "group": "SEC",
+          "title": "Input non attendibili gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-08",
+          "group": "SEC",
+          "title": "Log senza dati personali o segreti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-09",
+          "group": "SEC",
+          "title": "Chiavi e firma gestite in sicurezza",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-10",
+          "group": "SEC",
+          "title": "Componenti esportati e intent verificati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-01",
+          "group": "PRI",
+          "title": "Informativa privacy pubblica HTTPS",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "privacy_public",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-02",
+          "group": "PRI",
+          "title": "Informativa privacy accessibile nell'app",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "privacy_in_app",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-03",
+          "group": "PRI",
+          "title": "Inventario SDK e flussi dati effettivi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-04",
+          "group": "PRI",
+          "title": "Data Safety coerente con release reale",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "data_safety",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-05",
+          "group": "PRI",
+          "title": "Consenso annunci applicabile verificato",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "ads_consent",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-06",
+          "group": "PRI",
+          "title": "Tracking e identificatori soggetti a consenso",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-07",
+          "group": "PRI",
+          "title": "Conservazione e cancellazione dati documentate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-08",
+          "group": "PRI",
+          "title": "Cancellazione account se applicabile",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "account_deletion",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-09",
+          "group": "PRI",
+          "title": "Permessi minimi e informative contestuali",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "permission_disclosures",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-10",
+          "group": "PRI",
+          "title": "Portabilità/esportazione se prevista",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-01",
+          "group": "FUN",
+          "title": "Avvio a freddo riuscito",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-02",
+          "group": "FUN",
+          "title": "Navigazione principale verificata",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-03",
+          "group": "FUN",
+          "title": "Funzioni principali con esiti attesi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-04",
+          "group": "FUN",
+          "title": "Schermate di errore e recupero",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-05",
+          "group": "FUN",
+          "title": "Comportamento offline coerente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-06",
+          "group": "FUN",
+          "title": "Nuova installazione corretta",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-07",
+          "group": "FUN",
+          "title": "Aggiornamento senza perdita dati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-08",
+          "group": "FUN",
+          "title": "Validazione moduli e input",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-09",
+          "group": "FUN",
+          "title": "Integrazioni native testate se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-10",
+          "group": "FUN",
+          "title": "Nessun crash bloccante in scenari critici",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-01",
+          "group": "PER",
+          "title": "Tempo avvio accettabile sul target",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-02",
+          "group": "PER",
+          "title": "Crash e ANR analizzati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-03",
+          "group": "PER",
+          "title": "Memoria entro limiti ragionevoli",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-04",
+          "group": "PER",
+          "title": "CPU senza lavoro superfluo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-05",
+          "group": "PER",
+          "title": "Occupazione disco e cache controllate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-06",
+          "group": "PER",
+          "title": "Consumo batteria in background misurato se pertinente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-07",
+          "group": "PER",
+          "title": "Rete e timeout gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-08",
+          "group": "PER",
+          "title": "Asset compressi senza degradare qualità",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-09",
+          "group": "PER",
+          "title": "Lavori pesanti non bloccano UI",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-10",
+          "group": "PER",
+          "title": "Verifica dispositivi meno potenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-01",
+          "group": "UXA",
+          "title": "Navigazione accessibile e semantica",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-02",
+          "group": "UXA",
+          "title": "TalkBack/VoiceOver dove applicabile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-03",
+          "group": "UXA",
+          "title": "Dimensioni testo dinamiche",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-04",
+          "group": "UXA",
+          "title": "Contrasto colore sufficiente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-05",
+          "group": "UXA",
+          "title": "Stati vuoto/caricamento/errore chiari",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-06",
+          "group": "UXA",
+          "title": "Traduzioni e formati locali coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-07",
+          "group": "UXA",
+          "title": "Layout su schermi supportati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-08",
+          "group": "UXA",
+          "title": "Target tocco e gesture accessibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-09",
+          "group": "UXA",
+          "title": "Screenshot con contenuti reali",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-10",
+          "group": "UXA",
+          "title": "Animazioni e movimento ridotto rispettati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-01",
+          "group": "DAT",
+          "title": "Migrazioni dati verificate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-02",
+          "group": "DAT",
+          "title": "Rollback/recupero dopo errore",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-03",
+          "group": "DAT",
+          "title": "Ripristino backup verificato se previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-04",
+          "group": "DAT",
+          "title": "Cancellazioni reversibili dove promesso",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-05",
+          "group": "DAT",
+          "title": "Operazioni ripetute idempotenti quando necessario",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-06",
+          "group": "DAT",
+          "title": "Isolamento dati fra account/spazi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-07",
+          "group": "DAT",
+          "title": "Conflitti sincronizzazione gestiti se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-08",
+          "group": "DAT",
+          "title": "Integrità dopo interruzioni/crash",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-09",
+          "group": "DAT",
+          "title": "Compatibilità dati tra versioni",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-10",
+          "group": "DAT",
+          "title": "Copia locale/backup coerente con privacy",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-01",
+          "group": "AND",
+          "title": "Target SDK e requisiti piattaforma verificati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-02",
+          "group": "AND",
+          "title": "Compilazione release riproducibile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-03",
+          "group": "AND",
+          "title": "Permessi e API native compatibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-04",
+          "group": "AND",
+          "title": "Package e firma identici al canale previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "signed_release",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-05",
+          "group": "AND",
+          "title": "Hash esatto artefatto e fonte associati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-06",
+          "group": "AND",
+          "title": "ABI e configurazioni supportate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-07",
+          "group": "AND",
+          "title": "Orientamento e dimensioni schermo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-08",
+          "group": "AND",
+          "title": "Versioni OS e OEM pertinenti collaudati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "physical_qa",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-09",
+          "group": "AND",
+          "title": "Foreground service dichiarato se applicabile",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "fgs_declaration",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-10",
+          "group": "AND",
+          "title": "Permessi speciali giustificati se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-01",
+          "group": "STR",
+          "title": "Scheda Store conforme e coerente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "store_listing",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-02",
+          "group": "STR",
+          "title": "Asset grafici Store conformi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "store_assets",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-03",
+          "group": "STR",
+          "title": "Privacy e termini obbligatori presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-04",
+          "group": "STR",
+          "title": "Contatto supporto verificato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "support_contact",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-05",
+          "group": "STR",
+          "title": "Dichiarazioni Data Safety controllate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-06",
+          "group": "STR",
+          "title": "Dichiarazione annunci reale",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-07",
+          "group": "STR",
+          "title": "Pubblico target e contenuti approvati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-08",
+          "group": "STR",
+          "title": "Classificazione età verificata",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-09",
+          "group": "STR",
+          "title": "Stato Play Console/App Store dimostrato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "play_console",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-10",
+          "group": "STR",
+          "title": "Distribuzione interna e installazione testate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-01",
+          "group": "MON",
+          "title": "Acquisti validati nel canale Store se presenti",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "billing_verification",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "MON-02",
+          "group": "MON",
+          "title": "Ripristino acquisti verificato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-03",
+          "group": "MON",
+          "title": "Revoca/rimborso entitlements corretti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-04",
+          "group": "MON",
+          "title": "Protezione privilegi Premium",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-05",
+          "group": "MON",
+          "title": "Consenso ads applicato dove necessario",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-06",
+          "group": "MON",
+          "title": "Rimozione ads Pro se promessa",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-07",
+          "group": "MON",
+          "title": "SDK annunci e identificativi produzione corretti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-08",
+          "group": "MON",
+          "title": "Errori acquisto e rete gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-09",
+          "group": "MON",
+          "title": "Test sandbox o internal test eseguiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-10",
+          "group": "MON",
+          "title": "Prezzi e disclosure commerciali coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-01",
+          "group": "OPS",
+          "title": "Canale assistenza attivo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-02",
+          "group": "OPS",
+          "title": "Telemetria conforme privacy se presente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-03",
+          "group": "OPS",
+          "title": "Crash reporting configurato se presente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-04",
+          "group": "OPS",
+          "title": "Alert operativi proporzionati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-05",
+          "group": "OPS",
+          "title": "Note di rilascio corrispondenti alle funzioni",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-06",
+          "group": "OPS",
+          "title": "Registro cambiamenti e versione coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-07",
+          "group": "OPS",
+          "title": "Rollout controllato e piano arresto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-08",
+          "group": "OPS",
+          "title": "Piano rollback/mitigazione",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-09",
+          "group": "OPS",
+          "title": "Comunicazione aggiornamenti privacy",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-10",
+          "group": "OPS",
+          "title": "Monitoraggio post-release previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        }
       ],
-      "known_external_blockers": [],
-      "authority": "ADVISORY_ONLY"
+      "counts": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 4,
+        "NOT_VERIFIED": 96,
+        "PASS": 0
+      },
+      "gates": {
+        "privacy_public": "NOT_VERIFIED",
+        "privacy_in_app": "NOT_VERIFIED",
+        "data_safety": "NOT_VERIFIED",
+        "permission_disclosures": "NOT_VERIFIED",
+        "support_contact": "NOT_VERIFIED",
+        "signed_release": "NOT_VERIFIED",
+        "physical_qa": "NOT_VERIFIED",
+        "store_listing": "NOT_VERIFIED",
+        "store_assets": "NOT_VERIFIED",
+        "play_console": "NOT_VERIFIED",
+        "account_deletion": "NOT_APPLICABLE",
+        "ads_consent": "NOT_APPLICABLE",
+        "billing_verification": "NOT_APPLICABLE",
+        "fgs_declaration": "NOT_APPLICABLE"
+      },
+      "blockers": [
+        "Release Kit gate privacy_public: NOT_VERIFIED",
+        "Release Kit gate privacy_in_app: NOT_VERIFIED",
+        "Release Kit gate data_safety: NOT_VERIFIED",
+        "Release Kit gate permission_disclosures: NOT_VERIFIED",
+        "Release Kit gate support_contact: NOT_VERIFIED",
+        "Release Kit gate signed_release: NOT_VERIFIED",
+        "Release Kit gate physical_qa: NOT_VERIFIED",
+        "Release Kit gate store_listing: NOT_VERIFIED",
+        "Release Kit gate store_assets: NOT_VERIFIED",
+        "Release Kit gate play_console: NOT_VERIFIED"
+      ],
+      "known_external_blockers": [
+        "Diritti e attribution opere su asset finali",
+        "Test wallpaper e canvas su dispositivi reali",
+        "Firma definitiva, privacy pubblica e Play"
+      ],
+      "authority": "ADVISORY_ONLY",
+      "package_id": "com.riccardopinato.artdrift"
     },
     {
       "name": "World Days",
       "repository": "riccardopinato/World-Days",
-      "source_sha": null,
-      "manifest_git_blob_sha": null,
-      "manifest_integrity": "NOT_VERIFIED",
-      "verdict": "ONBOARDING_PENDING",
+      "source_sha": "c0ffad54fe39c7c731f56db5ec3b9aaa74cd28c6",
+      "manifest_git_blob_sha": "80ae4400b730d6c0589d717525cf1c78d2072746",
+      "manifest_integrity": "EXACT_BLOB_MATCH",
+      "verdict": "NOT_STORE_READY",
       "store_certified": false,
-      "controls": [],
-      "counts": {
-        "PASS": 0,
-        "FAIL": 0,
-        "BLOCKED": 0,
-        "NOT_VERIFIED": 0,
-        "NOT_APPLICABLE": 0
-      },
-      "gates": {},
-      "blockers": [
-        "No per-app Release Kit v1 manifest snapshot available"
+      "controls": [
+        {
+          "id": "SEC-01",
+          "group": "SEC",
+          "title": "Nessun segreto nel codice o nell'APK",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-02",
+          "group": "SEC",
+          "title": "Dipendenze senza vulnerabilità critiche note",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-03",
+          "group": "SEC",
+          "title": "Analisi statica di sicurezza pertinente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-04",
+          "group": "SEC",
+          "title": "Archiviazione sicura dei dati sensibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-05",
+          "group": "SEC",
+          "title": "Autenticazione e autorizzazione verificate dove presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-06",
+          "group": "SEC",
+          "title": "Connessioni sicure e certificati validati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-07",
+          "group": "SEC",
+          "title": "Input non attendibili gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-08",
+          "group": "SEC",
+          "title": "Log senza dati personali o segreti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-09",
+          "group": "SEC",
+          "title": "Chiavi e firma gestite in sicurezza",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-10",
+          "group": "SEC",
+          "title": "Componenti esportati e intent verificati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-01",
+          "group": "PRI",
+          "title": "Informativa privacy pubblica HTTPS",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "privacy_public",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-02",
+          "group": "PRI",
+          "title": "Informativa privacy accessibile nell'app",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "privacy_in_app",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-03",
+          "group": "PRI",
+          "title": "Inventario SDK e flussi dati effettivi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-04",
+          "group": "PRI",
+          "title": "Data Safety coerente con release reale",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "data_safety",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-05",
+          "group": "PRI",
+          "title": "Consenso annunci applicabile verificato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "ads_consent",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-06",
+          "group": "PRI",
+          "title": "Tracking e identificatori soggetti a consenso",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-07",
+          "group": "PRI",
+          "title": "Conservazione e cancellazione dati documentate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-08",
+          "group": "PRI",
+          "title": "Cancellazione account se applicabile",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "account_deletion",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-09",
+          "group": "PRI",
+          "title": "Permessi minimi e informative contestuali",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "permission_disclosures",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-10",
+          "group": "PRI",
+          "title": "Portabilità/esportazione se prevista",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-01",
+          "group": "FUN",
+          "title": "Avvio a freddo riuscito",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-02",
+          "group": "FUN",
+          "title": "Navigazione principale verificata",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-03",
+          "group": "FUN",
+          "title": "Funzioni principali con esiti attesi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-04",
+          "group": "FUN",
+          "title": "Schermate di errore e recupero",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-05",
+          "group": "FUN",
+          "title": "Comportamento offline coerente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-06",
+          "group": "FUN",
+          "title": "Nuova installazione corretta",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-07",
+          "group": "FUN",
+          "title": "Aggiornamento senza perdita dati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-08",
+          "group": "FUN",
+          "title": "Validazione moduli e input",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-09",
+          "group": "FUN",
+          "title": "Integrazioni native testate se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-10",
+          "group": "FUN",
+          "title": "Nessun crash bloccante in scenari critici",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-01",
+          "group": "PER",
+          "title": "Tempo avvio accettabile sul target",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-02",
+          "group": "PER",
+          "title": "Crash e ANR analizzati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-03",
+          "group": "PER",
+          "title": "Memoria entro limiti ragionevoli",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-04",
+          "group": "PER",
+          "title": "CPU senza lavoro superfluo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-05",
+          "group": "PER",
+          "title": "Occupazione disco e cache controllate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-06",
+          "group": "PER",
+          "title": "Consumo batteria in background misurato se pertinente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-07",
+          "group": "PER",
+          "title": "Rete e timeout gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-08",
+          "group": "PER",
+          "title": "Asset compressi senza degradare qualità",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-09",
+          "group": "PER",
+          "title": "Lavori pesanti non bloccano UI",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-10",
+          "group": "PER",
+          "title": "Verifica dispositivi meno potenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-01",
+          "group": "UXA",
+          "title": "Navigazione accessibile e semantica",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-02",
+          "group": "UXA",
+          "title": "TalkBack/VoiceOver dove applicabile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-03",
+          "group": "UXA",
+          "title": "Dimensioni testo dinamiche",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-04",
+          "group": "UXA",
+          "title": "Contrasto colore sufficiente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-05",
+          "group": "UXA",
+          "title": "Stati vuoto/caricamento/errore chiari",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-06",
+          "group": "UXA",
+          "title": "Traduzioni e formati locali coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-07",
+          "group": "UXA",
+          "title": "Layout su schermi supportati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-08",
+          "group": "UXA",
+          "title": "Target tocco e gesture accessibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-09",
+          "group": "UXA",
+          "title": "Screenshot con contenuti reali",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-10",
+          "group": "UXA",
+          "title": "Animazioni e movimento ridotto rispettati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-01",
+          "group": "DAT",
+          "title": "Migrazioni dati verificate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-02",
+          "group": "DAT",
+          "title": "Rollback/recupero dopo errore",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-03",
+          "group": "DAT",
+          "title": "Ripristino backup verificato se previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-04",
+          "group": "DAT",
+          "title": "Cancellazioni reversibili dove promesso",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-05",
+          "group": "DAT",
+          "title": "Operazioni ripetute idempotenti quando necessario",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-06",
+          "group": "DAT",
+          "title": "Isolamento dati fra account/spazi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-07",
+          "group": "DAT",
+          "title": "Conflitti sincronizzazione gestiti se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-08",
+          "group": "DAT",
+          "title": "Integrità dopo interruzioni/crash",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-09",
+          "group": "DAT",
+          "title": "Compatibilità dati tra versioni",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-10",
+          "group": "DAT",
+          "title": "Copia locale/backup coerente con privacy",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-01",
+          "group": "AND",
+          "title": "Target SDK e requisiti piattaforma verificati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-02",
+          "group": "AND",
+          "title": "Compilazione release riproducibile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-03",
+          "group": "AND",
+          "title": "Permessi e API native compatibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-04",
+          "group": "AND",
+          "title": "Package e firma identici al canale previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "signed_release",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-05",
+          "group": "AND",
+          "title": "Hash esatto artefatto e fonte associati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-06",
+          "group": "AND",
+          "title": "ABI e configurazioni supportate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-07",
+          "group": "AND",
+          "title": "Orientamento e dimensioni schermo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-08",
+          "group": "AND",
+          "title": "Versioni OS e OEM pertinenti collaudati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "physical_qa",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-09",
+          "group": "AND",
+          "title": "Foreground service dichiarato se applicabile",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "fgs_declaration",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-10",
+          "group": "AND",
+          "title": "Permessi speciali giustificati se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-01",
+          "group": "STR",
+          "title": "Scheda Store conforme e coerente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "store_listing",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-02",
+          "group": "STR",
+          "title": "Asset grafici Store conformi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "store_assets",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-03",
+          "group": "STR",
+          "title": "Privacy e termini obbligatori presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-04",
+          "group": "STR",
+          "title": "Contatto supporto verificato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "support_contact",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-05",
+          "group": "STR",
+          "title": "Dichiarazioni Data Safety controllate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-06",
+          "group": "STR",
+          "title": "Dichiarazione annunci reale",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-07",
+          "group": "STR",
+          "title": "Pubblico target e contenuti approvati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-08",
+          "group": "STR",
+          "title": "Classificazione età verificata",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-09",
+          "group": "STR",
+          "title": "Stato Play Console/App Store dimostrato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "play_console",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-10",
+          "group": "STR",
+          "title": "Distribuzione interna e installazione testate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-01",
+          "group": "MON",
+          "title": "Acquisti validati nel canale Store se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "billing_verification",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "MON-02",
+          "group": "MON",
+          "title": "Ripristino acquisti verificato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-03",
+          "group": "MON",
+          "title": "Revoca/rimborso entitlements corretti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-04",
+          "group": "MON",
+          "title": "Protezione privilegi Premium",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-05",
+          "group": "MON",
+          "title": "Consenso ads applicato dove necessario",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-06",
+          "group": "MON",
+          "title": "Rimozione ads Pro se promessa",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-07",
+          "group": "MON",
+          "title": "SDK annunci e identificativi produzione corretti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-08",
+          "group": "MON",
+          "title": "Errori acquisto e rete gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-09",
+          "group": "MON",
+          "title": "Test sandbox o internal test eseguiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-10",
+          "group": "MON",
+          "title": "Prezzi e disclosure commerciali coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-01",
+          "group": "OPS",
+          "title": "Canale assistenza attivo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-02",
+          "group": "OPS",
+          "title": "Telemetria conforme privacy se presente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-03",
+          "group": "OPS",
+          "title": "Crash reporting configurato se presente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-04",
+          "group": "OPS",
+          "title": "Alert operativi proporzionati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-05",
+          "group": "OPS",
+          "title": "Note di rilascio corrispondenti alle funzioni",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-06",
+          "group": "OPS",
+          "title": "Registro cambiamenti e versione coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-07",
+          "group": "OPS",
+          "title": "Rollout controllato e piano arresto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-08",
+          "group": "OPS",
+          "title": "Piano rollback/mitigazione",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-09",
+          "group": "OPS",
+          "title": "Comunicazione aggiornamenti privacy",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-10",
+          "group": "OPS",
+          "title": "Monitoraggio post-release previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        }
       ],
-      "known_external_blockers": [],
-      "authority": "ADVISORY_ONLY"
+      "counts": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 2,
+        "NOT_VERIFIED": 98,
+        "PASS": 0
+      },
+      "gates": {
+        "privacy_public": "NOT_VERIFIED",
+        "privacy_in_app": "NOT_VERIFIED",
+        "data_safety": "NOT_VERIFIED",
+        "permission_disclosures": "NOT_VERIFIED",
+        "support_contact": "NOT_VERIFIED",
+        "signed_release": "NOT_VERIFIED",
+        "physical_qa": "NOT_VERIFIED",
+        "store_listing": "NOT_VERIFIED",
+        "store_assets": "NOT_VERIFIED",
+        "play_console": "NOT_VERIFIED",
+        "account_deletion": "NOT_APPLICABLE",
+        "ads_consent": "NOT_VERIFIED",
+        "billing_verification": "NOT_VERIFIED",
+        "fgs_declaration": "NOT_APPLICABLE"
+      },
+      "blockers": [
+        "Release Kit gate privacy_public: NOT_VERIFIED",
+        "Release Kit gate privacy_in_app: NOT_VERIFIED",
+        "Release Kit gate data_safety: NOT_VERIFIED",
+        "Release Kit gate permission_disclosures: NOT_VERIFIED",
+        "Release Kit gate support_contact: NOT_VERIFIED",
+        "Release Kit gate signed_release: NOT_VERIFIED",
+        "Release Kit gate physical_qa: NOT_VERIFIED",
+        "Release Kit gate store_listing: NOT_VERIFIED",
+        "Release Kit gate store_assets: NOT_VERIFIED",
+        "Release Kit gate play_console: NOT_VERIFIED",
+        "Release Kit gate ads_consent: NOT_VERIFIED",
+        "Release Kit gate billing_verification: NOT_VERIFIED"
+      ],
+      "known_external_blockers": [
+        "Sospensione pubblicazione/Android signing e test fisici per decisione proprietario",
+        "Verifica locale widget/notifiche e dati editoriali",
+        "UMP/AdMob, Billing e Data Safety in futuro"
+      ],
+      "authority": "ADVISORY_ONLY",
+      "package_id": "com.riccardopinato.world_days"
     },
     {
       "name": "Cooking Anime",
       "repository": "riccardopinato/CookingAnime",
-      "source_sha": null,
-      "manifest_git_blob_sha": null,
-      "manifest_integrity": "NOT_VERIFIED",
-      "verdict": "ONBOARDING_PENDING",
+      "source_sha": "d9eac7337f977d15827b1593747acf3179e5a6d0",
+      "manifest_git_blob_sha": "85a152122e5b4810400a2824d248f47ad832fc6c",
+      "manifest_integrity": "EXACT_BLOB_MATCH",
+      "verdict": "NOT_STORE_READY",
       "store_certified": false,
-      "controls": [],
-      "counts": {
-        "PASS": 0,
-        "FAIL": 0,
-        "BLOCKED": 0,
-        "NOT_VERIFIED": 0,
-        "NOT_APPLICABLE": 0
-      },
-      "gates": {},
-      "blockers": [
-        "No per-app Release Kit v1 manifest snapshot available"
+      "controls": [
+        {
+          "id": "SEC-01",
+          "group": "SEC",
+          "title": "Nessun segreto nel codice o nell'APK",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-02",
+          "group": "SEC",
+          "title": "Dipendenze senza vulnerabilità critiche note",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-03",
+          "group": "SEC",
+          "title": "Analisi statica di sicurezza pertinente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-04",
+          "group": "SEC",
+          "title": "Archiviazione sicura dei dati sensibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-05",
+          "group": "SEC",
+          "title": "Autenticazione e autorizzazione verificate dove presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-06",
+          "group": "SEC",
+          "title": "Connessioni sicure e certificati validati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-07",
+          "group": "SEC",
+          "title": "Input non attendibili gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-08",
+          "group": "SEC",
+          "title": "Log senza dati personali o segreti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-09",
+          "group": "SEC",
+          "title": "Chiavi e firma gestite in sicurezza",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-10",
+          "group": "SEC",
+          "title": "Componenti esportati e intent verificati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-01",
+          "group": "PRI",
+          "title": "Informativa privacy pubblica HTTPS",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "privacy_public",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-02",
+          "group": "PRI",
+          "title": "Informativa privacy accessibile nell'app",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "privacy_in_app",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-03",
+          "group": "PRI",
+          "title": "Inventario SDK e flussi dati effettivi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-04",
+          "group": "PRI",
+          "title": "Data Safety coerente con release reale",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "data_safety",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-05",
+          "group": "PRI",
+          "title": "Consenso annunci applicabile verificato",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "ads_consent",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-06",
+          "group": "PRI",
+          "title": "Tracking e identificatori soggetti a consenso",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-07",
+          "group": "PRI",
+          "title": "Conservazione e cancellazione dati documentate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-08",
+          "group": "PRI",
+          "title": "Cancellazione account se applicabile",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "account_deletion",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-09",
+          "group": "PRI",
+          "title": "Permessi minimi e informative contestuali",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "permission_disclosures",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-10",
+          "group": "PRI",
+          "title": "Portabilità/esportazione se prevista",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-01",
+          "group": "FUN",
+          "title": "Avvio a freddo riuscito",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-02",
+          "group": "FUN",
+          "title": "Navigazione principale verificata",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-03",
+          "group": "FUN",
+          "title": "Funzioni principali con esiti attesi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-04",
+          "group": "FUN",
+          "title": "Schermate di errore e recupero",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-05",
+          "group": "FUN",
+          "title": "Comportamento offline coerente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-06",
+          "group": "FUN",
+          "title": "Nuova installazione corretta",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-07",
+          "group": "FUN",
+          "title": "Aggiornamento senza perdita dati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-08",
+          "group": "FUN",
+          "title": "Validazione moduli e input",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-09",
+          "group": "FUN",
+          "title": "Integrazioni native testate se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-10",
+          "group": "FUN",
+          "title": "Nessun crash bloccante in scenari critici",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-01",
+          "group": "PER",
+          "title": "Tempo avvio accettabile sul target",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-02",
+          "group": "PER",
+          "title": "Crash e ANR analizzati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-03",
+          "group": "PER",
+          "title": "Memoria entro limiti ragionevoli",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-04",
+          "group": "PER",
+          "title": "CPU senza lavoro superfluo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-05",
+          "group": "PER",
+          "title": "Occupazione disco e cache controllate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-06",
+          "group": "PER",
+          "title": "Consumo batteria in background misurato se pertinente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-07",
+          "group": "PER",
+          "title": "Rete e timeout gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-08",
+          "group": "PER",
+          "title": "Asset compressi senza degradare qualità",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-09",
+          "group": "PER",
+          "title": "Lavori pesanti non bloccano UI",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-10",
+          "group": "PER",
+          "title": "Verifica dispositivi meno potenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-01",
+          "group": "UXA",
+          "title": "Navigazione accessibile e semantica",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-02",
+          "group": "UXA",
+          "title": "TalkBack/VoiceOver dove applicabile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-03",
+          "group": "UXA",
+          "title": "Dimensioni testo dinamiche",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-04",
+          "group": "UXA",
+          "title": "Contrasto colore sufficiente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-05",
+          "group": "UXA",
+          "title": "Stati vuoto/caricamento/errore chiari",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-06",
+          "group": "UXA",
+          "title": "Traduzioni e formati locali coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-07",
+          "group": "UXA",
+          "title": "Layout su schermi supportati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-08",
+          "group": "UXA",
+          "title": "Target tocco e gesture accessibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-09",
+          "group": "UXA",
+          "title": "Screenshot con contenuti reali",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-10",
+          "group": "UXA",
+          "title": "Animazioni e movimento ridotto rispettati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-01",
+          "group": "DAT",
+          "title": "Migrazioni dati verificate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-02",
+          "group": "DAT",
+          "title": "Rollback/recupero dopo errore",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-03",
+          "group": "DAT",
+          "title": "Ripristino backup verificato se previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-04",
+          "group": "DAT",
+          "title": "Cancellazioni reversibili dove promesso",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-05",
+          "group": "DAT",
+          "title": "Operazioni ripetute idempotenti quando necessario",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-06",
+          "group": "DAT",
+          "title": "Isolamento dati fra account/spazi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-07",
+          "group": "DAT",
+          "title": "Conflitti sincronizzazione gestiti se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-08",
+          "group": "DAT",
+          "title": "Integrità dopo interruzioni/crash",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-09",
+          "group": "DAT",
+          "title": "Compatibilità dati tra versioni",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-10",
+          "group": "DAT",
+          "title": "Copia locale/backup coerente con privacy",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-01",
+          "group": "AND",
+          "title": "Target SDK e requisiti piattaforma verificati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-02",
+          "group": "AND",
+          "title": "Compilazione release riproducibile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-03",
+          "group": "AND",
+          "title": "Permessi e API native compatibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-04",
+          "group": "AND",
+          "title": "Package e firma identici al canale previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "signed_release",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-05",
+          "group": "AND",
+          "title": "Hash esatto artefatto e fonte associati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-06",
+          "group": "AND",
+          "title": "ABI e configurazioni supportate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-07",
+          "group": "AND",
+          "title": "Orientamento e dimensioni schermo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-08",
+          "group": "AND",
+          "title": "Versioni OS e OEM pertinenti collaudati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "physical_qa",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-09",
+          "group": "AND",
+          "title": "Foreground service dichiarato se applicabile",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "fgs_declaration",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-10",
+          "group": "AND",
+          "title": "Permessi speciali giustificati se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-01",
+          "group": "STR",
+          "title": "Scheda Store conforme e coerente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "store_listing",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-02",
+          "group": "STR",
+          "title": "Asset grafici Store conformi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "store_assets",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-03",
+          "group": "STR",
+          "title": "Privacy e termini obbligatori presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-04",
+          "group": "STR",
+          "title": "Contatto supporto verificato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "support_contact",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-05",
+          "group": "STR",
+          "title": "Dichiarazioni Data Safety controllate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-06",
+          "group": "STR",
+          "title": "Dichiarazione annunci reale",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-07",
+          "group": "STR",
+          "title": "Pubblico target e contenuti approvati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-08",
+          "group": "STR",
+          "title": "Classificazione età verificata",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-09",
+          "group": "STR",
+          "title": "Stato Play Console/App Store dimostrato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "play_console",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-10",
+          "group": "STR",
+          "title": "Distribuzione interna e installazione testate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-01",
+          "group": "MON",
+          "title": "Acquisti validati nel canale Store se presenti",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "billing_verification",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "MON-02",
+          "group": "MON",
+          "title": "Ripristino acquisti verificato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-03",
+          "group": "MON",
+          "title": "Revoca/rimborso entitlements corretti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-04",
+          "group": "MON",
+          "title": "Protezione privilegi Premium",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-05",
+          "group": "MON",
+          "title": "Consenso ads applicato dove necessario",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-06",
+          "group": "MON",
+          "title": "Rimozione ads Pro se promessa",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-07",
+          "group": "MON",
+          "title": "SDK annunci e identificativi produzione corretti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-08",
+          "group": "MON",
+          "title": "Errori acquisto e rete gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-09",
+          "group": "MON",
+          "title": "Test sandbox o internal test eseguiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-10",
+          "group": "MON",
+          "title": "Prezzi e disclosure commerciali coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-01",
+          "group": "OPS",
+          "title": "Canale assistenza attivo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-02",
+          "group": "OPS",
+          "title": "Telemetria conforme privacy se presente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-03",
+          "group": "OPS",
+          "title": "Crash reporting configurato se presente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-04",
+          "group": "OPS",
+          "title": "Alert operativi proporzionati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-05",
+          "group": "OPS",
+          "title": "Note di rilascio corrispondenti alle funzioni",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-06",
+          "group": "OPS",
+          "title": "Registro cambiamenti e versione coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-07",
+          "group": "OPS",
+          "title": "Rollout controllato e piano arresto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-08",
+          "group": "OPS",
+          "title": "Piano rollback/mitigazione",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-09",
+          "group": "OPS",
+          "title": "Comunicazione aggiornamenti privacy",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-10",
+          "group": "OPS",
+          "title": "Monitoraggio post-release previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        }
       ],
-      "known_external_blockers": [],
-      "authority": "ADVISORY_ONLY"
+      "counts": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 4,
+        "NOT_VERIFIED": 96,
+        "PASS": 0
+      },
+      "gates": {
+        "privacy_public": "NOT_VERIFIED",
+        "privacy_in_app": "NOT_VERIFIED",
+        "data_safety": "NOT_VERIFIED",
+        "permission_disclosures": "NOT_VERIFIED",
+        "support_contact": "NOT_VERIFIED",
+        "signed_release": "NOT_VERIFIED",
+        "physical_qa": "NOT_VERIFIED",
+        "store_listing": "NOT_VERIFIED",
+        "store_assets": "NOT_VERIFIED",
+        "play_console": "NOT_VERIFIED",
+        "account_deletion": "NOT_APPLICABLE",
+        "ads_consent": "NOT_APPLICABLE",
+        "billing_verification": "NOT_APPLICABLE",
+        "fgs_declaration": "NOT_APPLICABLE"
+      },
+      "blockers": [
+        "Release Kit gate privacy_public: NOT_VERIFIED",
+        "Release Kit gate privacy_in_app: NOT_VERIFIED",
+        "Release Kit gate data_safety: NOT_VERIFIED",
+        "Release Kit gate permission_disclosures: NOT_VERIFIED",
+        "Release Kit gate support_contact: NOT_VERIFIED",
+        "Release Kit gate signed_release: NOT_VERIFIED",
+        "Release Kit gate physical_qa: NOT_VERIFIED",
+        "Release Kit gate store_listing: NOT_VERIFIED",
+        "Release Kit gate store_assets: NOT_VERIFIED",
+        "Release Kit gate play_console: NOT_VERIFIED"
+      ],
+      "known_external_blockers": [
+        "Privacy HTTPS e Data Safety da completare",
+        "Firma e device acceptance della build finale",
+        "Listing/asset Store e diritti immagini"
+      ],
+      "authority": "ADVISORY_ONLY",
+      "package_id": "com.riccardopinato.animekitchen"
     },
     {
       "name": "TrailPath",
       "repository": "riccardopinato/TrailPath",
-      "source_sha": null,
-      "manifest_git_blob_sha": null,
-      "manifest_integrity": "NOT_VERIFIED",
-      "verdict": "ONBOARDING_PENDING",
+      "source_sha": "cda2af9a7c583e4adeac7c5d522fbb447e91fa1f",
+      "manifest_git_blob_sha": "66341e1eb405a9e73553a2dfe25ef8db44d5e0ae",
+      "manifest_integrity": "EXACT_BLOB_MATCH",
+      "verdict": "NOT_STORE_READY",
       "store_certified": false,
-      "controls": [],
-      "counts": {
-        "PASS": 0,
-        "FAIL": 0,
-        "BLOCKED": 0,
-        "NOT_VERIFIED": 0,
-        "NOT_APPLICABLE": 0
-      },
-      "gates": {},
-      "blockers": [
-        "No per-app Release Kit v1 manifest snapshot available"
+      "controls": [
+        {
+          "id": "SEC-01",
+          "group": "SEC",
+          "title": "Nessun segreto nel codice o nell'APK",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-02",
+          "group": "SEC",
+          "title": "Dipendenze senza vulnerabilità critiche note",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-03",
+          "group": "SEC",
+          "title": "Analisi statica di sicurezza pertinente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-04",
+          "group": "SEC",
+          "title": "Archiviazione sicura dei dati sensibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-05",
+          "group": "SEC",
+          "title": "Autenticazione e autorizzazione verificate dove presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-06",
+          "group": "SEC",
+          "title": "Connessioni sicure e certificati validati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-07",
+          "group": "SEC",
+          "title": "Input non attendibili gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-08",
+          "group": "SEC",
+          "title": "Log senza dati personali o segreti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-09",
+          "group": "SEC",
+          "title": "Chiavi e firma gestite in sicurezza",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "SEC-10",
+          "group": "SEC",
+          "title": "Componenti esportati e intent verificati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-01",
+          "group": "PRI",
+          "title": "Informativa privacy pubblica HTTPS",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "privacy_public",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-02",
+          "group": "PRI",
+          "title": "Informativa privacy accessibile nell'app",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "privacy_in_app",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-03",
+          "group": "PRI",
+          "title": "Inventario SDK e flussi dati effettivi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-04",
+          "group": "PRI",
+          "title": "Data Safety coerente con release reale",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "data_safety",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-05",
+          "group": "PRI",
+          "title": "Consenso annunci applicabile verificato",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "ads_consent",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-06",
+          "group": "PRI",
+          "title": "Tracking e identificatori soggetti a consenso",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-07",
+          "group": "PRI",
+          "title": "Conservazione e cancellazione dati documentate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-08",
+          "group": "PRI",
+          "title": "Cancellazione account se applicabile",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "account_deletion",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-09",
+          "group": "PRI",
+          "title": "Permessi minimi e informative contestuali",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "permission_disclosures",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "PRI-10",
+          "group": "PRI",
+          "title": "Portabilità/esportazione se prevista",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-01",
+          "group": "FUN",
+          "title": "Avvio a freddo riuscito",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-02",
+          "group": "FUN",
+          "title": "Navigazione principale verificata",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-03",
+          "group": "FUN",
+          "title": "Funzioni principali con esiti attesi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-04",
+          "group": "FUN",
+          "title": "Schermate di errore e recupero",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-05",
+          "group": "FUN",
+          "title": "Comportamento offline coerente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-06",
+          "group": "FUN",
+          "title": "Nuova installazione corretta",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-07",
+          "group": "FUN",
+          "title": "Aggiornamento senza perdita dati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-08",
+          "group": "FUN",
+          "title": "Validazione moduli e input",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-09",
+          "group": "FUN",
+          "title": "Integrazioni native testate se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "FUN-10",
+          "group": "FUN",
+          "title": "Nessun crash bloccante in scenari critici",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-01",
+          "group": "PER",
+          "title": "Tempo avvio accettabile sul target",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-02",
+          "group": "PER",
+          "title": "Crash e ANR analizzati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-03",
+          "group": "PER",
+          "title": "Memoria entro limiti ragionevoli",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-04",
+          "group": "PER",
+          "title": "CPU senza lavoro superfluo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-05",
+          "group": "PER",
+          "title": "Occupazione disco e cache controllate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-06",
+          "group": "PER",
+          "title": "Consumo batteria in background misurato se pertinente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-07",
+          "group": "PER",
+          "title": "Rete e timeout gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-08",
+          "group": "PER",
+          "title": "Asset compressi senza degradare qualità",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-09",
+          "group": "PER",
+          "title": "Lavori pesanti non bloccano UI",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "PER-10",
+          "group": "PER",
+          "title": "Verifica dispositivi meno potenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-01",
+          "group": "UXA",
+          "title": "Navigazione accessibile e semantica",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-02",
+          "group": "UXA",
+          "title": "TalkBack/VoiceOver dove applicabile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-03",
+          "group": "UXA",
+          "title": "Dimensioni testo dinamiche",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-04",
+          "group": "UXA",
+          "title": "Contrasto colore sufficiente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-05",
+          "group": "UXA",
+          "title": "Stati vuoto/caricamento/errore chiari",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-06",
+          "group": "UXA",
+          "title": "Traduzioni e formati locali coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-07",
+          "group": "UXA",
+          "title": "Layout su schermi supportati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-08",
+          "group": "UXA",
+          "title": "Target tocco e gesture accessibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-09",
+          "group": "UXA",
+          "title": "Screenshot con contenuti reali",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "UXA-10",
+          "group": "UXA",
+          "title": "Animazioni e movimento ridotto rispettati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-01",
+          "group": "DAT",
+          "title": "Migrazioni dati verificate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-02",
+          "group": "DAT",
+          "title": "Rollback/recupero dopo errore",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-03",
+          "group": "DAT",
+          "title": "Ripristino backup verificato se previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-04",
+          "group": "DAT",
+          "title": "Cancellazioni reversibili dove promesso",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-05",
+          "group": "DAT",
+          "title": "Operazioni ripetute idempotenti quando necessario",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-06",
+          "group": "DAT",
+          "title": "Isolamento dati fra account/spazi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-07",
+          "group": "DAT",
+          "title": "Conflitti sincronizzazione gestiti se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-08",
+          "group": "DAT",
+          "title": "Integrità dopo interruzioni/crash",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-09",
+          "group": "DAT",
+          "title": "Compatibilità dati tra versioni",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "DAT-10",
+          "group": "DAT",
+          "title": "Copia locale/backup coerente con privacy",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-01",
+          "group": "AND",
+          "title": "Target SDK e requisiti piattaforma verificati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-02",
+          "group": "AND",
+          "title": "Compilazione release riproducibile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-03",
+          "group": "AND",
+          "title": "Permessi e API native compatibili",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-04",
+          "group": "AND",
+          "title": "Package e firma identici al canale previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "signed_release",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-05",
+          "group": "AND",
+          "title": "Hash esatto artefatto e fonte associati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-06",
+          "group": "AND",
+          "title": "ABI e configurazioni supportate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-07",
+          "group": "AND",
+          "title": "Orientamento e dimensioni schermo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "AND-08",
+          "group": "AND",
+          "title": "Versioni OS e OEM pertinenti collaudati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "physical_qa",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-09",
+          "group": "AND",
+          "title": "Foreground service dichiarato se applicabile",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "fgs_declaration",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "AND-10",
+          "group": "AND",
+          "title": "Permessi speciali giustificati se presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-01",
+          "group": "STR",
+          "title": "Scheda Store conforme e coerente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "store_listing",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-02",
+          "group": "STR",
+          "title": "Asset grafici Store conformi",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "store_assets",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-03",
+          "group": "STR",
+          "title": "Privacy e termini obbligatori presenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-04",
+          "group": "STR",
+          "title": "Contatto supporto verificato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "support_contact",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-05",
+          "group": "STR",
+          "title": "Dichiarazioni Data Safety controllate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-06",
+          "group": "STR",
+          "title": "Dichiarazione annunci reale",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-07",
+          "group": "STR",
+          "title": "Pubblico target e contenuti approvati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-08",
+          "group": "STR",
+          "title": "Classificazione età verificata",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "STR-09",
+          "group": "STR",
+          "title": "Stato Play Console/App Store dimostrato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": "play_console",
+          "declared_status": "NOT_VERIFIED",
+          "independently_verified": false
+        },
+        {
+          "id": "STR-10",
+          "group": "STR",
+          "title": "Distribuzione interna e installazione testate",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-01",
+          "group": "MON",
+          "title": "Acquisti validati nel canale Store se presenti",
+          "status": "NOT_APPLICABLE",
+          "manifest_gate": "billing_verification",
+          "declared_status": "NOT_APPLICABLE",
+          "independently_verified": false
+        },
+        {
+          "id": "MON-02",
+          "group": "MON",
+          "title": "Ripristino acquisti verificato",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-03",
+          "group": "MON",
+          "title": "Revoca/rimborso entitlements corretti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-04",
+          "group": "MON",
+          "title": "Protezione privilegi Premium",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-05",
+          "group": "MON",
+          "title": "Consenso ads applicato dove necessario",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-06",
+          "group": "MON",
+          "title": "Rimozione ads Pro se promessa",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-07",
+          "group": "MON",
+          "title": "SDK annunci e identificativi produzione corretti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-08",
+          "group": "MON",
+          "title": "Errori acquisto e rete gestiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-09",
+          "group": "MON",
+          "title": "Test sandbox o internal test eseguiti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "MON-10",
+          "group": "MON",
+          "title": "Prezzi e disclosure commerciali coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-01",
+          "group": "OPS",
+          "title": "Canale assistenza attivo",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-02",
+          "group": "OPS",
+          "title": "Telemetria conforme privacy se presente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-03",
+          "group": "OPS",
+          "title": "Crash reporting configurato se presente",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-04",
+          "group": "OPS",
+          "title": "Alert operativi proporzionati",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-05",
+          "group": "OPS",
+          "title": "Note di rilascio corrispondenti alle funzioni",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-06",
+          "group": "OPS",
+          "title": "Registro cambiamenti e versione coerenti",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-07",
+          "group": "OPS",
+          "title": "Rollout controllato e piano arresto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-08",
+          "group": "OPS",
+          "title": "Piano rollback/mitigazione",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-09",
+          "group": "OPS",
+          "title": "Comunicazione aggiornamenti privacy",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        },
+        {
+          "id": "OPS-10",
+          "group": "OPS",
+          "title": "Monitoraggio post-release previsto",
+          "status": "NOT_VERIFIED",
+          "manifest_gate": null,
+          "declared_status": null,
+          "independently_verified": false
+        }
       ],
-      "known_external_blockers": [],
-      "authority": "ADVISORY_ONLY"
+      "counts": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 3,
+        "NOT_VERIFIED": 97,
+        "PASS": 0
+      },
+      "gates": {
+        "privacy_public": "NOT_VERIFIED",
+        "privacy_in_app": "NOT_VERIFIED",
+        "data_safety": "NOT_VERIFIED",
+        "permission_disclosures": "NOT_VERIFIED",
+        "support_contact": "NOT_VERIFIED",
+        "signed_release": "NOT_VERIFIED",
+        "physical_qa": "NOT_VERIFIED",
+        "store_listing": "NOT_VERIFIED",
+        "store_assets": "NOT_VERIFIED",
+        "play_console": "NOT_VERIFIED",
+        "account_deletion": "NOT_APPLICABLE",
+        "ads_consent": "NOT_APPLICABLE",
+        "billing_verification": "NOT_APPLICABLE",
+        "fgs_declaration": "NOT_VERIFIED"
+      },
+      "blockers": [
+        "Release Kit gate privacy_public: NOT_VERIFIED",
+        "Release Kit gate privacy_in_app: NOT_VERIFIED",
+        "Release Kit gate data_safety: NOT_VERIFIED",
+        "Release Kit gate permission_disclosures: NOT_VERIFIED",
+        "Release Kit gate support_contact: NOT_VERIFIED",
+        "Release Kit gate signed_release: NOT_VERIFIED",
+        "Release Kit gate physical_qa: NOT_VERIFIED",
+        "Release Kit gate store_listing: NOT_VERIFIED",
+        "Release Kit gate store_assets: NOT_VERIFIED",
+        "Release Kit gate play_console: NOT_VERIFIED",
+        "Release Kit gate fgs_declaration: NOT_VERIFIED"
+      ],
+      "known_external_blockers": [
+        "Verifica fisica GPS/background e OEM FGS",
+        "Release signing e artifact esatto",
+        "Play Console/privacy/disclosure della posizione"
+      ],
+      "authority": "ADVISORY_ONLY",
+      "package_id": "com.riccardopinato.trail_path"
     },
     {
       "name": "Rotate 180°",
@@ -2987,7 +7642,7 @@
     {
       "name": "Send to PC",
       "repository": "riccardopinato/Send-to-pc",
-      "source_sha": "eeab25b52dfe963938d02df6b424c22f77738c46",
+      "source_sha": "8c88ca0f3d774b3c7892b07cad50e07f7acc5c0b",
       "manifest_git_blob_sha": "3ca4598b456b4b48e385a2ea89d73262521bcc7f",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
@@ -3931,7 +8586,11 @@
         "Release Kit gate ads_consent: NOT_VERIFIED",
         "Release Kit gate fgs_declaration: NOT_VERIFIED"
       ],
-      "known_external_blockers": [],
+      "known_external_blockers": [
+        "Versione main 1.27.3; QA firmata 1.28.4 su branch separato, non candidata Store",
+        "Test fisici TLS trasferimenti e aggiornamento in-place",
+        "UMP/AdMob, app-ads.txt, privacy pubblica e Play"
+      ],
       "authority": "ADVISORY_ONLY",
       "package_id": "com.riccardopinato.inviaalpc"
     },
