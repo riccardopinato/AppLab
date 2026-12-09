@@ -41,9 +41,9 @@
     {
       "name": "Art Drift",
       "repository": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
-      "source_sha": "7d8260a50c5639348b3bb7d7cce2313fbc4fb1e0",
+      "source_sha": "dac4e9267dcecb5ebc0d7c22605f42030536c709",
       "manifest": "snapshots/ArtDrift_manifest.json",
-      "manifest_blob_sha": "9c113db79a811441bd700b24d9c229e7b8f6fe93",
+      "manifest_blob_sha": "47902f883a7d76ab034a221e216e5e45053017c7",
       "known_external_blockers": [
         "Diritti e attribution opere su asset finali",
         "Test wallpaper e canvas su dispositivi reali",
@@ -66,9 +66,9 @@
     {
       "name": "Cooking Anime",
       "repository": "riccardopinato/CookingAnime",
-      "source_sha": "d9eac7337f977d15827b1593747acf3179e5a6d0",
+      "source_sha": "e6877b6057b1aaba7096c570e1865601433c1a4d",
       "manifest": "snapshots/CookingAnime_manifest.json",
-      "manifest_blob_sha": "85a152122e5b4810400a2824d248f47ad832fc6c",
+      "manifest_blob_sha": "152ddcde8175f08c32c4dc0a5bd4011e45fb662e",
       "known_external_blockers": [
         "Privacy HTTPS e Data Safety da completare",
         "Firma e device acceptance della build finale",

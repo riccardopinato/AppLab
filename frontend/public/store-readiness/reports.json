@@ -2877,8 +2877,8 @@
     {
       "name": "Art Drift",
       "repository": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
-      "source_sha": "7d8260a50c5639348b3bb7d7cce2313fbc4fb1e0",
-      "manifest_git_blob_sha": "9c113db79a811441bd700b24d9c229e7b8f6fe93",
+      "source_sha": "dac4e9267dcecb5ebc0d7c22605f42030536c709",
+      "manifest_git_blob_sha": "47902f883a7d76ab034a221e216e5e45053017c7",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
       "store_certified": false,
@@ -4785,8 +4785,8 @@
     {
       "name": "Cooking Anime",
       "repository": "riccardopinato/CookingAnime",
-      "source_sha": "d9eac7337f977d15827b1593747acf3179e5a6d0",
-      "manifest_git_blob_sha": "85a152122e5b4810400a2824d248f47ad832fc6c",
+      "source_sha": "e6877b6057b1aaba7096c570e1865601433c1a4d",
+      "manifest_git_blob_sha": "152ddcde8175f08c32c4dc0a5bd4011e45fb662e",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
       "store_certified": false,
