@@ -316,31 +316,31 @@
     {
       "name": "Corpo Umano",
       "repository": "riccardopinato/App-corpo-umano",
-      "source_main_sha": "65c79df53209e727918d316bb2fa6b625a15c6fa",
-      "proposal_pr": 4,
-      "release_kit": "STAGING_PR_NOT_ON_MAIN",
-      "platform_stage": "NATIVE_SCAFFOLD_NOT_COMMITTED",
-      "application_id": null,
+      "source_main_sha": "bbc26006a99c4a4c1c3190b5cd368cbdf878ba0a",
+      "proposal_pr": 5,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.riccardopinato.edu_01",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [
-        "No verified releasable Android applicationId for current active source"
+        "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ]
     },
     {
       "name": "Notes Ecosistema",
       "repository": "riccardopinato/Notes-Ecosistema",
-      "source_main_sha": "22892b336e4587dc2daa1e8df970b873e72e41d7",
-      "proposal_pr": 109,
-      "release_kit": "STAGING_PR_NOT_ON_MAIN",
-      "platform_stage": "FLUTTER_NATIVE_PACKAGE_UNRESOLVED",
-      "application_id": null,
+      "source_main_sha": "51bda13fe30996c80a3c3aa82566896d82509c55",
+      "proposal_pr": 110,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "it.notes.ecosystem.lymlyc",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [
-        "No verified releasable Android applicationId for current active source"
+        "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ]
     },
     {
@@ -348,14 +348,14 @@
       "repository": "riccardopinato/Wonderlog",
       "source_main_sha": "85a6fbcc914224b6753d9e405cc8fbc2e4d40cc6",
       "proposal_pr": 32,
-      "release_kit": "STAGING_PR_NOT_ON_MAIN",
-      "platform_stage": "FLUTTER_MIGRATION_NATIVE_UNRESOLVED",
-      "application_id": null,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.aistudio.wanderlogmemories.pqrzmx",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [
-        "No verified releasable Android applicationId for current active source"
+        "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ]
     },
     {
@@ -363,14 +363,14 @@
       "repository": "riccardopinato/Adaptive-Landscape-Android",
       "source_main_sha": "ae76dea3af9e23dfd078107ad9ee40af2e7041ed",
       "proposal_pr": 43,
-      "release_kit": "STAGING_PR_NOT_ON_MAIN",
-      "platform_stage": "BOOTSTRAP_ANDROID_ID_UNRESOLVED",
-      "application_id": null,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "it.riccardopinato.adaptive_landscape",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [
-        "No verified releasable Android applicationId for current active source"
+        "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ]
     },
     {
@@ -378,14 +378,14 @@
       "repository": "riccardopinato/GalleryDrift",
       "source_main_sha": "469cdb3463734dcecc8f72d16947a2240a7a4667",
       "proposal_pr": 26,
-      "release_kit": "STAGING_PR_NOT_ON_MAIN",
-      "platform_stage": "SOURCE_NOT_IMPORTED",
-      "application_id": null,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.riccardopinato.gallerydrift",
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [
-        "No verified releasable Android applicationId for current active source"
+        "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ]
     },
     {

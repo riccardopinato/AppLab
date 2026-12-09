@@ -7,8 +7,8 @@
 | Coorte | Quantità | Significato |
 |---|---:|---|
 | Release Kit già su main | 10 | Inventario stabile pre-esistente; non certificazione Play |
-| Release Kit nuovo via PR | 11 | Android applicationId identificato, PR in corso, 14 gate senza PASS, CI pinned |
-| Staging di sviluppo via PR | 10 | Pacchetto Android non verificabile o progetto web/design; niente manifest v1 inventato |
+| Release Kit nuovo via PR | 16 | Android applicationId identificato, PR in corso, 14 gate senza PASS, CI pinned |
+| Staging di sviluppo via PR | 5 | Pacchetto Android non verificabile o progetto web/design; niente manifest v1 inventato |
 | Infra/donor/riferimenti | 14 | Non sono singole app Android da caricare su Play |
 
 ## Due P0 trasversali
@@ -25,3 +25,15 @@
 - Dove mancano package/Android source, lasciare il progetto in STAGING finché esiste una vera candidata.
 - Mantenere account merchant/trader/fiscalità/contatti come decisioni del titolare; non inventare policy GDPR, certificazioni o attività Play Console.
 - Eseguire `python3 scripts/check_play_portfolio.py` e i test in `tests/store_readiness` dopo ogni modifica.
+
+## Correzione del censimento dopo ispezione degli script Android
+
+La prima classificazione STAGING di **Wonderlog**, **Notes Ecosistema**, **GalleryDrift**, **Adaptive Landscape** e **Corpo Umano** era eccessivamente prudente: il manifest Gradle è generato in CI ma il package è esplicitamente fissato da script e procedure. Le rispettive PR sono state promosse a **Release Kit v1 con 14 gate senza PASS**, mantenendo separato il rilascio Play.
+
+- Wonderlog: `com.aistudio.wanderlogmemories.pqrzmx`; **preservare identità legacy** per upgrade Room→Drift e firme.
+- Notes Ecosistema: `it.notes.ecosystem.lymlyc`; CI Flutter con patch package protetta.
+- GalleryDrift: `com.riccardopinato.gallerydrift`; workflow Flutter e documentazione firma.
+- Adaptive Landscape: `it.riccardopinato.adaptive_landscape`; bootstrap Flutter deterministico.
+- Corpo Umano: `com.riccardopinato.edu_01`; Android generato da workflow con org/project name fissi.
+
+Dopo la revisione le coorti sono **10 su main + 16 PR Release Kit + 5 PR STAGING + 14 esclusioni**. Le PR non sono contate integrate finché non risultano realmente merged.
