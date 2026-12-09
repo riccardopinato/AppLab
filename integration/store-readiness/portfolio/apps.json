@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "record_type": "APP_FACTORY_PLAY_PORTFOLIO_DISCOVERY",
+  "authority": "SOURCE_ONLY_ADVISORY",
+  "snapshot_date": "2026-12-09",
+  "app_records": [
+    {
+      "name": "Battery Guard",
+      "repository": "riccardopinato/Battery_Guard",
+      "source_main_sha": "9a1ca62cd27d9f5567bb9da7b1821a54f1383d50",
+      "proposal_pr": null,
+      "release_kit": "ON_MAIN_DECLARATION",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "Produzione: verifica firma e certificato",
+        "Play Billing: backend acquisti e revoche",
+        "Test fisici Samsung e Xiaomi/Redmi",
+        "Play Internal Testing e dichiarazioni FGS",
+        "Privacy pubblica, Data Safety, Ads/UMP"
+      ]
+    },
+    {
+      "name": "Android Omni Cleaner",
+      "repository": "riccardopinato/Android-Omni-Cleaner",
+      "source_main_sha": "697972517d63e5e47e6010007855fa2c189ebee8",
+      "proposal_pr": null,
+      "release_kit": "ON_MAIN_DECLARATION",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": []
+    },
+    {
+      "name": "Anna's Diary",
+      "repository": "riccardopinato/Agenda-per-Anna",
+      "source_main_sha": "4194babc9aa0d331ec7d09fb2f178764d6871b78",
+      "proposal_pr": null,
+      "release_kit": "ON_MAIN_DECLARATION",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "Verifica dispositivo Android e aggiornamento installato",
+        "Accettazione account, cloud sync e cancellazione",
+        "Premium/RevenueCat, privacy e Play"
+      ]
+    },
+    {
+      "name": "Art Drift",
+      "repository": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
+      "source_main_sha": "dac4e9267dcecb5ebc0d7c22605f42030536c709",
+      "proposal_pr": null,
+      "release_kit": "ON_MAIN_DECLARATION",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "Diritti e attribution opere su asset finali",
+        "Test wallpaper e canvas su dispositivi reali",
+        "Firma definitiva, privacy pubblica e Play"
+      ]
+    },
+    {
+      "name": "World Days",
+      "repository": "riccardopinato/World-Days",
+      "source_main_sha": "c96cc963f1e1e339bc1fb6012bc16ee10d9919e0",
+      "proposal_pr": null,
+      "release_kit": "ON_MAIN_DECLARATION",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": true,
+      "owner_blockers": [
+        "Sospensione pubblicazione/Android signing e test fisici per decisione proprietario",
+        "Verifica locale widget/notifiche e dati editoriali",
+        "UMP/AdMob, Billing e Data Safety in futuro"
+      ]
+    },
+    {
+      "name": "Cooking Anime",
+      "repository": "riccardopinato/CookingAnime",
+      "source_main_sha": "e6877b6057b1aaba7096c570e1865601433c1a4d",
+      "proposal_pr": null,
+      "release_kit": "ON_MAIN_DECLARATION",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "Privacy HTTPS e Data Safety da completare",
+        "Firma e device acceptance della build finale",
+        "Listing/asset Store e diritti immagini"
+      ]
+    },
+    {
+      "name": "TrailPath",
+      "repository": "riccardopinato/TrailPath",
+      "source_main_sha": "cda2af9a7c583e4adeac7c5d522fbb447e91fa1f",
+      "proposal_pr": null,
+      "release_kit": "ON_MAIN_DECLARATION",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "Verifica fisica GPS/background e OEM FGS",
+        "Release signing e artifact esatto",
+        "Play Console/privacy/disclosure della posizione"
+      ]
+    },
+    {
+      "name": "Rotate 180°",
+      "repository": "riccardopinato/180FlipCharge",
+      "source_main_sha": "5e16ca86e725633a2724d378a1d2616cf91363ea",
+      "proposal_pr": null,
+      "release_kit": "ON_MAIN_DECLARATION",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": []
+    },
+    {
+      "name": "Send to PC",
+      "repository": "riccardopinato/Send-to-pc",
+      "source_main_sha": "0b9f9d5fb03328edb2d06be56d49694d7fb2054f",
+      "proposal_pr": null,
+      "release_kit": "ON_MAIN_DECLARATION",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "Versione main 1.27.3; QA firmata 1.28.4 su branch separato, non candidata Store",
+        "Test fisici TLS trasferimenti e aggiornamento in-place",
+        "UMP/AdMob, app-ads.txt, privacy pubblica e Play"
+      ]
+    },
+    {
+      "name": "TasteAI",
+      "repository": "riccardopinato/TasteAI",
+      "source_main_sha": "ec13b57690da53fb6d2b192a14b90af2dd5de021",
+      "proposal_pr": null,
+      "release_kit": "ON_MAIN_DECLARATION",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": []
+    },
+    {
+      "name": "CamperBoss",
+      "repository": "riccardopinato/CamperBoss",
+      "source_main_sha": "fe3b10d435e120cc952a90cd6bc06c66b6b2521a",
+      "proposal_pr": 34,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.camperboss.camperboss",
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "PR migrates targetSdk 35->36; requires CI and device QA"
+      ]
+    },
+    {
+      "name": "FrameLab (app-fotografia)",
+      "repository": "riccardopinato/app-fotografia",
+      "source_main_sha": "d310ab4e549f4c9cdb6f081e902cba3e469635e9",
+      "proposal_pr": 20,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.framelab.framelab",
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
+      ]
+    },
+    {
+      "name": "FrameLab (Google AI Studio)",
+      "repository": "riccardopinato/FrameLab-Google-AI-Studio",
+      "source_main_sha": "5ce96a6f312acb57b6b1f1e2dc3727eae3f7a209",
+      "proposal_pr": 11,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.framelab.framelab",
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
+      ]
+    },
+    {
+      "name": "PDF Unifier",
+      "repository": "riccardopinato/PDF-Unifier",
+      "source_main_sha": "03acc73ad8122a8aac4ee1c728f9875791bb4c49",
+      "proposal_pr": 4,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.aistudio.pdfunifier.bkmwzq",
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": []
+    },
+    {
+      "name": "Notification Control",
+      "repository": "riccardopinato/Notification-Control",
+      "source_main_sha": "3a38648f730fff591a85e48b5f4757073adc4663",
+      "proposal_pr": 38,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.riccardopinato.notificationcontrol",
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": []
+    },
+    {
+      "name": "Tabletop Motion Alarm",
+      "repository": "riccardopinato/Tabletop-Motion-Alarm",
+      "source_main_sha": "04bb247a736289eb85de7506ae7abdd315a72a7b",
+      "proposal_pr": 11,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.riccardopinato.tabletopalarm",
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": []
+    },
+    {
+      "name": "FocuSense",
+      "repository": "riccardopinato/FocuSense",
+      "source_main_sha": "99cce9e78963238854e3bbf4fb9c3f6e5e79d6ed",
+      "proposal_pr": 9,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.utilitylab.focussense",
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": []
+    },
+    {
+      "name": "Pockara / Pocket Guard",
+      "repository": "riccardopinato/Pocket-Guard",
+      "source_main_sha": "fbe2dbdabe4f6b7c90c12c906b8a48d41dbef6fd",
+      "proposal_pr": 11,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.riccardopinato.pocketguard",
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": []
+    },
+    {
+      "name": "Phone Guard",
+      "repository": "riccardopinato/Phone-Guard",
+      "source_main_sha": "0586b41ef439b4ac20a834ac74c9c3d8186fa82a",
+      "proposal_pr": 15,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.riccardopinato.phoneguard",
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": []
+    },
+    {
+      "name": "CashMate AI",
+      "repository": "riccardopinato/CashMateAI",
+      "source_main_sha": "14035dbfd630d860da83adad08ba216cbcb31b7c",
+      "proposal_pr": 6,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.aistudio.cashmate.aqzwlx",
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": []
+    },
+    {
+      "name": "GenitoriAI / ParentsAI",
+      "repository": "riccardopinato/ParentsAI",
+      "source_main_sha": "283ba90bb337b36bfb3487f63a32022acf266894",
+      "proposal_pr": 3,
+      "release_kit": "OPEN_PR_NOT_ON_MAIN",
+      "platform_stage": "ANDROID_SOURCE_RECORDED",
+      "application_id": "com.aistudio.genitoriai.vpxmbq",
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": []
+    },
+    {
+      "name": "Corpo Umano",
+      "repository": "riccardopinato/App-corpo-umano",
+      "source_main_sha": "65c79df53209e727918d316bb2fa6b625a15c6fa",
+      "proposal_pr": 4,
+      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "platform_stage": "NATIVE_SCAFFOLD_NOT_COMMITTED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "No verified releasable Android applicationId for current active source"
+      ]
+    },
+    {
+      "name": "Notes Ecosistema",
+      "repository": "riccardopinato/Notes-Ecosistema",
+      "source_main_sha": "22892b336e4587dc2daa1e8df970b873e72e41d7",
+      "proposal_pr": 109,
+      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "platform_stage": "FLUTTER_NATIVE_PACKAGE_UNRESOLVED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "No verified releasable Android applicationId for current active source"
+      ]
+    },
+    {
+      "name": "Wonderlog",
+      "repository": "riccardopinato/Wonderlog",
+      "source_main_sha": "85a6fbcc914224b6753d9e405cc8fbc2e4d40cc6",
+      "proposal_pr": 32,
+      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "platform_stage": "FLUTTER_MIGRATION_NATIVE_UNRESOLVED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "No verified releasable Android applicationId for current active source"
+      ]
+    },
+    {
+      "name": "Adaptive Landscape / Deskland",
+      "repository": "riccardopinato/Adaptive-Landscape-Android",
+      "source_main_sha": "ae76dea3af9e23dfd078107ad9ee40af2e7041ed",
+      "proposal_pr": 43,
+      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "platform_stage": "BOOTSTRAP_ANDROID_ID_UNRESOLVED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "No verified releasable Android applicationId for current active source"
+      ]
+    },
+    {
+      "name": "GalleryDrift",
+      "repository": "riccardopinato/GalleryDrift",
+      "source_main_sha": "469cdb3463734dcecc8f72d16947a2240a7a4667",
+      "proposal_pr": 26,
+      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "platform_stage": "SOURCE_NOT_IMPORTED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "No verified releasable Android applicationId for current active source"
+      ]
+    },
+    {
+      "name": "Neon Arcade Runner",
+      "repository": "riccardopinato/Neon-arcade-runner",
+      "source_main_sha": "53cfae4b6cca45ce0e3b9d5c74a483a16329f374",
+      "proposal_pr": 7,
+      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "platform_stage": "WEB_CAPACITOR_ANDROID_BRIDGE_MISSING",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "No verified releasable Android applicationId for current active source"
+      ]
+    },
+    {
+      "name": "Cozy Game",
+      "repository": "riccardopinato/Cozy-game-nome-da-scegliere-",
+      "source_main_sha": "09709a681ed25c9e9be43db71b9b5fd284b08e90",
+      "proposal_pr": 4,
+      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "platform_stage": "DESIGN_ONLY_NO_APP_CODE",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "No verified releasable Android applicationId for current active source"
+      ]
+    },
+    {
+      "name": "MagnetoMetalli",
+      "repository": "riccardopinato/Magnetometro",
+      "source_main_sha": "c6a83694f11d3faac5eb391acb81a5197622cfc1",
+      "proposal_pr": 2,
+      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "platform_stage": "SOURCE_NOT_IMPORTED",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "No verified releasable Android applicationId for current active source"
+      ]
+    },
+    {
+      "name": "Gitiasei / Leonida Signal",
+      "repository": "riccardopinato/gitiasei",
+      "source_main_sha": "1042529990aba6476e7e3cd6c871522cc26fbe94",
+      "proposal_pr": 10,
+      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "platform_stage": "WEB_PWA_CONCEPT_NO_ANDROID_RELEASE",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "No verified releasable Android applicationId for current active source"
+      ]
+    },
+    {
+      "name": "Interview Prep Coach",
+      "repository": "riccardopinato/desktop-tutorial",
+      "source_main_sha": "02c814d0c4fbb0b1c6e907e15f2d22a2519e4bc7",
+      "proposal_pr": 9,
+      "release_kit": "STAGING_PR_NOT_ON_MAIN",
+      "platform_stage": "WEB_PWA_NO_ANDROID_RELEASE",
+      "application_id": null,
+      "store_certified": false,
+      "release_authorized": false,
+      "release_hold": false,
+      "owner_blockers": [
+        "No verified releasable Android applicationId for current active source"
+      ]
+    }
+  ],
+  "excluded_repositories": [
+    {
+      "repository": "riccardopinato/btrader",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/1000-AI-collection-tools",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/AppLab",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/App-Factory-Core",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/Analisi-delle-mie-stelle-github",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/Design-App",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/Idee-app-Archivi-riferimenti",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/App-Factory-Agent-Core",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/Finance-Intelligence-Agent",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/Interactive-Scene-Core",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/Audit-progetto",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/Siti-belli-e-interessanti-per-idee",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/App-Factory-AI-Models",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    },
+    {
+      "repository": "riccardopinato/App-Factory-Engines",
+      "reason": "INFRASTRUCTURE_OR_REFERENCE_NOT_STANDALONE_ANDROID_APP"
+    }
+  ],
+  "release_authority": "NONE",
+  "play_submission_actions_enabled": false
+}
