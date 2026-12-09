@@ -30,15 +30,15 @@ Wonderlog, Notes Ecosistema, GalleryDrift, Adaptive Landscape e Corpo Umano hann
 2. **CamperBoss:** targetSdk 35 sul main osservato; la PR #34 propone 36. Il manifest burocratico e l'upgrade non valgono finché non risultano su main, con CI e collaudo pertinente.
 3. **World Days:** `release_hold=true` vincolante. Il lavoro documentale non autorizza firma, pubblicazione o attivazione commerciale.
 
-## Ordine corretto dei passaggi
+## Prossimi passaggi, dopo P1
 
-1. Verificare le 8 PR Android ancora aperte e 4 di staging mediante CI/review/exact-head, conservando i blocchi effettivi.
-2. Per le 11 app col nuovo manifest su main, leggere i byte da quel `source_main_sha`, controllare il `manifest_blob_sha` e prepararne gli snapshot immutabili senza falsi PASS. **Questa PR non amplia la dashboard storica né ne dichiara completata l'acquisizione.**
-3. Soltanto dopo, estendere esplicitamente `integration/store-readiness/apps.json`, `reports.json`, i test e `store_operations.py` con i nuovi manifest. Non cambiare in modo tacito `10` in `18` negli indicatori e non confondere un'integrazione di schema con prove Play.
-4. App prive di source Android distribuibile rimangono in staging, senza ID, URL Privacy, Ads, acquisti, certificazioni o chiavi inventate.
-5. Il titolare mantiene le decisioni fiscali, identità merchant/trader, fasce di età, contatti e invii Play Console. Verificare le policy ufficiali correnti prima di un invio.
+1. **CamperBoss#34**: verificare il retry AppLab dopo il guasto all'installazione di NDK; mantenere PR aperta fino a CI finale e richiesta esplicita di merge secondo `AGENTS.md`.
+2. **25 manifest acquisiti**: `source_main_sha`, Git `manifest_blob_sha`, 100 controlli per app e generatore Store Operations già riconciliati. Nessun PASS indipendente, Store/Play o certificazione fisica dedotti dal documento.
+3. **Cinque staging su main**: preservare `STAGING.json`, `staging_blob_sha`, `staging_source_sha`, stato e assenza di release Kit Android; implementazione e approvazione del prodotto sono blocchi separati.
+4. Per eventuali app future, acquisire il Release Kit solo dopo merge su main con prove immutabili, eseguire CI esatta e preservare Hold World Days e collisione FrameLab.
+5. Le dichiarazioni legali, fiscali, merchant/trader, target audience e la pubblicazione Play restano responsabilità del titolare e necessitano evidenze esterne.
 
-Controllo: `python3 scripts/check_play_portfolio.py`, poi `python3 -m unittest discover -s tests/store_readiness -v`. **Nessuna spunta è prova indipendente**.
+Controlli: `python3 scripts/check_play_portfolio.py`, `python3 -m unittest discover -s tests/store_readiness -v`. **Document integrity ≠ Store readiness.**
 
 ## Acquisizione storica snapshot 21 app — 09/12/2026
 

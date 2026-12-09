@@ -25,7 +25,7 @@ Rotate 180°, Send to PC e TasteAI sono inclusi con manifest esatti e stati dich
 
 ## Fascicoli di preparazione Play Console
 
-Vedi [Store Operations](STORE_OPERATIONS.md) per generare dieci handoff distinti con obblighi di codice, QA fisica e completamento manuale di Play Console. Il generatore è advisory, non firma né pubblica alcun AAB.
+Vedi [Store Operations](STORE_OPERATIONS.md) per generare 25 handoff distinti con obblighi di codice, QA fisica e completamento manuale di Play Console. Il generatore è advisory, non firma né pubblica alcun AAB.
 
 ## Seconda ondata — 11 acquisizioni source-pinned (09/12/2026)
 
