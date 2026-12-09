@@ -19,6 +19,15 @@ class CommittedReadinessSnapshotTests(unittest.TestCase):
         self.assertEqual(report["authority"], "ADVISORY_ONLY")
         self.assertEqual(report["release_authority"], "NONE")
         self.assertEqual(report["catalog_blob_sha"], inventory["catalog_blob_sha"])
+        catalog_file = base / "catalog_snapshot.json"
+        catalog_raw = catalog_file.read_bytes()
+        self.assertEqual(sr.git_blob_sha(catalog_raw), inventory["catalog_blob_sha"])
+        canonical = json.loads(catalog_raw)
+        controls = sr.validate_catalog(canonical)
+        expected = [(c["id"], c["group"], c["title"], c.get("manifest_gate")) for c in controls]
+        self.assertEqual(len(set(c[0] for c in expected)), 100)
+        mapped_gates = {c[3] for c in expected if c[3]}
+        self.assertEqual(len(mapped_gates), 14)
         reports = {r["repository"]: r for r in report["apps"]}
         self.assertEqual(len(reports), 10)
         for app in inventory["apps"]:
@@ -44,6 +53,15 @@ class CommittedReadinessSnapshotTests(unittest.TestCase):
                 self.assertEqual(r["known_external_blockers"], app["known_external_blockers"])
                 self.assertEqual(r["gates"], {k: v["status"] for k, v in doc["gates"].items()})
                 self.assertEqual(len(r["gates"]), 14)
+                self.assertEqual(set(r["gates"]), mapped_gates)
+                report_controls = [(c["id"], c["group"], c["title"], c["manifest_gate"]) for c in r["controls"]]
+                # This must fail even when a duplicated/omitted ID keeps the total at 100.
+                self.assertEqual(report_controls, expected)
+                self.assertEqual(len({c[0] for c in report_controls}), 100)
+                self.assertEqual(r["counts"], {
+                    state: sum(c["status"] == state for c in r["controls"])
+                    for state in sr.VALID
+                })
                 self.assertEqual(r["counts"]["PASS"], 0)
                 self.assertTrue(all(not c["independently_verified"] and c["status"] != "PASS" for c in r["controls"]))
                 for control in r["controls"]:
