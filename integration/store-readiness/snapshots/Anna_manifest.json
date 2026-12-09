@@ -1,0 +1,87 @@
+{
+  "release_kit_version": 1,
+  "app": {
+    "name": "Anna's Diary",
+    "repository": "riccardopinato/Agenda-per-Anna",
+    "platform": "android",
+    "framework": "flutter",
+    "application_id": "com.riccardopinato.agenda_per_anna"
+  },
+  "capabilities": {
+    "accounts": true,
+    "ads": false,
+    "in_app_purchases": true,
+    "cloud_sync": true,
+    "foreground_service": false,
+    "sensitive_permissions": true
+  },
+  "links": {
+    "privacy_policy": null,
+    "support": null,
+    "account_deletion": null
+  },
+  "documents": {
+    "privacy_in_app": "lib/src/screens/backup_settings.dart",
+    "data_inventory": "docs/PLAY_STORE_DATA_SAFETY.md",
+    "release_checklist": "docs/V100_E_DISTRIBUTION_STORE_READINESS.md",
+    "store_listing": "docs/PLAY_STORE_LISTING.md"
+  },
+  "gates": {
+    "privacy_public": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "privacy_in_app": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "data_safety": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "permission_disclosures": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "support_contact": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "signed_release": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "physical_qa": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "store_listing": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "store_assets": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "play_console": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "account_deletion": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "ads_consent": {
+      "status": "NOT_APPLICABLE",
+      "evidence": []
+    },
+    "billing_verification": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "fgs_declaration": {
+      "status": "NOT_APPLICABLE",
+      "evidence": []
+    }
+  }
+}

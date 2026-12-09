@@ -1,0 +1,87 @@
+{
+  "release_kit_version": 1,
+  "app": {
+    "name": "Notification Control",
+    "repository": "riccardopinato/Notification-Control",
+    "platform": "android",
+    "framework": "kotlin",
+    "application_id": "com.riccardopinato.notificationcontrol"
+  },
+  "capabilities": {
+    "accounts": true,
+    "ads": false,
+    "in_app_purchases": true,
+    "cloud_sync": false,
+    "foreground_service": false,
+    "sensitive_permissions": true
+  },
+  "links": {
+    "privacy_policy": null,
+    "support": null,
+    "account_deletion": null
+  },
+  "documents": {
+    "privacy_in_app": null,
+    "data_inventory": "release-kit/PLAY_PREPARATION.md",
+    "release_checklist": "release-kit/PLAY_PREPARATION.md",
+    "store_listing": null
+  },
+  "gates": {
+    "privacy_public": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "privacy_in_app": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "data_safety": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "permission_disclosures": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "support_contact": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "signed_release": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "physical_qa": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "store_listing": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "store_assets": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "play_console": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "account_deletion": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "ads_consent": {
+      "status": "NOT_APPLICABLE",
+      "evidence": []
+    },
+    "billing_verification": {
+      "status": "NOT_VERIFIED",
+      "evidence": []
+    },
+    "fgs_declaration": {
+      "status": "NOT_APPLICABLE",
+      "evidence": []
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# AppLab — Store Readiness advisory MVP
+Stato: CANDIDATE. La dashboard `/store-readiness/` è uno **snapshot statico** e non un monitoraggio live. Non emette certificazione, GO/NO-GO automatico né upload Play.
+
+## Autorità
+Factory Core catalogo `release-kit/v1/store-readiness/controls.json`, Release Kit v1 per dichiarazioni, AppLab `release_assurance.py` per trusted runtime/certification, release gate per-app e prove della Console. **Mai** promuovere `gates.*.status=PASS` dichiarato a PASS indipendente.
+
+## Rigenerazione
+Con checkout di App-Factory-Core e AppLab:
+```bash
+python3 scripts/store_readiness.py \
+  --catalog ../App-Factory-Core/release-kit/v1/store-readiness/controls.json \
+  --apps integration/store-readiness/apps.json \
+  --output frontend/public/store-readiness/reports.json
+python3 -m unittest discover -s tests/store_readiness -v
+cd frontend && npm ci && npm run build
+```
+
+Per ogni snapshot, fissare `source_sha` da GitHub e `manifest_blob_sha` del file reale. Il generatore verifica il Git blob, la corrispondenza repo, gli stati e 100 ID. Questa è **integrità del documento**, non validazione semantica dei dati, test di dispositivo o firma della release. Applicazioni senza manifest restano ONBOARDING_PENDING senza dati inventati.
+
+## Pilota Battery Guard
+Repo `riccardopinato/Battery_Guard`, source `86666e9678ecd2765283d263f05b0190b3b9afb1`. I 14 gate del manifest sono 13 NOT_VERIFIED e 1 NOT_APPLICABLE (account deletion dichiarata con accounts=false). Blocchi ulteriori documentati in RELEASE_GATE.md: backend Billing, firma produzione, prova fisica Samsung/Xiaomi, FGS specialUse, Ads/UMP e Console. Nessuna evidenza fisica/Play acquisita in questo MVP. La separazione `release_assurance.py` resta intatta.
+
+## Espansione
+Rotate 180°, Send to PC e TasteAI sono inclusi con manifest esatti e stati dichiarati non promossi a PASS.\n\nIl lotto 09/12/2026 ha aggiunto Anna's Diary, Art Drift, World Days, Cooking Anime e TrailPath (manifest esatto sul main di ciascuna app). Inventario: **10/10 con snapshot**, nessun PASS indipendente, tutte le app NOT_STORE_READY. Send to PC usa il nuovo SHA postmerge della PR #72, con la v1.28.4 limitata al ramo signed-QA. I source SHA non sono una certificazione device/Store; World Days mantiene il blocco pubblicazione imposto dal proprietario. Ogni aggiornamento futuro dello stato richiede una nuova acquisizione esplicita e rigenerazione del report, non avviene in tempo reale.
+
+## Fascicoli di preparazione Play Console
+
+Vedi [Store Operations](STORE_OPERATIONS.md) per generare 25 handoff distinti con obblighi di codice, QA fisica e completamento manuale di Play Console. Il generatore è advisory, non firma né pubblica alcun AAB.
+
+## Seconda ondata — 11 acquisizioni source-pinned (09/12/2026)
+
+AppLab conserva ora i manifest esatti di **21 app**: i dieci storici più undici copie da commit `main` identificati per `source_sha` e `manifest_blob_sha`. `apps.json` è il registro completo, mentre `portfolio/apps.json` conserva separatamente i restanti progetti non pronti per l'inventario dettagliato. Sono **2.100 controlli**, 100 per app, senza PASS indipendenti; `EXACT_BLOB_MATCH` significa solo integrità del documento.
+
+La collisione `com.framelab.framelab` nei due FrameLab resta esplicitamente registrata; `World-Days` mantiene l'owner HOLD. Nessuna autorizzazione alla firma, test fisico o Play. La visualizzazione è uno snapshot statico, non una certificazione.
+
+## Terza ondata — 25 Release Kit su main (09/12/2026)
+
+La dashboard contiene **25 app**, **2.500 controlli**, zero PASS indipendenti e zero certificazioni Store. Quattro nuovi snapshot sono acquisiti direttamente dai commit post-merge di Notification Control, Phone Guard, Adaptive Landscape e Gallery Drift; `apps.json` conserva `source_sha` e `manifest_blob_sha`. L'handoff operativo comprende gli stessi 25 fascicoli, senza invii a Google Play.
+
+Resta `CamperBoss#34` aperta, in verifica dopo un errore temporaneo nell'installazione dell'NDK nel workflow AppLab. I cinque progetti staging sono ora su main, con `STAGING.json` verificato tramite Git blob; nessun Android `manifest.json` utilizzabile è stato trovato e non sono conteggiati nei 2.500 controlli.
+
+`World-Days` conserva `release_hold=true`. La collisione di package fra i due FrameLab resta irrisolta. Non dedurre né firma di produzione né privacy/legal/Play/dati dispositivi dalla presenza dei documenti.

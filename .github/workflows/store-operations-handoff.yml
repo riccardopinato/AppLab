@@ -1,0 +1,36 @@
+name: Store Operations Handoff (advisory only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - integration/store-readiness/**
+      - frontend/public/store-readiness/reports.json
+      - scripts/store_operations.py
+      - tests/store_readiness/test_store_operations.py
+
+permissions:
+  contents: read
+
+jobs:
+  owner-handoff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate fail-closed handoff
+        run: python3 -m unittest discover -s tests/store_readiness -v
+      - name: Generate source-pinned preparation dossiers (no Play API or signing)
+        run: |
+          python3 scripts/store_operations.py \
+            --json build/store-ops/play-handoff.json \
+            --markdown build/store-ops/PLAY_HANDOFF.md
+      - name: Upload advisory handoff dossier
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-factory-play-handoff-advisory
+          path: build/store-ops/
+          if-no-files-found: error
+          retention-days: 30

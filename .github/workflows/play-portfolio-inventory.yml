@@ -1,0 +1,28 @@
+name: App Factory Play full portfolio inventory
+on:
+  pull_request:
+    paths:
+      - integration/store-readiness/portfolio/**
+      - scripts/check_play_portfolio.py
+      - tests/store_readiness/test_play_portfolio.py
+      - .github/workflows/play-portfolio-inventory.yml
+  push:
+    branches: [main]
+    paths:
+      - integration/store-readiness/portfolio/**
+      - integration/store-readiness/apps.json
+      - scripts/check_play_portfolio.py
+      - tests/store_readiness/test_play_portfolio.py
+      - .github/workflows/play-portfolio-inventory.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-source-inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_play_portfolio.py
+      - run: python3 -m unittest discover -s tests/store_readiness -p test_play_portfolio.py -v
