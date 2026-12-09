@@ -27,6 +27,7 @@ GATE_ACTIONS = {
     "signed_release": ("engineering", "Produrre solo su autorizzazione un AAB firmato con SHA, versione, sorgente e certificato tracciati."),
     "physical_qa": ("device", "Provare l'artifact esatto su telefono reale; registrare osservazioni e regressioni."),
     "store_listing": ("engineering", "Preparare descrizioni/localizzazioni veritiere rispetto alle funzioni realmente integrate."),
+
     "store_assets": ("engineering", "Preparare icona, feature graphic e screenshot dell'interfaccia finale; verificare i formati."),
     "play_console": ("owner", "Completare Play Console: contenuti app, classificazione, target, accesso tester e release review."),
     "account_deletion": ("owner", "Verificare cancellazione account e dati in-app + collegamento web esterno, se applicabile."),
@@ -38,7 +39,7 @@ OWNER_CHOICES = (
     "Confermare nome sviluppatore, canale di supporto e sito controllato (non inserire dati personali nel repo).",
     "Definire categoria, mercati/paesi, prezzo o modello gratuito e pubblico/età destinataria.",
     "Rispondere ai questionari Play Console su app content, classificazione e dati effettivi.",
-    "Verificare eventuali requisiti di closed testing e accesso production del proprio account.",
+    "Se l’account personale è stato creato dopo il 13/11/2023: pianificare almeno 12 tester in closed test con opt-in continuo di 14 giorni prima di richiedere accesso production.",
 )
 COMMON_DEVICE = (
     "Verificare installazione pulita, aggiornamento conservativo e avvio a freddo dell'esatto artifact.",
@@ -105,7 +106,7 @@ def build(root: Path) -> dict:
                 or report.get("counts", {}).get("PASS", 0) != 0
                 or any(c.get("independently_verified") is not False for c in report["controls"])):
             raise HandoffError("Untrusted/mismatched report: " + repo)
-        tasks = {"engineering": [], "device": list(COMMON_DEVICE), "owner": list(OWNER_CHOICES)}
+        tasks = {"engineering": ["Verificare targetSdk >= 36 per nuove app e aggiornamenti Android smartphone da agosto 2026; controllare merged manifest e requisiti Play correnti."], "device": list(COMMON_DEVICE), "owner": list(OWNER_CHOICES)}
         gate_states = {}
         for gate, (actor, description) in GATE_ACTIONS.items():
             value = gates[gate].get("status")
@@ -184,6 +185,7 @@ def markdown(data: dict) -> str:
         "- https://support.google.com/googleplay/android-developer/answer/9859455",
         "- https://support.google.com/googleplay/android-developer/answer/18265346",
         "- https://support.google.com/googleplay/android-developer/answer/14151465",
+        "- https://support.google.com/googleplay/android-developer/answer/11926878",
         "- https://support.google.com/googleplay/android-developer/answer/13392821",
         "- https://support.google.com/admob/answer/9363762",
         "",
