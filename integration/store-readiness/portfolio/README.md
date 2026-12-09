@@ -7,13 +7,13 @@
 | Coorte osservata il 09/12/2026 | N | Stato esatto |
 |---|---:|---|
 | Release Kit storico già nel registro AppLab | 10 | `ON_MAIN_DECLARATION` — attuale cohort dei 100 controlli; non certificato |
-| Nuovo Release Kit **già mergiato** su main | 8 | `MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT` — SHA main e blob manifest verificati, **non ancora acquisito** nei 100 controlli |
-| Nuovo Release Kit ancora in PR | 8 | `OPEN_PR_NOT_ON_MAIN` — non su main |
+| Nuovo Release Kit **già mergiato** su main | 11 | `MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT` — SHA main e blob manifest verificati, **non ancora acquisito** nei 100 controlli |
+| Nuovo Release Kit ancora in PR | 5 | `OPEN_PR_NOT_ON_MAIN` — non su main |
 | Progetti non ancora rilasciabili, staging **già mergiato** | 1 | `STAGING_ON_MAIN` — niente identità Android verificata |
 | Progetti non rilasciabili, staging ancora in PR | 4 | `STAGING_PR_NOT_ON_MAIN` — niente manifest v1 inventato |
 | Infrastruttura / donor / referenze | 14 | Fuori dal conteggio delle app Play |
 
-**Tracciabilità:** ogni riga applicativa conserva lo SHA `main` osservato. Per le 8 integrazioni nuove già su main conserva anche `manifest_blob_sha` e la PR storica marcata `MERGED`. Non usare lo SHA della PR come SHA di main. `proposal_pr_state` è una fotografia GitHub, non una verifica live né una certificazione.
+**Tracciabilità:** ogni riga applicativa conserva lo SHA `main` osservato. Per le 11 integrazioni nuove già su main conserva anche `manifest_blob_sha` e la PR storica marcata `MERGED`. Non usare lo SHA della PR come SHA di main. `proposal_pr_state` è una fotografia GitHub, non una verifica live né una certificazione.
 
 ## Package Android generati e cinque PR di Release Kit aggiuntive
 
@@ -33,7 +33,7 @@ Wonderlog, Notes Ecosistema, GalleryDrift, Adaptive Landscape e Corpo Umano hann
 ## Ordine corretto dei passaggi
 
 1. Verificare le 8 PR Android ancora aperte e 4 di staging mediante CI/review/exact-head, conservando i blocchi effettivi.
-2. Per le 8 app col nuovo manifest su main, leggere i byte da quel `source_main_sha`, controllare il `manifest_blob_sha` e prepararne gli snapshot immutabili senza falsi PASS. **Questa PR non amplia la dashboard storica né ne dichiara completata l'acquisizione.**
+2. Per le 11 app col nuovo manifest su main, leggere i byte da quel `source_main_sha`, controllare il `manifest_blob_sha` e prepararne gli snapshot immutabili senza falsi PASS. **Questa PR non amplia la dashboard storica né ne dichiara completata l'acquisizione.**
 3. Soltanto dopo, estendere esplicitamente `integration/store-readiness/apps.json`, `reports.json`, i test e `store_operations.py` con i nuovi manifest. Non cambiare in modo tacito `10` in `18` negli indicatori e non confondere un'integrazione di schema con prove Play.
 4. App prive di source Android distribuibile rimangono in staging, senza ID, URL Privacy, Ads, acquisti, certificazioni o chiavi inventate.
 5. Il titolare mantiene le decisioni fiscali, identità merchant/trader, fasce di età, contatti e invii Play Console. Verificare le policy ufficiali correnti prima di un invio.

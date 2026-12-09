@@ -21,8 +21,8 @@ class PortfolioCensusTests(unittest.TestCase):
         def count(state):
             return sum(r["release_kit"] == state for r in rows)
         self.assertEqual(count("ON_MAIN_DECLARATION"), 10)
-        self.assertEqual(count("MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT"), 8)
-        self.assertEqual(count("OPEN_PR_NOT_ON_MAIN"), 8)
+        self.assertEqual(count("MAIN_MANIFEST_PENDING_APPLAB_SNAPSHOT"), 11)
+        self.assertEqual(count("OPEN_PR_NOT_ON_MAIN"), 5)
         self.assertEqual(count("STAGING_ON_MAIN"), 1)
         self.assertEqual(count("STAGING_PR_NOT_ON_MAIN"), 4)
         self.assertEqual(sum(r["release_authorized"] for r in rows), 0)
