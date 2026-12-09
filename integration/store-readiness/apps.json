@@ -114,6 +114,104 @@
       "manifest": "snapshots/TasteAI_manifest.json",
       "manifest_blob_sha": "a26e250da2b013814377fc26b6fbcca1763cde0b",
       "known_external_blockers": []
+    },
+    {
+      "name": "FrameLab (app-fotografia)",
+      "repository": "riccardopinato/app-fotografia",
+      "source_sha": "a732bfb1ea540127638d7b267e4ff18184df3ab8",
+      "manifest": "snapshots/app_fotografia_manifest.json",
+      "manifest_blob_sha": "f6951039b5f3cc2d2e4d337ffa5087e672a30489",
+      "known_external_blockers": [
+        "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
+      ]
+    },
+    {
+      "name": "FrameLab (Google AI Studio repo)",
+      "repository": "riccardopinato/FrameLab-Google-AI-Studio",
+      "source_sha": "440a643def7858e609a9b20747bada10908f00ba",
+      "manifest": "snapshots/FrameLab_Google_AI_Studio_manifest.json",
+      "manifest_blob_sha": "696f35d14d074cbd3b3ada2b8831063d3d6cf9a3",
+      "known_external_blockers": [
+        "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
+      ]
+    },
+    {
+      "name": "PDF Unifier",
+      "repository": "riccardopinato/PDF-Unifier",
+      "source_sha": "dd3bf82a6365780199f17af0a7ee4eafcb4569aa",
+      "manifest": "snapshots/PDF_Unifier_manifest.json",
+      "manifest_blob_sha": "b3c6d369206332593d7593798e0b0fc722994681",
+      "known_external_blockers": []
+    },
+    {
+      "name": "Tabletop Motion Alarm",
+      "repository": "riccardopinato/Tabletop-Motion-Alarm",
+      "source_sha": "425af4a2da8e9475b38f1c7935a4d4f7311ba6f6",
+      "manifest": "snapshots/Tabletop_Motion_Alarm_manifest.json",
+      "manifest_blob_sha": "e29c1cbe439b61ffe9b3aed75cf93be1169b2290",
+      "known_external_blockers": []
+    },
+    {
+      "name": "FocuSense",
+      "repository": "riccardopinato/FocuSense",
+      "source_sha": "8ac0b00f480572eea05e2b217b56990697513f6c",
+      "manifest": "snapshots/FocuSense_manifest.json",
+      "manifest_blob_sha": "86278ddf57d7892b7312a097fa969525f3049dc7",
+      "known_external_blockers": []
+    },
+    {
+      "name": "Pockara / Pocket Guard",
+      "repository": "riccardopinato/Pocket-Guard",
+      "source_sha": "c0a773116295f98846a84d6da10ef570d19a969d",
+      "manifest": "snapshots/Pocket_Guard_manifest.json",
+      "manifest_blob_sha": "8534d907183416527f5c380ec3b3db38b6923804",
+      "known_external_blockers": []
+    },
+    {
+      "name": "CashMate AI",
+      "repository": "riccardopinato/CashMateAI",
+      "source_sha": "a0c9ee1740d32e80f9a7d895cfaa5bf259aa4019",
+      "manifest": "snapshots/CashMateAI_manifest.json",
+      "manifest_blob_sha": "57b8263e571ae600a9aa4e91ca24f849dccfb229",
+      "known_external_blockers": []
+    },
+    {
+      "name": "GenitoriAI / ParentsAI",
+      "repository": "riccardopinato/ParentsAI",
+      "source_sha": "ac01f55ceee050481abcd8d9db740157814e081d",
+      "manifest": "snapshots/ParentsAI_manifest.json",
+      "manifest_blob_sha": "303fa2ae03d1d6ffe36bda4d4009220590c94065",
+      "known_external_blockers": []
+    },
+    {
+      "name": "Corpo Umano",
+      "repository": "riccardopinato/App-corpo-umano",
+      "source_sha": "890b3345eef503bef360043c7442d537dd3c917e",
+      "manifest": "snapshots/App_corpo_umano_manifest.json",
+      "manifest_blob_sha": "1678d20a278f06f1c3b81f22dcf0a28393e76d9d",
+      "known_external_blockers": [
+        "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
+      ]
+    },
+    {
+      "name": "Notes Ecosistema",
+      "repository": "riccardopinato/Notes-Ecosistema",
+      "source_sha": "ed5cada6bc0f04e68c3ababd0c1be84b9e271920",
+      "manifest": "snapshots/Notes_Ecosistema_manifest.json",
+      "manifest_blob_sha": "aa555eea49217e1091a6642237797994e85646bc",
+      "known_external_blockers": [
+        "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
+      ]
+    },
+    {
+      "name": "Wonderlog",
+      "repository": "riccardopinato/Wonderlog",
+      "source_sha": "e34a262ed6b39dd54206a2a74601f09ff69b5549",
+      "manifest": "snapshots/Wonderlog_manifest.json",
+      "manifest_blob_sha": "9c554390d8cfd694fb3466722972580f6d5ed87b",
+      "known_external_blockers": [
+        "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
+      ]
     }
   ],
   "catalog_blob_sha": "8c8918b2526cb74ac9fcb0f00f140f686d83618e"

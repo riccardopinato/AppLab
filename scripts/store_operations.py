@@ -1,4 +1,4 @@
-"""Deterministic Play Console handoff for AppLab's ten Release Kit snapshots.
+"""Deterministic Play Console handoff for AppLab's SHA-pinned Release Kit snapshots.
 
 Produces PREPARATION ONLY tasks, never device evidence, certification, or Play changes.
 No secrets, account credentials, Play API calls, network calls, or timestamps.

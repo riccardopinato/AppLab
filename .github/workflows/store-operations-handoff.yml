@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - name: Validate fail-closed handoff
         run: python3 -m unittest discover -s tests/store_readiness -v
-      - name: Generate ten preparation dossiers (no Play API or signing)
+      - name: Generate source-pinned preparation dossiers (no Play API or signing)
         run: |
           python3 scripts/store_operations.py \
             --json build/store-ops/play-handoff.json \
