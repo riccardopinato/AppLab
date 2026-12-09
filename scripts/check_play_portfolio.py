@@ -66,6 +66,14 @@ def validate():
         if state in ("STAGING_PR_NOT_ON_MAIN", "STAGING_ON_MAIN"):
             if row.get("application_id") is not None or row.get("manifest_blob_sha") is not None:
                 raise ValueError("Staging cannot invent an Android identity: " + repo)
+            if state == "STAGING_ON_MAIN":
+                if (not SHA.fullmatch(row.get("staging_blob_sha", ""))
+                        or not SHA.fullmatch(row.get("staging_source_sha", ""))):
+                    raise ValueError("Merged staging must pin original staging Git blob/source: " + repo)
+            elif row.get("staging_blob_sha") is not None:
+                raise ValueError("Unmerged staging cannot claim main Git blob: " + repo)
+        elif row.get("staging_blob_sha") is not None:
+            raise ValueError("Release Kit source must not carry a staging blob: " + repo)
         elif not isinstance(row.get("application_id"), str) or not row["application_id"]:
             raise ValueError("Android release identity missing: " + repo)
         if state == "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT":
@@ -83,7 +91,7 @@ def validate():
     by_repo = {a["repository"]: a for a in fixed["apps"]}
     declared = {r["repository"] for r in rows
                 if r["release_kit"] in ("ON_MAIN_DECLARATION", "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT")}
-    if set(by_repo) != declared or len(by_repo) != 21:
+    if set(by_repo) != declared or len(by_repo) != 25:
         raise ValueError("AppLab detailed snapshot cohort drift")
     for row in rows:
         if row["release_kit"] == "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT":

@@ -7,13 +7,13 @@
 | Coorte osservata il 09/12/2026 | N | Stato esatto |
 |---|---:|---|
 | Release Kit storico già nel registro AppLab | 10 | `ON_MAIN_DECLARATION` — attuale cohort dei 100 controlli; non certificato |
-| Nuovo Release Kit **acquisito in AppLab** | 11 | `MAIN_MANIFEST_IN_APPLAB_SNAPSHOT` — SHA main e blob manifest verificati, **acquisito** nel registro SHA-pinned dei 100 controlli |
-| Nuovo Release Kit ancora in PR | 5 | `OPEN_PR_NOT_ON_MAIN` — non su main |
-| Progetti non ancora rilasciabili, staging **già mergiato** | 1 | `STAGING_ON_MAIN` — niente identità Android verificata |
-| Progetti non rilasciabili, staging ancora in PR | 4 | `STAGING_PR_NOT_ON_MAIN` — niente manifest v1 inventato |
+| Nuovo Release Kit **acquisito in AppLab** | 15 | `MAIN_MANIFEST_IN_APPLAB_SNAPSHOT` — SHA main e blob manifest verificati, **acquisito** nel registro SHA-pinned dei 100 controlli |
+| Nuovo Release Kit ancora in PR | 1 | `OPEN_PR_NOT_ON_MAIN` — non su main |
+| Progetti non ancora rilasciabili, staging **già mergiato** | 5 | `STAGING_ON_MAIN` — niente identità Android verificata |
+| Progetti non rilasciabili, staging ancora in PR | 0 | `STAGING_PR_NOT_ON_MAIN` — niente manifest v1 inventato |
 | Infrastruttura / donor / referenze | 14 | Fuori dal conteggio delle app Play |
 
-**Tracciabilità:** ogni riga applicativa conserva lo SHA `main` osservato. Per le 11 integrazioni nuove già su main conserva anche `manifest_blob_sha` e la PR storica marcata `MERGED`. Non usare lo SHA della PR come SHA di main. `proposal_pr_state` è una fotografia GitHub, non una verifica live né una certificazione.
+**Tracciabilità:** ogni riga applicativa conserva lo SHA `main` osservato. Per le 15 integrazioni nuove già su main conserva anche `manifest_blob_sha` e la PR storica marcata `MERGED`. Non usare lo SHA della PR come SHA di main. `proposal_pr_state` è una fotografia GitHub, non una verifica live né una certificazione.
 
 ## Package Android generati e cinque PR di Release Kit aggiuntive
 
@@ -30,16 +30,24 @@ Wonderlog, Notes Ecosistema, GalleryDrift, Adaptive Landscape e Corpo Umano hann
 2. **CamperBoss:** targetSdk 35 sul main osservato; la PR #34 propone 36. Il manifest burocratico e l'upgrade non valgono finché non risultano su main, con CI e collaudo pertinente.
 3. **World Days:** `release_hold=true` vincolante. Il lavoro documentale non autorizza firma, pubblicazione o attivazione commerciale.
 
-## Ordine corretto dei passaggi
+## Prossimi passaggi, dopo P1
 
-1. Verificare le 8 PR Android ancora aperte e 4 di staging mediante CI/review/exact-head, conservando i blocchi effettivi.
-2. Per le 11 app col nuovo manifest su main, leggere i byte da quel `source_main_sha`, controllare il `manifest_blob_sha` e prepararne gli snapshot immutabili senza falsi PASS. **Questa PR non amplia la dashboard storica né ne dichiara completata l'acquisizione.**
-3. Soltanto dopo, estendere esplicitamente `integration/store-readiness/apps.json`, `reports.json`, i test e `store_operations.py` con i nuovi manifest. Non cambiare in modo tacito `10` in `18` negli indicatori e non confondere un'integrazione di schema con prove Play.
-4. App prive di source Android distribuibile rimangono in staging, senza ID, URL Privacy, Ads, acquisti, certificazioni o chiavi inventate.
-5. Il titolare mantiene le decisioni fiscali, identità merchant/trader, fasce di età, contatti e invii Play Console. Verificare le policy ufficiali correnti prima di un invio.
+1. **CamperBoss#34**: verificare il retry AppLab dopo il guasto all'installazione di NDK; mantenere PR aperta fino a CI finale e richiesta esplicita di merge secondo `AGENTS.md`.
+2. **25 manifest acquisiti**: `source_main_sha`, Git `manifest_blob_sha`, 100 controlli per app e generatore Store Operations già riconciliati. Nessun PASS indipendente, Store/Play o certificazione fisica dedotti dal documento.
+3. **Cinque staging su main**: preservare `STAGING.json`, `staging_blob_sha`, `staging_source_sha`, stato e assenza di release Kit Android; implementazione e approvazione del prodotto sono blocchi separati.
+4. Per eventuali app future, acquisire il Release Kit solo dopo merge su main con prove immutabili, eseguire CI esatta e preservare Hold World Days e collisione FrameLab.
+5. Le dichiarazioni legali, fiscali, merchant/trader, target audience e la pubblicazione Play restano responsabilità del titolare e necessitano evidenze esterne.
 
-Controllo: `python3 scripts/check_play_portfolio.py`, poi `python3 -m unittest discover -s tests/store_readiness -v`. **Nessuna spunta è prova indipendente**.
+Controlli: `python3 scripts/check_play_portfolio.py`, `python3 -m unittest discover -s tests/store_readiness -v`. **Document integrity ≠ Store readiness.**
 
-## Acquisizione snapshot 21 app — 09/12/2026
+## Acquisizione storica snapshot 21 app — 09/12/2026
 
 Le 11 Release Kit già su main sono ora `MAIN_MANIFEST_IN_APPLAB_SNAPSHOT`: l'inventario dettagliato conserva lo stesso `source_sha` e `manifest_blob_sha`. L'identità dei documenti non prova QA, privacy, firme, Play o status di release. Restano 5 PR Release Kit non acquisite e 5 progetti di staging. Zero certificazioni indipendenti. Il blocco World Days è invariato.
+
+## Reconciliation P1 — 25 app con Release Kit acquisito
+
+Integrazioni su main e snapshot immutabili: Notification-Control#38, Phone-Guard#15, Adaptive-Landscape-Android#43, GalleryDrift#26. `MAIN_MANIFEST_IN_APPLAB_SNAPSHOT` = 15; `ON_MAIN_DECLARATION` = 10. Totale 25 app in dashboard, 2.500 controlli, zero PASS indipendenti.
+
+CamperBoss#34 rimane `OPEN_PR_NOT_ON_MAIN` fino a verifica completa CI e merge espressamente consentito dal proprio `AGENTS.md`. Il primo AppLab gate è fallito scaricando/installando Android NDK: errore ZIP di `sdkmanager`, non difetto Dart provato; retry avviato separatamente.
+
+Cozy Game, Magnetometro, Gitiasei, desktop-tutorial e Neon Arcade Runner risultano ora `STAGING_ON_MAIN`, con SHA di main e Git blob del file `STAGING.json`. Le dichiarazioni di origine `staging_source_sha` possono precedere il commit di merge, e NON sono artefatti firmati. Nessun package ID Android inventato. Si mantiene il blocco pubblicazione World Days e la collisione di identità FrameLab.
