@@ -29,42 +29,62 @@
     {
       "name": "Anna's Diary",
       "repository": "riccardopinato/Agenda-per-Anna",
-      "source_sha": null,
-      "manifest": null,
-      "manifest_blob_sha": null,
-      "known_external_blockers": []
+      "source_sha": "42748e0a0fe484dfe710c29ca4643c1c5e964fe4",
+      "manifest": "snapshots/Anna_manifest.json",
+      "manifest_blob_sha": "f4c005a4e57396b4c01ab407307f0448199a6a48",
+      "known_external_blockers": [
+        "Verifica dispositivo Android e aggiornamento installato",
+        "Accettazione account, cloud sync e cancellazione",
+        "Premium/RevenueCat, privacy e Play"
+      ]
     },
     {
       "name": "Art Drift",
       "repository": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
-      "source_sha": null,
-      "manifest": null,
-      "manifest_blob_sha": null,
-      "known_external_blockers": []
+      "source_sha": "7d8260a50c5639348b3bb7d7cce2313fbc4fb1e0",
+      "manifest": "snapshots/ArtDrift_manifest.json",
+      "manifest_blob_sha": "9c113db79a811441bd700b24d9c229e7b8f6fe93",
+      "known_external_blockers": [
+        "Diritti e attribution opere su asset finali",
+        "Test wallpaper e canvas su dispositivi reali",
+        "Firma definitiva, privacy pubblica e Play"
+      ]
     },
     {
       "name": "World Days",
       "repository": "riccardopinato/World-Days",
-      "source_sha": null,
-      "manifest": null,
-      "manifest_blob_sha": null,
-      "known_external_blockers": []
+      "source_sha": "c0ffad54fe39c7c731f56db5ec3b9aaa74cd28c6",
+      "manifest": "snapshots/World_Days_manifest.json",
+      "manifest_blob_sha": "80ae4400b730d6c0589d717525cf1c78d2072746",
+      "known_external_blockers": [
+        "Sospensione pubblicazione/Android signing e test fisici per decisione proprietario",
+        "Verifica locale widget/notifiche e dati editoriali",
+        "UMP/AdMob, Billing e Data Safety in futuro"
+      ]
     },
     {
       "name": "Cooking Anime",
       "repository": "riccardopinato/CookingAnime",
-      "source_sha": null,
-      "manifest": null,
-      "manifest_blob_sha": null,
-      "known_external_blockers": []
+      "source_sha": "d9eac7337f977d15827b1593747acf3179e5a6d0",
+      "manifest": "snapshots/CookingAnime_manifest.json",
+      "manifest_blob_sha": "85a152122e5b4810400a2824d248f47ad832fc6c",
+      "known_external_blockers": [
+        "Privacy HTTPS e Data Safety da completare",
+        "Firma e device acceptance della build finale",
+        "Listing/asset Store e diritti immagini"
+      ]
     },
     {
       "name": "TrailPath",
       "repository": "riccardopinato/TrailPath",
-      "source_sha": null,
-      "manifest": null,
-      "manifest_blob_sha": null,
-      "known_external_blockers": []
+      "source_sha": "cda2af9a7c583e4adeac7c5d522fbb447e91fa1f",
+      "manifest": "snapshots/TrailPath_manifest.json",
+      "manifest_blob_sha": "66341e1eb405a9e73553a2dfe25ef8db44d5e0ae",
+      "known_external_blockers": [
+        "Verifica fisica GPS/background e OEM FGS",
+        "Release signing e artifact esatto",
+        "Play Console/privacy/disclosure della posizione"
+      ]
     },
     {
       "name": "Rotate 180°",
@@ -77,10 +97,14 @@
     {
       "name": "Send to PC",
       "repository": "riccardopinato/Send-to-pc",
-      "source_sha": "eeab25b52dfe963938d02df6b424c22f77738c46",
+      "source_sha": "8c88ca0f3d774b3c7892b07cad50e07f7acc5c0b",
       "manifest": "snapshots/Send_to_PC_manifest.json",
       "manifest_blob_sha": "3ca4598b456b4b48e385a2ea89d73262521bcc7f",
-      "known_external_blockers": []
+      "known_external_blockers": [
+        "Versione main 1.27.3; QA firmata 1.28.4 su branch separato, non candidata Store",
+        "Test fisici TLS trasferimenti e aggiornamento in-place",
+        "UMP/AdMob, app-ads.txt, privacy pubblica e Play"
+      ]
     },
     {
       "name": "TasteAI",
