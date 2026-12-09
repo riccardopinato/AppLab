@@ -12,7 +12,7 @@
     {
       "name": "Battery Guard",
       "repository": "riccardopinato/Battery_Guard",
-      "source_sha": "86666e9678ecd2765283d263f05b0190b3b9afb1",
+      "source_sha": "9a1ca62cd27d9f5567bb9da7b1821a54f1383d50",
       "manifest_git_blob_sha": "2f290c0d23b64555c0f1b1cef746d2f1e21daa56",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
@@ -923,8 +923,8 @@
         "PASS": 0,
         "FAIL": 0,
         "BLOCKED": 0,
-        "NOT_VERIFIED": 99,
-        "NOT_APPLICABLE": 1
+        "NOT_APPLICABLE": 1,
+        "NOT_VERIFIED": 99
       },
       "gates": {
         "privacy_public": "NOT_VERIFIED",
@@ -970,7 +970,7 @@
     {
       "name": "Android Omni Cleaner",
       "repository": "riccardopinato/Android-Omni-Cleaner",
-      "source_sha": "59bbe00dd50e03b589b3826d545c1cd5fb3d5aae",
+      "source_sha": "697972517d63e5e47e6010007855fa2c189ebee8",
       "manifest_git_blob_sha": "476a1a49bcba008dcf23810a5d8325988c111c26",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
@@ -1881,8 +1881,8 @@
         "PASS": 0,
         "FAIL": 0,
         "BLOCKED": 0,
-        "NOT_VERIFIED": 99,
-        "NOT_APPLICABLE": 1
+        "NOT_APPLICABLE": 1,
+        "NOT_VERIFIED": 99
       },
       "gates": {
         "privacy_public": "NOT_VERIFIED",
@@ -1922,8 +1922,8 @@
     {
       "name": "Anna's Diary",
       "repository": "riccardopinato/Agenda-per-Anna",
-      "source_sha": "42748e0a0fe484dfe710c29ca4643c1c5e964fe4",
-      "manifest_git_blob_sha": "f4c005a4e57396b4c01ab407307f0448199a6a48",
+      "source_sha": "4194babc9aa0d331ec7d09fb2f178764d6871b78",
+      "manifest_git_blob_sha": "365d8911e85762d4080d8141a706c5533bdb887d",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
       "store_certified": false,
@@ -2830,11 +2830,11 @@
         }
       ],
       "counts": {
-        "BLOCKED": 0,
+        "PASS": 0,
         "FAIL": 0,
+        "BLOCKED": 0,
         "NOT_APPLICABLE": 2,
-        "NOT_VERIFIED": 98,
-        "PASS": 0
+        "NOT_VERIFIED": 98
       },
       "gates": {
         "privacy_public": "NOT_VERIFIED",
@@ -3830,7 +3830,7 @@
     {
       "name": "World Days",
       "repository": "riccardopinato/World-Days",
-      "source_sha": "c0ffad54fe39c7c731f56db5ec3b9aaa74cd28c6",
+      "source_sha": "c96cc963f1e1e339bc1fb6012bc16ee10d9919e0",
       "manifest_git_blob_sha": "80ae4400b730d6c0589d717525cf1c78d2072746",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
@@ -4738,11 +4738,11 @@
         }
       ],
       "counts": {
-        "BLOCKED": 0,
+        "PASS": 0,
         "FAIL": 0,
+        "BLOCKED": 0,
         "NOT_APPLICABLE": 2,
-        "NOT_VERIFIED": 98,
-        "PASS": 0
+        "NOT_VERIFIED": 98
       },
       "gates": {
         "privacy_public": "NOT_VERIFIED",
@@ -6692,7 +6692,7 @@
     {
       "name": "Rotate 180°",
       "repository": "riccardopinato/180FlipCharge",
-      "source_sha": "7de721f33b3013d19c48d20ee719988f232a90c8",
+      "source_sha": "5e16ca86e725633a2724d378a1d2616cf91363ea",
       "manifest_git_blob_sha": "8491d4812d96f2013e9aef6e2915645bddeff7e1",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
@@ -7603,8 +7603,8 @@
         "PASS": 0,
         "FAIL": 0,
         "BLOCKED": 0,
-        "NOT_VERIFIED": 97,
-        "NOT_APPLICABLE": 3
+        "NOT_APPLICABLE": 3,
+        "NOT_VERIFIED": 97
       },
       "gates": {
         "privacy_public": "NOT_VERIFIED",
@@ -7642,7 +7642,7 @@
     {
       "name": "Send to PC",
       "repository": "riccardopinato/Send-to-pc",
-      "source_sha": "8c88ca0f3d774b3c7892b07cad50e07f7acc5c0b",
+      "source_sha": "0b9f9d5fb03328edb2d06be56d49694d7fb2054f",
       "manifest_git_blob_sha": "3ca4598b456b4b48e385a2ea89d73262521bcc7f",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
@@ -8553,8 +8553,8 @@
         "PASS": 0,
         "FAIL": 0,
         "BLOCKED": 0,
-        "NOT_VERIFIED": 98,
-        "NOT_APPLICABLE": 2
+        "NOT_APPLICABLE": 2,
+        "NOT_VERIFIED": 98
       },
       "gates": {
         "privacy_public": "NOT_VERIFIED",
@@ -8597,8 +8597,8 @@
     {
       "name": "TasteAI",
       "repository": "riccardopinato/TasteAI",
-      "source_sha": "3f9cd5d7abfe477f828396ae1dd99c4450b31923",
-      "manifest_git_blob_sha": "0c6df484404ae9cdd1cd2635b81b10a45e17bc71",
+      "source_sha": "ec13b57690da53fb6d2b192a14b90af2dd5de021",
+      "manifest_git_blob_sha": "a26e250da2b013814377fc26b6fbcca1763cde0b",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
       "store_certified": false,
@@ -9508,8 +9508,8 @@
         "PASS": 0,
         "FAIL": 0,
         "BLOCKED": 0,
-        "NOT_VERIFIED": 98,
-        "NOT_APPLICABLE": 2
+        "NOT_APPLICABLE": 2,
+        "NOT_VERIFIED": 98
       },
       "gates": {
         "privacy_public": "NOT_VERIFIED",

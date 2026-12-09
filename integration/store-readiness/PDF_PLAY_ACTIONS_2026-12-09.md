@@ -39,3 +39,20 @@ Questo file documenta solo modifiche realmente effettuate e non attribuisce cert
 Prima di aggiornare un controllo è necessaria un'evidenza verificabile sulla stessa build:
 URL ufficiale, merged manifest, run GitHub, artifact SHA, prova device, screenshot Play
 o certificazione indipendente dove prevista. Evitare di attribuire PASS a dichiarazioni.
+
+## Consuntivo PDF — PR integrate e nuove evidenze sorgente
+
+Sono state integrate con CI esatta e review senza finding bloccanti le seguenti PR:
+- **Battery_Guard #21**: `main@9a1ca62cd27d9f5567bb9da7b1821a54f1383d50`; stato Store ancora NOT_VERIFIED.
+- **Android-Omni-Cleaner #97**: `main@697972517d63e5e47e6010007855fa2c189ebee8`; stato Store ancora NOT_VERIFIED.
+- **Agenda-per-Anna #381**: `main@4194babc9aa0d331ec7d09fb2f178764d6871b78`; stato Store ancora NOT_VERIFIED.
+- **World-Days #280**: `main@c96cc963f1e1e339bc1fb6012bc16ee10d9919e0`; stato Store ancora NOT_VERIFIED.
+- **180FlipCharge #24**: `main@5e16ca86e725633a2724d378a1d2616cf91363ea`; stato Store ancora NOT_VERIFIED.
+- **Send-to-pc #73**: `main@0b9f9d5fb03328edb2d06be56d49694d7fb2054f`; stato Store ancora NOT_VERIFIED.
+- **TasteAI #14**: `main@ec13b57690da53fb6d2b192a14b90af2dd5de021`; stato Store ancora NOT_VERIFIED.
+
+- **Art Drift #140** e **Cooking Anime #102**: dossier Data Safety e listing IT/EN già acquisiti in AppLab #251.
+- **AppLab #250**: workflow per 10 fascicoli Play pronto, solo preparatorio.
+- **TrailPath #46**: al momento di questo aggiornamento NON integrata, E2E in corso; conserva il suo main precedente.
+- Ogni app mantiene il proprio manifest e l'esatta identità Git blob; nessun controllo Store diventa PASS per un semplice merge.
+- La sospensione World Days è ora anche un gate di validazione negli ambienti di release manuali, oltre al campo `release_hold=true` AppLab.
