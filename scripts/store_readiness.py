@@ -24,7 +24,7 @@ def read_object(path: Path) -> dict:
 
 
 def git_blob_sha(content: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(content)).encode() + b"\\0" + content).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(content)).encode() + bytes([0]) + content).hexdigest()
 
 
 def validate_catalog(catalog: dict) -> list:
@@ -124,6 +124,9 @@ def project(app: dict, base: Path, controls: list) -> dict:
 def generate(catalog_path: Path, apps_path: Path) -> dict:
     controls = validate_catalog(read_object(catalog_path))
     config = read_object(apps_path)
+    expected_catalog_blob = config.get("catalog_blob_sha")
+    if not expected_catalog_blob or git_blob_sha(catalog_path.read_bytes()) != expected_catalog_blob:
+        raise ValueError("Catalog bytes do not match the pinned Core Git blob")
     if config.get("schema_version") != 1 or not isinstance(config.get("apps"), list):
         raise ValueError("Invalid apps inventory")
     records = [project(x, apps_path.parent, controls) for x in config["apps"]]
@@ -135,6 +138,7 @@ def generate(catalog_path: Path, apps_path: Path) -> dict:
         "catalog_id": "STORE_RELEASE_READINESS_100_V1",
         "catalog_origin": config.get("catalog_source"),
         "catalog_candidate_sha": config.get("catalog_candidate_sha"),
+        "catalog_blob_sha": expected_catalog_blob,
         "snapshot_date": config.get("snapshot_date"),
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "apps": records,

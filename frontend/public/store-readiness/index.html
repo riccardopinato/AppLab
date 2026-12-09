@@ -29,14 +29,24 @@ function render(){
     const box=document.createElement("article");box.className="card";
     add(box,"h3",a.name);add(box,"small",a.repository,"muted");
     add(box,"p",a.verdict,a.verdict==="FAIL"||a.verdict==="INVALID_SOURCE"?"bad":"neutral");
-    const count=a.counts||{};add(box,"div",(count.PASS||0)+"/100 PASS indipendenti","metric");
+    const count=a.counts||{};add(box,"div",a.verdict==="ONBOARDING_PENDING"?"—":(count.PASS||0)+"/100 PASS indipendenti","metric");
     add(box,"small",(count.NOT_VERIFIED||0)+" non verificati · "+(count.NOT_APPLICABLE||0)+" N/A dichiarati","muted");
     if(a.source_sha)add(box,"p","SHA: "+a.source_sha.slice(0,12),"muted");
-    const d=document.createElement("details");const s=document.createElement("summary");s.textContent="Controlli e blocchi";d.appendChild(s);
+    const d=document.createElement("details");const s=document.createElement("summary");s.textContent="Blocchi registrati";d.appendChild(s);
     const list=document.createElement("ol");
     for(const t of [...(a.blockers||[]),...(a.known_external_blockers||[])])add(list,"li",t);
     if(!list.children.length)add(list,"li","Nessun dettaglio registrato; non equivale a verifica");
-    d.appendChild(list);box.appendChild(d);target.appendChild(box);
+    d.appendChild(list);box.appendChild(d);
+    if((a.controls||[]).length){
+      const audit=document.createElement("details");const summary=document.createElement("summary");
+      summary.textContent="Checklist completa ("+a.controls.length+" controlli)";audit.appendChild(summary);
+      const ul=document.createElement("ol");
+      for(const check of a.controls){
+        add(ul,"li",check.id+" · "+check.title+" — "+check.status+(check.declared_status==="PASS"?" (PASS solo dichiarato)":""));
+      }
+      audit.appendChild(ul);box.appendChild(audit);
+    }
+    target.appendChild(box);
   }
   if(!target.children.length)add(target,"p","Nessuna app corrispondente.");
 }

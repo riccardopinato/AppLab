@@ -53,6 +53,15 @@ class ReadinessProjectionTests(unittest.TestCase):
         self.assertEqual(row["verdict"], "ONBOARDING_PENDING")
         self.assertFalse(row["store_certified"])
 
+    def test_catalog_binding_rejects_stale_bytes(self):
+        catalog_file = self.root / "controls.json"
+        inventory_file = self.root / "apps.json"
+        catalog_file.write_text(json.dumps(self.catalog))
+        inventory_file.write_text(json.dumps({
+            "schema_version": 1, "catalog_blob_sha": "0" * 40, "apps": [self.record]}))
+        with self.assertRaisesRegex(ValueError, "Catalog bytes"):
+            sr.generate(catalog_file, inventory_file)
+
     def test_bad_catalog_fails(self):
         with self.assertRaises(ValueError):
             sr.validate_catalog({"schema_version": 1, "authority": "ADVISORY_CHECKLIST_ONLY", "controls": []})

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_source": "riccardopinato/App-Factory-Core",
-  "catalog_candidate_sha": "f88c9c6492b0b15ea976561f2156c9082da7cc06",
+  "catalog_candidate_sha": "1133b11c653720efe40353d66bef3c313420b89b",
   "snapshot_date": "2026-12-09",
   "apps": [
     {
@@ -66,5 +66,6 @@
       "manifest_blob_sha": null,
       "known_external_blockers": []
     }
-  ]
+  ],
+  "catalog_blob_sha": "9d2375df15a89d2f29902b0cd0adf16250f52c53"
 }
