@@ -13,15 +13,15 @@ import store_operations as ops
 
 
 class StoreOperationsTests(unittest.TestCase):
-    def test_ten_immutable_source_bound_app_handoffs(self):
+    def test_twenty_one_immutable_source_bound_app_handoffs(self):
         data = ops.build(ROOT)
-        self.assertEqual(len(data["apps"]), 10)
+        self.assertEqual(len(data["apps"]), 21)
         self.assertEqual(data["authority"], "PREPARATION_ONLY")
         self.assertEqual(data["release_authority"], "NONE")
         self.assertTrue(all(not a["store_certified"] and not a["release_authorized"]
                             and a["source_type"] == ops.SOURCE for a in data["apps"]))
         by_repo = {a["repository"]: a for a in data["apps"]}
-        self.assertEqual(len(by_repo), 10)
+        self.assertEqual(len(by_repo), 21)
         self.assertTrue(by_repo["riccardopinato/World-Days"]["release_hold"])
         self.assertEqual(by_repo["riccardopinato/World-Days"]["status"], "OWNER_HOLD")
         self.assertFalse(by_repo["riccardopinato/Send-to-pc"]["release_hold"])
@@ -33,6 +33,9 @@ class StoreOperationsTests(unittest.TestCase):
         self.assertFalse(any("app-ads.txt" in item for item in
                              by_repo["riccardopinato/ArtDrift-Infinite-Art-Gallery"]["tasks"]["owner"]))
         md = ops.markdown(data)
+        self.assertIn("riccardopinato/Wonderlog", by_repo)
+        self.assertEqual(by_repo["riccardopinato/Wonderlog"]["status"], "NOT_STORE_READY")
+        self.assertTrue(all(row["status"] in {"NOT_STORE_READY", "OWNER_HOLD"} for row in data["apps"]))
         self.assertIn("## Send to PC", md)
         self.assertIn("## World Days", md)
         self.assertNotIn("- [x]", md)

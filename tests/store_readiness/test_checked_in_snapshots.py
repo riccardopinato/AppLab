@@ -14,8 +14,8 @@ class CommittedReadinessSnapshotTests(unittest.TestCase):
         base = ROOT / "integration" / "store-readiness"
         inventory = json.loads((base / "apps.json").read_text(encoding="utf-8"))
         report = json.loads((ROOT / "frontend/public/store-readiness/reports.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(inventory["apps"]), 10)
-        self.assertEqual(len(report["apps"]), 10)
+        self.assertEqual(len(inventory["apps"]), 21)
+        self.assertEqual(len(report["apps"]), 21)
         self.assertEqual(report["authority"], "ADVISORY_ONLY")
         self.assertEqual(report["release_authority"], "NONE")
         self.assertEqual(report["catalog_blob_sha"], inventory["catalog_blob_sha"])
@@ -28,8 +28,14 @@ class CommittedReadinessSnapshotTests(unittest.TestCase):
         self.assertEqual(len(set(c[0] for c in expected)), 100)
         mapped_gates = {c[3] for c in expected if c[3]}
         self.assertEqual(len(mapped_gates), 14)
+        self.assertEqual(len({r["repository"] for r in inventory["apps"]}), 21)
+        hold = next(r for r in inventory["apps"] if r["repository"] == "riccardopinato/World-Days")
+        self.assertTrue(hold["release_hold"])
+        collisions = [r for r in report["apps"] if r.get("package_id") == "com.framelab.framelab"]
+        self.assertEqual(len(collisions), 2)
+        self.assertTrue(all(any("IDENTITY_COLLISION" in b for b in r["known_external_blockers"]) for r in collisions))
         reports = {r["repository"]: r for r in report["apps"]}
-        self.assertEqual(len(reports), 10)
+        self.assertEqual(len(reports), 21)
         for app in inventory["apps"]:
             with self.subTest(repository=app["repository"]):
                 self.assertIn(app["repository"], reports)
