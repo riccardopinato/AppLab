@@ -1,6 +1,6 @@
 # Store Operations — fascicoli Google Play (solo preparazione)
 
-Generatore deterministico dai **25 snapshot SHA-pinned** del Release Kit presenti in AppLab.
+Generatore deterministico dai **24 snapshot SHA-pinned** del Release Kit presenti in AppLab.
 Divide il lavoro per ciascuna app in **codice/documenti**, **collaudo fisico** e
 **account/Play Console**. Le attività del titolare sono scelte/dichiarazioni,
 non passaggi delegati silenziosamente a un agente.
@@ -24,9 +24,9 @@ Play Console, né si inviano o pubblicano dati.
 
 Il blocco di pubblicazione World Days rimane operativo.
 
-## P2 — worklist di chiusura source-only (10/12/2026)
+## P2 — worklist di chiusura source-only (fotografia precedente, 10/12/2026)
 
-La nuova ricognizione ha verificato **65 riferimenti documentali (51 file distinti)** presso i commit sorgente immutabili delle 25 app: **25 inventari dati, 25 checklist di release, 12 bozze listing Store e 3 file UI privacy**. La coppia percorso/bloc Git si trova in `integration/store-readiness/p2/source_document_probes.json`. Tutti i 25 branch `main` erano coincidenti con gli SHA registrati alla verifica del 10/12/2026: fotografia storica, non controllo continuo.
+La precedente ricognizione aveva verificato **65 riferimenti documentali (51 file distinti)** presso i commit sorgente immutabili delle 25 app: **25 inventari dati, 25 checklist di release, 12 bozze listing Store e 3 file UI privacy**. La coppia percorso/bloc Git si trova in `integration/store-readiness/p2/source_document_probes.json`. Tutti i 25 branch `main` erano coincidenti con gli SHA registrati alla verifica del 10/12/2026: fotografia storica, non controllo continuo.
 
 **Limite probatorio:** un blob Git prova soltanto che il documento era presente e ne identifica i byte. Non verifica qualità del testo, conformità privacy, accesso dentro l'app, pubblicazione HTTPS, Data Safety, merged manifest o AAB, dispositivi reali, account e Play Console.
 
@@ -39,7 +39,7 @@ python3 scripts/p2_closure.py \
 python3 -m unittest discover -s tests/store_readiness -v
 ```
 
-L'artefatto CI include **25 fascicoli separati** e un registro machine-readable con **14 gate per app (350 azioni)**. I gate applicabili restano `OPEN_REQUIRES_INDEPENDENT_EVIDENCE`; gli N/A sono solo `DECLARED_NA_NOT_EXTERNALLY_VERIFIED`. I 100 controlli per app restano distinti nella dashboard (2.500 controlli, zero PASS indipendenti).
+L'artefatto CI della fotografia precedente includeva **25 fascicoli separati** e un registro machine-readable con **14 gate per app (350 azioni)**. I gate applicabili restano `OPEN_REQUIRES_INDEPENDENT_EVIDENCE`; gli N/A sono solo `DECLARED_NA_NOT_EXTERNALLY_VERIFIED`. I 100 controlli per app restano distinti nella dashboard (2.500 controlli, zero PASS indipendenti).
 
 Ogni gate indica esattamente i soggetti che devono produrre evidenza: `CODE_DOCS` (PR e documenti sorgente), `DEVICE` (telefono reale + risultati), `OWNER_LEGAL` (approvazioni legali, privacy, responsabilità commerciale), `PLAY_CONSOLE` (dichiarazioni e accessi esterni), `SIGNED_ARTIFACT` (AAB/firmatura e SHA). Nessuna attività esterna è attestata dall'agente. L'account deletion rimane da verificare sulle app con account; Ads/UMP, Billing e FGS sono condizionali alla realtà della build finale, non ai soli flag.
 
@@ -51,7 +51,7 @@ Ogni gate indica esattamente i soggetti che devono produrre evidenza: `CODE_DOCS
 - Per determinati account sviluppatore personali aperti dopo il 13/11/2023: almeno 12 tester opt-in per 14 giorni consecutivi: https://support.google.com/googleplay/android-developer/answer/14151465
 - Contenuti, accesso app, fascia d'età e permessi a rischio in Play Console: https://support.google.com/googleplay/android-developer/answer/9859455
 
-Resta imposto **World Days HOLD**: nessuna firma, QA fisica finalizzata alla pubblicazione o invio Play. La collisione del package `com.framelab.framelab` tra i due FrameLab resta un blocco. Nessun artifact P2 concede Store release authority.
+Resta imposto **World Days HOLD**: nessuna firma, QA fisica finalizzata alla pubblicazione o invio Play. La precedente collisione del package `com.framelab.framelab` è documentata qui come fatto storico; lo stato aggiornato è riportato sotto. Nessun artifact P2 concede Store release authority.
 
 ## P2 — aggiornamento source-pinned (10/12/2026)
 
@@ -60,3 +60,15 @@ Acquisiti i commit post-merge delle PR [GalleryDrift#27](https://github.com/ricc
 ### P2 — Adaptive Landscape #44 integrata (10/12/2026)
 
 Sincronizzato `Adaptive-Landscape-Android@3ac3cf5d6f90e0af37686519c12eb6839b199c40` con blob manifest `603912403c1af3688c45b53abbacd0cc221f458d`. La nuova bozza Store IT/EN (`release-kit/PLAY_LISTING_DRAFT.md`) è rilevata come **FILE_PRESENT_AT_SOURCE_SHA_ONLY**; l'inventario `release-kit/PLAY_PREPARATION.md` è stato aggiornato. Nessun gate legale, fisico, di firma o Play è stato promosso. Le PR non integrate restano escluse dai riferimenti main.
+
+### P2 — PDF Unifier, Notification Control e consolidamento FrameLab (10/12/2026)
+
+**Stato corrente:** **24 app Android**, **336 gate**, **2.400 controlli**, zero PASS indipendenti e zero certificazioni Store. Presenza documentale SHA-pinned: **64 riferimenti** (**52 file distinti**) suddivisi in **24 inventari dati**, **24 checklist release**, **13 bozze Store listing** e **3 riferimenti UI privacy**. Le sezioni precedenti conservano la fotografia storica a 25 app.
+
+Fonte unica FrameLab: `riccardopinato/FrameLab-Google-AI-Studio@440a643def7858e609a9b20747bada10908f00ba`, package `com.framelab.framelab`. Il precedente repository `riccardopinato/app-fotografia` ha restituito GitHub 404 ed è escluso dal portfolio attivo. **Nessun cambio del package**, nessuna attestazione sulla firma/distribuzione precedente né sullo stato Play Console.
+
+PDF Unifier: PR #5 integrata, `riccardopinato/PDF-Unifier@270b023b7a5e98b60d2bab0518891ea4f5653ea9`, manifest `7e23a6f7e15418de669b49596ff85fb9da63e53a`. Bozza listing IT/EN source-only.
+
+Notification Control: PR #39 integrata, `riccardopinato/Notification-Control@ce9dd3e25d8d2cc63132b0dac1f27b41eae966cb`, manifest `148a8dedfcaf25e08a5ce7a6382a0a9b0efa8c42`. Matrice Data Safety source-only, **non** dichiarazione inviata alla Console.
+
+**Limiti:** World Days rimane `OWNER_HOLD`. Privacy pubblica, Data Safety, supporto, firma reale, dispositivo, account e Play Console restano `NOT_VERIFIED` dove applicabili. La fonte principale FrameLab non è certificata alla pubblicazione solo perché unica.

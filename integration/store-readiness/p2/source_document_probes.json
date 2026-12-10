@@ -118,17 +118,6 @@
       }
     },
     {
-      "repository": "riccardopinato/app-fotografia",
-      "source_sha": "a732bfb1ea540127638d7b267e4ff18184df3ab8",
-      "manifest_git_blob_sha": "f6951039b5f3cc2d2e4d337ffa5087e672a30489",
-      "verified_file_blobs": {
-        "data_inventory": "3380f5f2bfe8a753b9373ae162de031cde60fadc",
-        "release_checklist": "3380f5f2bfe8a753b9373ae162de031cde60fadc",
-        "store_listing": null,
-        "privacy_in_app": null
-      }
-    },
-    {
       "repository": "riccardopinato/FrameLab-Google-AI-Studio",
       "source_sha": "440a643def7858e609a9b20747bada10908f00ba",
       "manifest_git_blob_sha": "696f35d14d074cbd3b3ada2b8831063d3d6cf9a3",
@@ -141,12 +130,12 @@
     },
     {
       "repository": "riccardopinato/PDF-Unifier",
-      "source_sha": "dd3bf82a6365780199f17af0a7ee4eafcb4569aa",
-      "manifest_git_blob_sha": "b3c6d369206332593d7593798e0b0fc722994681",
+      "source_sha": "270b023b7a5e98b60d2bab0518891ea4f5653ea9",
+      "manifest_git_blob_sha": "7e23a6f7e15418de669b49596ff85fb9da63e53a",
       "verified_file_blobs": {
-        "data_inventory": "f31a7e8363dcc9d8f9ce97e4f8dab67b7081b70f",
-        "release_checklist": "f31a7e8363dcc9d8f9ce97e4f8dab67b7081b70f",
-        "store_listing": null,
+        "data_inventory": "364a9ebef6c6e9c8cdbfc60bcfc0079514e1c8c4",
+        "release_checklist": "364a9ebef6c6e9c8cdbfc60bcfc0079514e1c8c4",
+        "store_listing": "28bd1f40436e1cd08efb6691d55fbf54752f9b9d",
         "privacy_in_app": null
       }
     },
@@ -240,11 +229,11 @@
     },
     {
       "repository": "riccardopinato/Notification-Control",
-      "source_sha": "0a0c46c0c283a10f25c3b603f0d9d5c2818f0f3f",
-      "manifest_git_blob_sha": "39bf340ddcd74c51bcb3d7de6f73bfcbeb705604",
+      "source_sha": "ce9dd3e25d8d2cc63132b0dac1f27b41eae966cb",
+      "manifest_git_blob_sha": "148a8dedfcaf25e08a5ce7a6382a0a9b0efa8c42",
       "verified_file_blobs": {
-        "data_inventory": "b4259ca8d3f05de309c87e9e19e784d757af4167",
-        "release_checklist": "b4259ca8d3f05de309c87e9e19e784d757af4167",
+        "data_inventory": "06d8fc7d5744f13fc95571f5c70176645c9f6c23",
+        "release_checklist": "1025f0a391e0b33081b3b03b767dcd3d84620240",
         "store_listing": null,
         "privacy_in_app": null
       }

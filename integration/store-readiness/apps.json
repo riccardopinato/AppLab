@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog_source": "riccardopinato/App-Factory-Core",
   "catalog_candidate_sha": "14244316b1808d9d825486905e724f81a2538c5f",
-  "snapshot_date": "2026-12-09",
+  "snapshot_date": "2026-12-10",
   "apps": [
     {
       "name": "Battery Guard",
@@ -116,31 +116,19 @@
       "known_external_blockers": []
     },
     {
-      "name": "FrameLab (app-fotografia)",
-      "repository": "riccardopinato/app-fotografia",
-      "source_sha": "a732bfb1ea540127638d7b267e4ff18184df3ab8",
-      "manifest": "snapshots/app_fotografia_manifest.json",
-      "manifest_blob_sha": "f6951039b5f3cc2d2e4d337ffa5087e672a30489",
-      "known_external_blockers": [
-        "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
-      ]
-    },
-    {
-      "name": "FrameLab (Google AI Studio repo)",
+      "name": "FrameLab",
       "repository": "riccardopinato/FrameLab-Google-AI-Studio",
       "source_sha": "440a643def7858e609a9b20747bada10908f00ba",
       "manifest": "snapshots/FrameLab_Google_AI_Studio_manifest.json",
       "manifest_blob_sha": "696f35d14d074cbd3b3ada2b8831063d3d6cf9a3",
-      "known_external_blockers": [
-        "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
-      ]
+      "known_external_blockers": []
     },
     {
       "name": "PDF Unifier",
       "repository": "riccardopinato/PDF-Unifier",
-      "source_sha": "dd3bf82a6365780199f17af0a7ee4eafcb4569aa",
+      "source_sha": "270b023b7a5e98b60d2bab0518891ea4f5653ea9",
       "manifest": "snapshots/PDF_Unifier_manifest.json",
-      "manifest_blob_sha": "b3c6d369206332593d7593798e0b0fc722994681",
+      "manifest_blob_sha": "7e23a6f7e15418de669b49596ff85fb9da63e53a",
       "known_external_blockers": []
     },
     {
@@ -216,9 +204,9 @@
     {
       "name": "Notification Control",
       "repository": "riccardopinato/Notification-Control",
-      "source_sha": "0a0c46c0c283a10f25c3b603f0d9d5c2818f0f3f",
+      "source_sha": "ce9dd3e25d8d2cc63132b0dac1f27b41eae966cb",
       "manifest": "snapshots/Notification_Control_manifest.json",
-      "manifest_blob_sha": "39bf340ddcd74c51bcb3d7de6f73bfcbeb705604",
+      "manifest_blob_sha": "148a8dedfcaf25e08a5ce7a6382a0a9b0efa8c42",
       "known_external_blockers": []
     },
     {

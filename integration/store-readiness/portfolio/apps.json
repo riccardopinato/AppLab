@@ -2,7 +2,7 @@
   "schema_version": 1,
   "record_type": "APP_FACTORY_PLAY_PORTFOLIO_DISCOVERY",
   "authority": "SOURCE_ONLY_ADVISORY",
-  "snapshot_date": "2026-12-09",
+  "snapshot_date": "2026-12-10",
   "app_records": [
     {
       "name": "Battery Guard",
@@ -181,24 +181,7 @@
       "proposal_pr_state": "OPEN"
     },
     {
-      "name": "FrameLab (app-fotografia)",
-      "repository": "riccardopinato/app-fotografia",
-      "source_main_sha": "a732bfb1ea540127638d7b267e4ff18184df3ab8",
-      "proposal_pr": 20,
-      "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
-      "platform_stage": "ANDROID_SOURCE_RECORDED",
-      "application_id": "com.framelab.framelab",
-      "store_certified": false,
-      "release_authorized": false,
-      "release_hold": false,
-      "owner_blockers": [
-        "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
-      ],
-      "manifest_blob_sha": "f6951039b5f3cc2d2e4d337ffa5087e672a30489",
-      "proposal_pr_state": "MERGED"
-    },
-    {
-      "name": "FrameLab (Google AI Studio)",
+      "name": "FrameLab",
       "repository": "riccardopinato/FrameLab-Google-AI-Studio",
       "source_main_sha": "440a643def7858e609a9b20747bada10908f00ba",
       "proposal_pr": 11,
@@ -208,16 +191,14 @@
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
-      "owner_blockers": [
-        "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
-      ],
+      "owner_blockers": [],
       "manifest_blob_sha": "696f35d14d074cbd3b3ada2b8831063d3d6cf9a3",
       "proposal_pr_state": "MERGED"
     },
     {
       "name": "PDF Unifier",
       "repository": "riccardopinato/PDF-Unifier",
-      "source_main_sha": "dd3bf82a6365780199f17af0a7ee4eafcb4569aa",
+      "source_main_sha": "270b023b7a5e98b60d2bab0518891ea4f5653ea9",
       "proposal_pr": 4,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -226,13 +207,13 @@
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [],
-      "manifest_blob_sha": "b3c6d369206332593d7593798e0b0fc722994681",
+      "manifest_blob_sha": "7e23a6f7e15418de669b49596ff85fb9da63e53a",
       "proposal_pr_state": "MERGED"
     },
     {
       "name": "Notification Control",
       "repository": "riccardopinato/Notification-Control",
-      "source_main_sha": "0a0c46c0c283a10f25c3b603f0d9d5c2818f0f3f",
+      "source_main_sha": "ce9dd3e25d8d2cc63132b0dac1f27b41eae966cb",
       "proposal_pr": 38,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -242,7 +223,7 @@
       "release_hold": false,
       "owner_blockers": [],
       "proposal_pr_state": "MERGED",
-      "manifest_blob_sha": "39bf340ddcd74c51bcb3d7de6f73bfcbeb705604"
+      "manifest_blob_sha": "148a8dedfcaf25e08a5ce7a6382a0a9b0efa8c42"
     },
     {
       "name": "Tabletop Motion Alarm",

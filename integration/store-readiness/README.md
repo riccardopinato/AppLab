@@ -25,18 +25,22 @@ Rotate 180°, Send to PC e TasteAI sono inclusi con manifest esatti e stati dich
 
 ## Fascicoli di preparazione Play Console
 
-Vedi [Store Operations](STORE_OPERATIONS.md) per generare 25 handoff distinti con obblighi di codice, QA fisica e completamento manuale di Play Console. Il generatore è advisory, non firma né pubblica alcun AAB.
+Vedi [Store Operations](STORE_OPERATIONS.md) per generare 24 handoff distinti con obblighi di codice, QA fisica e completamento manuale di Play Console. Il generatore è advisory, non firma né pubblica alcun AAB.
 
 ## Seconda ondata — 11 acquisizioni source-pinned (09/12/2026)
 
 AppLab conserva ora i manifest esatti di **21 app**: i dieci storici più undici copie da commit `main` identificati per `source_sha` e `manifest_blob_sha`. `apps.json` è il registro completo, mentre `portfolio/apps.json` conserva separatamente i restanti progetti non pronti per l'inventario dettagliato. Sono **2.100 controlli**, 100 per app, senza PASS indipendenti; `EXACT_BLOB_MATCH` significa solo integrità del documento.
 
-La collisione `com.framelab.framelab` nei due FrameLab resta esplicitamente registrata; `World-Days` mantiene l'owner HOLD. Nessuna autorizzazione alla firma, test fisico o Play. La visualizzazione è uno snapshot statico, non una certificazione.
+La collisione storica `com.framelab.framelab` fra i due FrameLab era registrata; `World-Days` mantiene l'owner HOLD. Nessuna autorizzazione alla firma, test fisico o Play. La visualizzazione è uno snapshot statico, non una certificazione.
 
-## Terza ondata — 25 Release Kit su main (09/12/2026)
+## Terza ondata — 25 Release Kit su main (fotografia storica, 09/12/2026)
 
 La dashboard contiene **25 app**, **2.500 controlli**, zero PASS indipendenti e zero certificazioni Store. Quattro nuovi snapshot sono acquisiti direttamente dai commit post-merge di Notification Control, Phone Guard, Adaptive Landscape e Gallery Drift; `apps.json` conserva `source_sha` e `manifest_blob_sha`. L'handoff operativo comprende gli stessi 25 fascicoli, senza invii a Google Play.
 
 Resta `CamperBoss#34` aperta, in verifica dopo un errore temporaneo nell'installazione dell'NDK nel workflow AppLab. I cinque progetti staging sono ora su main, con `STAGING.json` verificato tramite Git blob; nessun Android `manifest.json` utilizzabile è stato trovato e non sono conteggiati nei 2.500 controlli.
 
-`World-Days` conserva `release_hold=true`. La collisione di package fra i due FrameLab resta irrisolta. Non dedurre né firma di produzione né privacy/legal/Play/dati dispositivi dalla presenza dei documenti.
+`World-Days` conserva `release_hold=true`. Il doppione FrameLab viene rimosso nella riconciliazione successiva. Non dedurre né firma di produzione né privacy/legal/Play/dati dispositivi dalla presenza dei documenti.
+
+## Stato corrente — 10/12/2026
+
+**24 app**, **2.400 controlli**, **336 gate**, zero PASS indipendenti, zero certificazioni Store. Il singolo FrameLab attivo è `riccardopinato/FrameLab-Google-AI-Studio`: `app-fotografia` non è più reperibile al link GitHub precedentemente registrato. Gli aggiornamenti post-merge PDF Unifier #5 e Notification Control #39 sono pin al `main` corrente, con **64 riferimenti documentali / 52 file distinti** (solo presenza Git). Le fotografie a 21 e 25 app sopra sono ricostruzioni storiche. World Days rimane in HOLD; niente upload Play o certificazioni automatiche.
