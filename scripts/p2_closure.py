@@ -190,7 +190,8 @@ def markdown(app: dict, summary: dict) -> str:
     lines += ["", "## Prove richieste prima di chiudere ogni gate", ""]
     for row in app["gate_actions"]:
         if row["preparation_task"]:
-            lines += ["- [ ] **" + row["gate"] + "** — " + row["preparation_task"]]
+            lines += ["- [ ] **" + row["gate"] + "** — Attività: " + row["preparation_task"]
+                      + " **Prova per chiusura:** " + row["required_closure_evidence"]]
     for lane, title in (("engineering", "Codice e documenti — implementabile via PR"),
                         ("device", "Dispositivo reale — non simulare"),
                         ("owner", "Titolare / legale / Play Console — non delegare tacitamente")):

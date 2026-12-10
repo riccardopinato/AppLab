@@ -111,6 +111,9 @@ class P2ClosureTests(unittest.TestCase):
             self.assertIn("SOLO PREPARAZIONE", all_text)
             self.assertIn("OWNER_HOLD", all_text)
             self.assertIn("FILE_PRESENT_AT_SOURCE_SHA_ONLY", all_text)
+            self.assertIn("**Prova per chiusura:**", all_text)
+            self.assertIn("upload certificate and package continuity", all_text)
+            self.assertIn("licensed icon/graphics and owner approval", all_text)
             self.assertNotIn("- [x]", all_text)
 
 
