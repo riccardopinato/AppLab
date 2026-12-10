@@ -14,22 +14,25 @@ import check_play_portfolio as portfolio
 class PortfolioCensusTests(unittest.TestCase):
     def test_complete_portfolio_source(self):
         apps, infra = portfolio.validate()
-        self.assertEqual((apps, infra), (31, 14))
+        self.assertEqual((apps, infra), (30, 14))
 
     def test_merged_and_staging_cohorts_are_distinct(self):
         rows = json.loads(portfolio.P.read_text(encoding="utf-8"))["app_records"]
         def count(state):
             return sum(r["release_kit"] == state for r in rows)
         self.assertEqual(count("ON_MAIN_DECLARATION"), 10)
-        self.assertEqual(count("MAIN_MANIFEST_IN_APPLAB_SNAPSHOT"), 15)
+        self.assertEqual(count("MAIN_MANIFEST_IN_APPLAB_SNAPSHOT"), 14)
         inventory = json.loads((ROOT / "integration/store-readiness/apps.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(inventory["apps"]), 25)
+        self.assertEqual(len(inventory["apps"]), 24)
         by_repo = {r["repository"]: r for r in inventory["apps"]}
         for row in rows:
             if row["release_kit"] == "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT":
                 self.assertEqual(by_repo[row["repository"]]["source_sha"], row["source_main_sha"])
                 self.assertEqual(by_repo[row["repository"]]["manifest_blob_sha"], row["manifest_blob_sha"])
         self.assertEqual(count("OPEN_PR_NOT_ON_MAIN"), 1)
+        framelabs = [r for r in rows if r.get("application_id") == "com.framelab.framelab"]
+        self.assertEqual(len(framelabs), 1)
+        self.assertEqual(framelabs[0]["repository"], "riccardopinato/FrameLab-Google-AI-Studio")
         self.assertEqual(count("STAGING_ON_MAIN"), 5)
         self.assertEqual(count("STAGING_PR_NOT_ON_MAIN"), 0)
         stages = [r for r in rows if r["release_kit"] == "STAGING_ON_MAIN"]

@@ -21,10 +21,10 @@
     "account_deletion": null
   },
   "documents": {
-    "privacy_in_app": null,
+    "privacy_in_app": "lib/screens/album_settings.dart",
     "data_inventory": "release-kit/PLAY_PREPARATION.md",
     "release_checklist": "release-kit/PLAY_PREPARATION.md",
-    "store_listing": null
+    "store_listing": "release-kit/PLAY_LISTING_DRAFT.md"
   },
   "gates": {
     "privacy_public": {
