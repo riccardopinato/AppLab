@@ -23,7 +23,7 @@ class P2ClosureTests(unittest.TestCase):
             "gates_open_for_evidence": sum(
                 gate["p2_status"] == "OPEN_REQUIRES_INDEPENDENT_EVIDENCE"
                 for row in data["apps"] for gate in row["gate_actions"]),
-            "source_file_presence_proofs": 64,
+            "source_file_presence_proofs": 64, "distinct_source_files": 50,
             "store_certified": 0, "independent_pass": 0,
         })
         self.assertEqual(len({a["repository"] for a in data["apps"]}), 25)
