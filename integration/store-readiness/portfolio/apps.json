@@ -119,8 +119,7 @@
         "Verifica fisica GPS/background e OEM FGS",
         "Release signing e artifact esatto",
         "Play Console/privacy/disclosure della posizione"
-      ],
-      "manifest_blob_sha": "b0f403072868a71ebe26332689f7509f712cbd58"
+      ]
     },
     {
       "name": "Rotate 180°",
