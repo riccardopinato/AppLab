@@ -44,3 +44,7 @@ Resta `CamperBoss#34` aperta, in verifica dopo un errore temporaneo nell'install
 ## Stato corrente — 10/12/2026
 
 **24 app**, **2.400 controlli**, **336 gate**, zero PASS indipendenti, zero certificazioni Store. Il singolo FrameLab attivo è `riccardopinato/FrameLab-Google-AI-Studio`: `app-fotografia` non è più reperibile al link GitHub precedentemente registrato. Gli aggiornamenti post-merge PDF Unifier #5 e Notification Control #39 sono pin al `main` corrente, con **64 riferimenti documentali / 52 file distinti** (solo presenza Git). Le fotografie a 21 e 25 app sopra sono ricostruzioni storiche. World Days rimane in HOLD; niente upload Play o certificazioni automatiche.
+
+### P2 — riconciliazione post-merge 10 app (10/12/2026)
+
+I documenti IT/EN e gli inventari Data Safety fonte-only di dieci app sono ora integrati nei relativi `main` e riferiti a SHA immutabili: FrameLab, Tabletop Motion Alarm, FocuSense, Pockara, CashMate AI, GenitoriAI, Corpo Umano, Notes Ecosistema, Wonderlog e TrailPath. **24 app**, **336 gate**, **2.400 controlli**, **74 riferimenti Git** a **71 file distinti** (24 inventari, 24 checklist, 23 Store listing, 3 riferimenti UI privacy); **zero PASS indipendenti**. `Notification-Control#40` rimane esclusa dal resync finché i test trusted runtime non sono completati. La presenza dei documenti non è approvazione legale, QA, AAB, firma o Play Console.
