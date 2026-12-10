@@ -26,7 +26,7 @@ Il blocco di pubblicazione World Days rimane operativo.
 
 ## P2 — worklist di chiusura source-only (10/12/2026)
 
-La nuova ricognizione ha verificato **61 file** presso i commit sorgente immutabili delle 25 app: **25 inventari dati, 25 checklist di release, 9 bozze listing Store e 2 file UI privacy**. La coppia percorso/bloc Git si trova in `integration/store-readiness/p2/source_document_probes.json`. Tutti i 25 branch `main` erano coincidenti con gli SHA registrati alla verifica del 10/12/2026: fotografia storica, non controllo continuo.
+La nuova ricognizione ha verificato **64 file** presso i commit sorgente immutabili delle 25 app: **25 inventari dati, 25 checklist di release, 11 bozze listing Store e 3 file UI privacy**. La coppia percorso/bloc Git si trova in `integration/store-readiness/p2/source_document_probes.json`. Tutti i 25 branch `main` erano coincidenti con gli SHA registrati alla verifica del 10/12/2026: fotografia storica, non controllo continuo.
 
 **Limite probatorio:** un blob Git prova soltanto che il documento era presente e ne identifica i byte. Non verifica qualità del testo, conformità privacy, accesso dentro l'app, pubblicazione HTTPS, Data Safety, merged manifest o AAB, dispositivi reali, account e Play Console.
 
@@ -52,3 +52,7 @@ Ogni gate indica esattamente i soggetti che devono produrre evidenza: `CODE_DOCS
 - Contenuti, accesso app, fascia d'età e permessi a rischio in Play Console: https://support.google.com/googleplay/android-developer/answer/9859455
 
 Resta imposto **World Days HOLD**: nessuna firma, QA fisica finalizzata alla pubblicazione o invio Play. La collisione del package `com.framelab.framelab` tra i due FrameLab resta un blocco. Nessun artifact P2 concede Store release authority.
+
+## P2 — aggiornamento source-pinned (10/12/2026)
+
+Acquisiti i commit post-merge delle PR [GalleryDrift#27](https://github.com/riccardopinato/GalleryDrift/pull/27) e [Phone-Guard#16](https://github.com/riccardopinato/Phone-Guard/pull/16), con Git blob manifest esatto. I documenti sorgente distinti verificati come **presenza file** salgono a **64** (25 inventari, 25 checklist, 11 bozze listing, 3 riferimenti UI privacy). Le attività di approvazione, QA e Play restano aperte; i 2.500 controlli restano senza PASS indipendenti. La scheda Store resta una bozza non approvata. Il registro conserva l'attuale fotografia degli altri 23 repository, senza inventare promozioni o automatismi.

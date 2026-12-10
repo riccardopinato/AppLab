@@ -7,7 +7,7 @@
   "catalog_origin": "riccardopinato/App-Factory-Core",
   "catalog_candidate_sha": "14244316b1808d9d825486905e724f81a2538c5f",
   "snapshot_date": "2026-12-09",
-  "generated_at_utc": "2026-12-09T16:11:59.907Z",
+  "generated_at_utc": "2026-12-10T09:32:22.397Z",
   "apps": [
     {
       "name": "Battery Guard",
@@ -20959,8 +20959,8 @@
     {
       "name": "Phone Guard",
       "repository": "riccardopinato/Phone-Guard",
-      "source_sha": "3cb3922ea6649e3a817525dfb44a1385b0ba5b43",
-      "manifest_git_blob_sha": "bfed3eee4d7c90bc9d36ef9681d114c1f4de3db3",
+      "source_sha": "1045b5e5bb40b9a66860a4598aeff214193d52ca",
+      "manifest_git_blob_sha": "55f7bef9cd769301658d363953d950bf8686bc69",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
       "store_certified": false,
@@ -22860,8 +22860,8 @@
     {
       "name": "Gallery Drift",
       "repository": "riccardopinato/GalleryDrift",
-      "source_sha": "18b8703774787121a0ce7a53d0c1a0765cd4e864",
-      "manifest_git_blob_sha": "717742756f52cc390d13329ae691e9809349dddd",
+      "source_sha": "f8b19a5669c3149a60ffd0de04ec7c54aa588c60",
+      "manifest_git_blob_sha": "91a25192bf1d809e5e93e497860af9f42c468906",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
       "store_certified": false,

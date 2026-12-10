@@ -23,7 +23,7 @@ class P2ClosureTests(unittest.TestCase):
             "gates_open_for_evidence": sum(
                 gate["p2_status"] == "OPEN_REQUIRES_INDEPENDENT_EVIDENCE"
                 for row in data["apps"] for gate in row["gate_actions"]),
-            "source_file_presence_proofs": 61,
+            "source_file_presence_proofs": 64,
             "store_certified": 0, "independent_pass": 0,
         })
         self.assertEqual(len({a["repository"] for a in data["apps"]}), 25)
@@ -46,9 +46,9 @@ class P2ClosureTests(unittest.TestCase):
         self.assertEqual(sum(a["source_documents"]["release_checklist"]["state"] ==
                              "FILE_PRESENT_AT_SOURCE_SHA_ONLY" for a in rows), 25)
         self.assertEqual(sum(a["source_documents"]["store_listing"]["state"] ==
-                             "FILE_PRESENT_AT_SOURCE_SHA_ONLY" for a in rows), 9)
+                             "FILE_PRESENT_AT_SOURCE_SHA_ONLY" for a in rows), 11)
         self.assertEqual(sum(a["source_documents"]["privacy_in_app"]["state"] ==
-                             "FILE_PRESENT_AT_SOURCE_SHA_ONLY" for a in rows), 2)
+                             "FILE_PRESENT_AT_SOURCE_SHA_ONLY" for a in rows), 3)
         by_repo = {a["repository"]: a for a in rows}
         self.assertEqual(by_repo["riccardopinato/World-Days"]["status"], "OWNER_HOLD")
         framelabs = [a for a in rows if a["package_id"] == "com.framelab.framelab"]
