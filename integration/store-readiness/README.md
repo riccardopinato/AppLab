@@ -52,3 +52,23 @@ I documenti IT/EN e gli inventari Data Safety fonte-only di dieci app sono ora i
 ### P2 — Notification Control #40 (10/12/2026)
 
 La PR Notification Control #40 è integrata e il nuovo source SHA è `9c5d70f51ed49af440509612bb57e3a856780466`, con manifest Git blob `4527cbed96470166554c3f263887043a9155b7d4`. Registrata la nuova bozza Store IT/EN. **24/24 dossier con Store listing su main**, **75 riferimenti documentali / 72 file distinti**, **336 gate / 2.400 controlli**, zero PASS indipendenti, zero certificazioni Play. La build AppLab e la verifica trusted della PR documentale sono completate ma non costituiscono QA fisica, firma AAB commerciale, approvazione legale o pubblicazione.
+
+## Google Play 2027 — policy memoria e DEX (Factory 0e05783c15be)
+
+AppLab importa il catalogo centrale aggiornato (Core Git blob
+`706bef207787f46a7db1b2cc0d5768aad321744c`) nei **100 ID stabili**, senza creare un altro manifest
+o inventare nuovi PASS. PER-03: P90 RAM anon RSS+swap e bitmap per fascia RAM,
+app state e metrica osservati in Android vitals. PER-08: dimensione DEX e
+percentuali disponibili di ottimizzazione, riduzione e offuscamento in App
+bundle explorer, se applicabili.
+
+Scadenza policy: **15 febbraio 2027**. Core aggiunge un preflight opzionale
+su APK/AAB (nessuna build implicita) in
+`release-kit/v1/product-quality-2027/inspect_artifact.py`: la somma
+delle dimensioni DEX e solo un indicatore locale, NON verifica Play.
+
+Nessuna app diventa STORE_READY, zero verifiche Play Console P90/DEX nuove.
+Per i prossimi test, dare priorita alle gallerie/canvas (Art Drift,
+Gallery Drift, FrameLab) per rischio bitmap, poi alle app con molte
+dipendenze DEX. Non avviare 24 build o emulazioni senza motivo.
+Policy: https://support.google.com/googleplay/android-developer/answer/18852573

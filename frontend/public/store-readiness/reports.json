@@ -5,9 +5,9 @@
   "release_authority": "NONE",
   "catalog_id": "STORE_RELEASE_READINESS_100_V1",
   "catalog_origin": "riccardopinato/App-Factory-Core",
-  "catalog_candidate_sha": "14244316b1808d9d825486905e724f81a2538c5f",
+  "catalog_candidate_sha": "0e05783c15be1537b01661ffe9474075190777fc",
   "snapshot_date": "2026-12-10",
-  "generated_at_utc": "2026-12-10T14:56:47.893Z",
+  "generated_at_utc": "2026-12-10T16:25:40.255Z",
   "apps": [
     {
       "name": "Battery Guard",
@@ -309,7 +309,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -354,7 +354,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -1267,7 +1267,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -1312,7 +1312,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -2219,7 +2219,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -2264,7 +2264,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -3174,7 +3174,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -3219,7 +3219,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -4127,7 +4127,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -4172,7 +4172,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -5082,7 +5082,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -5127,7 +5127,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -6035,7 +6035,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -6080,7 +6080,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -6989,7 +6989,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -7034,7 +7034,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -7939,7 +7939,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -7984,7 +7984,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -8894,7 +8894,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -8939,7 +8939,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -9845,7 +9845,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -9890,7 +9890,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -10794,7 +10794,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -10839,7 +10839,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -11744,7 +11744,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -11789,7 +11789,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -12694,7 +12694,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -12739,7 +12739,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -13646,7 +13646,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -13691,7 +13691,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -14597,7 +14597,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -14642,7 +14642,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -15547,7 +15547,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -15592,7 +15592,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -16496,7 +16496,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -16541,7 +16541,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -17447,7 +17447,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -17492,7 +17492,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -18399,7 +18399,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -18444,7 +18444,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -19352,7 +19352,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -19397,7 +19397,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -20303,7 +20303,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -20348,7 +20348,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -21253,7 +21253,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -21298,7 +21298,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -22204,7 +22204,7 @@
         {
           "id": "PER-03",
           "group": "PER",
-          "title": "Memoria entro limiti ragionevoli",
+          "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -22249,7 +22249,7 @@
         {
           "id": "PER-08",
           "group": "PER",
-          "title": "Asset compressi senza degradare qualità",
+          "title": "Asset e DEX: ottimizzazione Play verificata se applicabile",
           "status": "NOT_VERIFIED",
           "manifest_gate": null,
           "declared_status": null,
@@ -22856,5 +22856,5 @@
       "package_id": "com.riccardopinato.gallerydrift"
     }
   ],
-  "catalog_blob_sha": "8c8918b2526cb74ac9fcb0f00f140f686d83618e"
+  "catalog_blob_sha": "706bef207787f46a7db1b2cc0d5768aad321744c"
 }
