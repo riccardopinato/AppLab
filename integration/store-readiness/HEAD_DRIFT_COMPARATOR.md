@@ -33,10 +33,8 @@ Le 14 azioni di release, 100 controlli, firma, test fisici, Play Console, owner 
 `scripts/store_source_observer.py` consulta i branch `main` dei 24 repository del dossier direttamente dalle API GitHub, usando **solo** il token in `APP_FACTORY_SOURCE_READ_TOKEN`, con permessi di lettura sui repository sorgente. Senza questo token termina con codice 2 **prima di qualsiasi richiesta di rete**; non utilizza segreti o permessi impliciti e non crea nessun servizio o schedulazione.
 
 ```bash
-APP_FACTORY_SOURCE_READ_TOKEN='<token di sola lettura approvato>' \\
-python3 scripts/store_source_observer.py \\
-  --out build/store-ops/head-observations.json \\
-  --report build/store-ops/head-drift.json
+# Impostare APP_FACTORY_SOURCE_READ_TOKEN tramite gestore credenziali, senza incollarlo nei log.
+python3 scripts/store_source_observer.py --out build/store-ops/head-observations.json --report build/store-ops/head-drift.json
 python3 -m unittest discover -s tests/store_readiness -p 'test_store_source_observer.py' -v
 ```
 
