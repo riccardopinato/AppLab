@@ -2,7 +2,7 @@
   "schema_version": 1,
   "record_type": "APP_FACTORY_PLAY_PORTFOLIO_DISCOVERY",
   "authority": "SOURCE_ONLY_ADVISORY",
-  "snapshot_date": "2026-12-09",
+  "snapshot_date": "2026-12-10",
   "app_records": [
     {
       "name": "Battery Guard",
@@ -181,24 +181,7 @@
       "proposal_pr_state": "OPEN"
     },
     {
-      "name": "FrameLab (app-fotografia)",
-      "repository": "riccardopinato/app-fotografia",
-      "source_main_sha": "a732bfb1ea540127638d7b267e4ff18184df3ab8",
-      "proposal_pr": 20,
-      "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
-      "platform_stage": "ANDROID_SOURCE_RECORDED",
-      "application_id": "com.framelab.framelab",
-      "store_certified": false,
-      "release_authorized": false,
-      "release_hold": false,
-      "owner_blockers": [
-        "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
-      ],
-      "manifest_blob_sha": "f6951039b5f3cc2d2e4d337ffa5087e672a30489",
-      "proposal_pr_state": "MERGED"
-    },
-    {
-      "name": "FrameLab (Google AI Studio)",
+      "name": "FrameLab",
       "repository": "riccardopinato/FrameLab-Google-AI-Studio",
       "source_main_sha": "440a643def7858e609a9b20747bada10908f00ba",
       "proposal_pr": 11,
@@ -208,16 +191,14 @@
       "store_certified": false,
       "release_authorized": false,
       "release_hold": false,
-      "owner_blockers": [
-        "IDENTITY_COLLISION: com.framelab.framelab in two repositories"
-      ],
+      "owner_blockers": [],
       "manifest_blob_sha": "696f35d14d074cbd3b3ada2b8831063d3d6cf9a3",
       "proposal_pr_state": "MERGED"
     },
     {
       "name": "PDF Unifier",
       "repository": "riccardopinato/PDF-Unifier",
-      "source_main_sha": "dd3bf82a6365780199f17af0a7ee4eafcb4569aa",
+      "source_main_sha": "270b023b7a5e98b60d2bab0518891ea4f5653ea9",
       "proposal_pr": 4,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -226,13 +207,13 @@
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [],
-      "manifest_blob_sha": "b3c6d369206332593d7593798e0b0fc722994681",
+      "manifest_blob_sha": "7e23a6f7e15418de669b49596ff85fb9da63e53a",
       "proposal_pr_state": "MERGED"
     },
     {
       "name": "Notification Control",
       "repository": "riccardopinato/Notification-Control",
-      "source_main_sha": "0a0c46c0c283a10f25c3b603f0d9d5c2818f0f3f",
+      "source_main_sha": "ce9dd3e25d8d2cc63132b0dac1f27b41eae966cb",
       "proposal_pr": 38,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -242,7 +223,7 @@
       "release_hold": false,
       "owner_blockers": [],
       "proposal_pr_state": "MERGED",
-      "manifest_blob_sha": "39bf340ddcd74c51bcb3d7de6f73bfcbeb705604"
+      "manifest_blob_sha": "148a8dedfcaf25e08a5ce7a6382a0a9b0efa8c42"
     },
     {
       "name": "Tabletop Motion Alarm",
@@ -292,7 +273,7 @@
     {
       "name": "Phone Guard",
       "repository": "riccardopinato/Phone-Guard",
-      "source_main_sha": "3cb3922ea6649e3a817525dfb44a1385b0ba5b43",
+      "source_main_sha": "1045b5e5bb40b9a66860a4598aeff214193d52ca",
       "proposal_pr": 15,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -302,7 +283,7 @@
       "release_hold": false,
       "owner_blockers": [],
       "proposal_pr_state": "MERGED",
-      "manifest_blob_sha": "bfed3eee4d7c90bc9d36ef9681d114c1f4de3db3"
+      "manifest_blob_sha": "55f7bef9cd769301658d363953d950bf8686bc69"
     },
     {
       "name": "CashMate AI",
@@ -388,7 +369,7 @@
     {
       "name": "Adaptive Landscape / Deskland",
       "repository": "riccardopinato/Adaptive-Landscape-Android",
-      "source_main_sha": "ac7a613e2b049535a413f1ba2ab71127254186b7",
+      "source_main_sha": "3ac3cf5d6f90e0af37686519c12eb6839b199c40",
       "proposal_pr": 43,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -400,12 +381,12 @@
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ],
       "proposal_pr_state": "MERGED",
-      "manifest_blob_sha": "7f09c486676fb3d9a94f2531339e4c79edea17af"
+      "manifest_blob_sha": "603912403c1af3688c45b53abbacd0cc221f458d"
     },
     {
       "name": "GalleryDrift",
       "repository": "riccardopinato/GalleryDrift",
-      "source_main_sha": "18b8703774787121a0ce7a53d0c1a0765cd4e864",
+      "source_main_sha": "f8b19a5669c3149a60ffd0de04ec7c54aa588c60",
       "proposal_pr": 26,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -417,7 +398,7 @@
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ],
       "proposal_pr_state": "MERGED",
-      "manifest_blob_sha": "717742756f52cc390d13329ae691e9809349dddd"
+      "manifest_blob_sha": "91a25192bf1d809e5e93e497860af9f42c468906"
     },
     {
       "name": "Neon Arcade Runner",

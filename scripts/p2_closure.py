@@ -71,6 +71,7 @@ def generate(root: Path) -> dict:
         raise ValueError("P2 source document cohort mismatch")
     out = []
     total_pins = 0
+    distinct_files = set()
     open_gates = 0
     for app in base["apps"]:
         repo = app["repository"]
@@ -97,6 +98,7 @@ def generate(root: Path) -> dict:
                     or SHA.fullmatch(blob) is None):
                 raise ValueError("P2 invalid referenced document/blob: " + repo + ":" + key)
             total_pins += 1
+            distinct_files.add((repo, path, blob))
             source_documents[key] = {"state": "FILE_PRESENT_AT_SOURCE_SHA_ONLY",
                                      "path": path, "git_blob_sha": blob}
         conditional = {
@@ -141,14 +143,17 @@ def generate(root: Path) -> dict:
             "release_authorized": False, "store_certified": False,
             "status": app["status"],
         })
-    if (len(out) != 25 or total_pins != 61
+    if (len(out) != 24 or total_pins != 64 or len(distinct_files) != 52
             or not any(a["release_hold"] for a in out)
             or sum(a["release_hold"] for a in out) != 1
             or not next(a for a in out if a["repository"] == "riccardopinato/World-Days")["release_hold"]):
         raise ValueError("P2 portfolio invariants or owner hold lost")
     framelab = [a for a in out if a["package_id"] == "com.framelab.framelab"]
-    if len(framelab) != 2 or any("IDENTITY_COLLISION" not in repr(a["known_external_blockers"]) for a in framelab):
-        raise ValueError("P2 FrameLab collision not preserved")
+    if (len(framelab) != 1
+            or framelab[0]["repository"] != "riccardopinato/FrameLab-Google-AI-Studio"
+            or any("IDENTITY_COLLISION" in repr(a["known_external_blockers"]) for a in framelab)
+            or "riccardopinato/app-fotografia" in manifest_index):
+        raise ValueError("P2 canonical FrameLab identity violated")
     return {
         "schema_version": 1, "record_type": "PLAY_P2_SOURCE_BOUND_CLOSURE_WORKLIST",
         "authority": "PREPARATION_ONLY", "release_authority": "NONE",
@@ -158,6 +163,7 @@ def generate(root: Path) -> dict:
         "snapshot_date": base["snapshot_date"],
         "counts": {"apps": len(out), "gates": len(out) * len(GATE_CLOSE),
                    "gates_open_for_evidence": open_gates, "source_file_presence_proofs": total_pins,
+                   "distinct_source_files": len(distinct_files),
                    "store_certified": 0, "independent_pass": 0},
         "apps": out,
     }
@@ -223,7 +229,10 @@ def main() -> int:
         if not re.fullmatch(r"[A-Za-z0-9._-]+", slug):
             raise ValueError("Unsafe repo slug")
         (args.per_app_dir / (slug + ".md")).write_text(markdown(app, data), encoding="utf-8")
-    print("P2 source-only worklists: 25 apps, 350 gates, 61 file proofs, zero Store certification")
+    counts = data["counts"]
+    print(f"P2 source-only worklists: {counts['apps']} apps, {counts['gates']} gates, "
+          f"{counts['source_file_presence_proofs']} declared document references / "
+          f"{counts['distinct_source_files']} distinct Git files, zero Store certification")
     return 0
 
 if __name__ == "__main__":

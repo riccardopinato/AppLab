@@ -30,10 +30,10 @@ def validate():
         or data.get("play_submission_actions_enabled") is not False
     ):
         raise ValueError("Portfolio must remain advisory / no release authority")
-    if len(rows) != 31 or len(excluded) != 14:
+    if len(rows) != 30 or len(excluded) != 14:
         raise ValueError("Incomplete or duplicated portfolio census")
     repos = [r["repository"] for r in rows] + [e["repository"] for e in excluded]
-    if len(set(repos)) != 45 or any(not REPO.fullmatch(r) for r in repos):
+    if len(set(repos)) != 44 or any(not REPO.fullmatch(r) for r in repos):
         raise ValueError("Duplicated or malformed repository")
     for row in rows:
         repo = row["repository"]
@@ -85,13 +85,16 @@ def validate():
     if world["release_hold"] is not True:
         raise ValueError("World Days owner hold lost")
     framelab = [r for r in rows if r.get("application_id") == "com.framelab.framelab"]
-    if len(framelab) != 2 or any("IDENTITY_COLLISION" not in str(r["owner_blockers"]) for r in framelab):
-        raise ValueError("FrameLab duplicate package hazard must stay explicit")
+    if (len(framelab) != 1
+            or framelab[0]["repository"] != "riccardopinato/FrameLab-Google-AI-Studio"
+            or "IDENTITY_COLLISION" in str(framelab[0]["owner_blockers"])
+            or "riccardopinato/app-fotografia" in repos):
+        raise ValueError("Canonical FrameLab repository must be unique")
     fixed = json.loads((ROOT / "integration/store-readiness/apps.json").read_text(encoding="utf-8"))
     by_repo = {a["repository"]: a for a in fixed["apps"]}
     declared = {r["repository"] for r in rows
                 if r["release_kit"] in ("ON_MAIN_DECLARATION", "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT")}
-    if set(by_repo) != declared or len(by_repo) != 25:
+    if set(by_repo) != declared or len(by_repo) != 24:
         raise ValueError("AppLab detailed snapshot cohort drift")
     for row in rows:
         if row["release_kit"] == "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT":
