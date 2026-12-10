@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "record_type": "P2_DECLARED_DOCUMENT_SOURCE_FILE_PROBES",
+  "authority": "GIT_FILE_PRESENCE_ONLY",
+  "release_authority": "NONE",
+  "verified_on": "2026-12-10",
+  "factory_baseline_sha": "24971bfc4913d4d9be399c138185fb089e30c970",
+  "meaning": "Git blob SHA proves only the referenced file existed at the pinned app source SHA. It does NOT prove document content, legal validity, runtime privacy UI, public URL, AAB, physical QA, Play console or release readiness.",
+  "apps": [
+    {
+      "repository": "riccardopinato/Battery_Guard",
+      "source_sha": "9a1ca62cd27d9f5567bb9da7b1821a54f1383d50",
+      "manifest_git_blob_sha": "2f290c0d23b64555c0f1b1cef746d2f1e21daa56",
+      "verified_file_blobs": {
+        "data_inventory": "d4d2c7bb95c316c4b3db77f25543c5489c18e456",
+        "release_checklist": "21cfd874ca6560feb76d33d8cd8b5948b0fe6e03",
+        "store_listing": "2e964a45abaff0fc4bbfa81feea3ffe2d0cdae54",
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/Android-Omni-Cleaner",
+      "source_sha": "697972517d63e5e47e6010007855fa2c189ebee8",
+      "manifest_git_blob_sha": "476a1a49bcba008dcf23810a5d8325988c111c26",
+      "verified_file_blobs": {
+        "data_inventory": "ced8e22012d00be637183893d163944eb347d87d",
+        "release_checklist": "c50456fc80cbf87952f85a4a93814ae82c37a7be",
+        "store_listing": "fac893b871747230bf36211f165417ead9d25c37",
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/Agenda-per-Anna",
+      "source_sha": "4194babc9aa0d331ec7d09fb2f178764d6871b78",
+      "manifest_git_blob_sha": "365d8911e85762d4080d8141a706c5533bdb887d",
+      "verified_file_blobs": {
+        "data_inventory": "f38c56fdd0cc370aab07c47d1ef5b9d397ff3da6",
+        "release_checklist": "3045ca73ddfb7dee7687c381cb782ac1a44f1b9d",
+        "store_listing": "9b215183a688839a7a20c5a96428500cfb16bb6f",
+        "privacy_in_app": "bb977625f0fb1821608e2b5d6133920a5f0eabed"
+      }
+    },
+    {
+      "repository": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
+      "source_sha": "dac4e9267dcecb5ebc0d7c22605f42030536c709",
+      "manifest_git_blob_sha": "47902f883a7d76ab034a221e216e5e45053017c7",
+      "verified_file_blobs": {
+        "data_inventory": "d36988a9fdcc0f638ee1b231273b8c3d5bfb3e29",
+        "release_checklist": "9f539d629dcb186d77c88165214577fe8130a10a",
+        "store_listing": "0e982625d732c0dc56a8b0531d97e1e07182810d",
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/World-Days",
+      "source_sha": "c96cc963f1e1e339bc1fb6012bc16ee10d9919e0",
+      "manifest_git_blob_sha": "80ae4400b730d6c0589d717525cf1c78d2072746",
+      "verified_file_blobs": {
+        "data_inventory": "263827a61c822b20d4b65503c7b0180c82e9e994",
+        "release_checklist": "c6202758c5715a35d935b358d9f588b40b731e85",
+        "store_listing": "e14103511fe762e645ff81ac7ff6e40e84f9e398",
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/CookingAnime",
+      "source_sha": "e6877b6057b1aaba7096c570e1865601433c1a4d",
+      "manifest_git_blob_sha": "152ddcde8175f08c32c4dc0a5bd4011e45fb662e",
+      "verified_file_blobs": {
+        "data_inventory": "22999ea0f57acc3950a0ad8b28252e30e6b63dce",
+        "release_checklist": "c5d854e37b711d22c3d943403e1a40d1d0a399a4",
+        "store_listing": "129135a7ca56cc820136849d2bac452e27d10624",
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/TrailPath",
+      "source_sha": "cda2af9a7c583e4adeac7c5d522fbb447e91fa1f",
+      "manifest_git_blob_sha": "66341e1eb405a9e73553a2dfe25ef8db44d5e0ae",
+      "verified_file_blobs": {
+        "data_inventory": "b714eb152263fde6a33cfd5c97d1c190fbbc7c95",
+        "release_checklist": "8d079451d55af96fd85d266b446b7a9f48b796aa",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/180FlipCharge",
+      "source_sha": "5e16ca86e725633a2724d378a1d2616cf91363ea",
+      "manifest_git_blob_sha": "8491d4812d96f2013e9aef6e2915645bddeff7e1",
+      "verified_file_blobs": {
+        "data_inventory": "bfb5c0b0a671b5355b30d79490d253abb2e99ac3",
+        "release_checklist": "ffbcab79a9f470a42d343e577bd18bd78e8a7e75",
+        "store_listing": "5fa80e926ae50a2538e381df582b5ebbdae6b4e3",
+        "privacy_in_app": "7dd928bc558be35aa6215498148e53549cefd0f4"
+      }
+    },
+    {
+      "repository": "riccardopinato/Send-to-pc",
+      "source_sha": "0b9f9d5fb03328edb2d06be56d49694d7fb2054f",
+      "manifest_git_blob_sha": "3ca4598b456b4b48e385a2ea89d73262521bcc7f",
+      "verified_file_blobs": {
+        "data_inventory": "62a1397ff28f3a8e833d29417d666d480f51491d",
+        "release_checklist": "b0cff21034d4fad433f16425ab171fb77d91030d",
+        "store_listing": "592545badfa9d45931300f01623e9cff1c54294d",
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/TasteAI",
+      "source_sha": "ec13b57690da53fb6d2b192a14b90af2dd5de021",
+      "manifest_git_blob_sha": "a26e250da2b013814377fc26b6fbcca1763cde0b",
+      "verified_file_blobs": {
+        "data_inventory": "fb2d7fe84c54e7e797acce05d551a8292a6f75d5",
+        "release_checklist": "2888f87c02cfc10988a9cce5d8701be4543491a3",
+        "store_listing": "6d5ce0e9e4e6b279ec65ecb44174efca2b661387",
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/app-fotografia",
+      "source_sha": "a732bfb1ea540127638d7b267e4ff18184df3ab8",
+      "manifest_git_blob_sha": "f6951039b5f3cc2d2e4d337ffa5087e672a30489",
+      "verified_file_blobs": {
+        "data_inventory": "3380f5f2bfe8a753b9373ae162de031cde60fadc",
+        "release_checklist": "3380f5f2bfe8a753b9373ae162de031cde60fadc",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/FrameLab-Google-AI-Studio",
+      "source_sha": "440a643def7858e609a9b20747bada10908f00ba",
+      "manifest_git_blob_sha": "696f35d14d074cbd3b3ada2b8831063d3d6cf9a3",
+      "verified_file_blobs": {
+        "data_inventory": "65f3ce565066195ea6dc82921ac11e4bb7281062",
+        "release_checklist": "65f3ce565066195ea6dc82921ac11e4bb7281062",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/PDF-Unifier",
+      "source_sha": "dd3bf82a6365780199f17af0a7ee4eafcb4569aa",
+      "manifest_git_blob_sha": "b3c6d369206332593d7593798e0b0fc722994681",
+      "verified_file_blobs": {
+        "data_inventory": "f31a7e8363dcc9d8f9ce97e4f8dab67b7081b70f",
+        "release_checklist": "f31a7e8363dcc9d8f9ce97e4f8dab67b7081b70f",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/Tabletop-Motion-Alarm",
+      "source_sha": "425af4a2da8e9475b38f1c7935a4d4f7311ba6f6",
+      "manifest_git_blob_sha": "e29c1cbe439b61ffe9b3aed75cf93be1169b2290",
+      "verified_file_blobs": {
+        "data_inventory": "c5be5e49cfe2fabdd21312fb73fcaf5e0ebf15ef",
+        "release_checklist": "c5be5e49cfe2fabdd21312fb73fcaf5e0ebf15ef",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/FocuSense",
+      "source_sha": "8ac0b00f480572eea05e2b217b56990697513f6c",
+      "manifest_git_blob_sha": "86278ddf57d7892b7312a097fa969525f3049dc7",
+      "verified_file_blobs": {
+        "data_inventory": "b25edd4e81703b1067989a69f23148859e53ebdc",
+        "release_checklist": "b25edd4e81703b1067989a69f23148859e53ebdc",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/Pocket-Guard",
+      "source_sha": "c0a773116295f98846a84d6da10ef570d19a969d",
+      "manifest_git_blob_sha": "8534d907183416527f5c380ec3b3db38b6923804",
+      "verified_file_blobs": {
+        "data_inventory": "cd6aa1238805a5eed73861706409a6cf84ba5fdf",
+        "release_checklist": "cd6aa1238805a5eed73861706409a6cf84ba5fdf",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/CashMateAI",
+      "source_sha": "a0c9ee1740d32e80f9a7d895cfaa5bf259aa4019",
+      "manifest_git_blob_sha": "57b8263e571ae600a9aa4e91ca24f849dccfb229",
+      "verified_file_blobs": {
+        "data_inventory": "cca94e44306ae0c33466c0bb113351dc546e2685",
+        "release_checklist": "cca94e44306ae0c33466c0bb113351dc546e2685",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/ParentsAI",
+      "source_sha": "ac01f55ceee050481abcd8d9db740157814e081d",
+      "manifest_git_blob_sha": "303fa2ae03d1d6ffe36bda4d4009220590c94065",
+      "verified_file_blobs": {
+        "data_inventory": "c54f460dc3a5354e0e4d6aa7be4c0575611107a0",
+        "release_checklist": "c54f460dc3a5354e0e4d6aa7be4c0575611107a0",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/App-corpo-umano",
+      "source_sha": "890b3345eef503bef360043c7442d537dd3c917e",
+      "manifest_git_blob_sha": "1678d20a278f06f1c3b81f22dcf0a28393e76d9d",
+      "verified_file_blobs": {
+        "data_inventory": "6b0813d7756769f2994d5c0d6b8c961c77863b5b",
+        "release_checklist": "6b0813d7756769f2994d5c0d6b8c961c77863b5b",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/Notes-Ecosistema",
+      "source_sha": "ed5cada6bc0f04e68c3ababd0c1be84b9e271920",
+      "manifest_git_blob_sha": "aa555eea49217e1091a6642237797994e85646bc",
+      "verified_file_blobs": {
+        "data_inventory": "06f0ba935a5777eae5f5ed36d396e0c63ee50965",
+        "release_checklist": "06f0ba935a5777eae5f5ed36d396e0c63ee50965",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/Wonderlog",
+      "source_sha": "e34a262ed6b39dd54206a2a74601f09ff69b5549",
+      "manifest_git_blob_sha": "9c554390d8cfd694fb3466722972580f6d5ed87b",
+      "verified_file_blobs": {
+        "data_inventory": "ac34a94be6fe924ce19e588182b200fadb7c4314",
+        "release_checklist": "ac34a94be6fe924ce19e588182b200fadb7c4314",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/Notification-Control",
+      "source_sha": "0a0c46c0c283a10f25c3b603f0d9d5c2818f0f3f",
+      "manifest_git_blob_sha": "39bf340ddcd74c51bcb3d7de6f73bfcbeb705604",
+      "verified_file_blobs": {
+        "data_inventory": "b4259ca8d3f05de309c87e9e19e784d757af4167",
+        "release_checklist": "b4259ca8d3f05de309c87e9e19e784d757af4167",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/Phone-Guard",
+      "source_sha": "3cb3922ea6649e3a817525dfb44a1385b0ba5b43",
+      "manifest_git_blob_sha": "bfed3eee4d7c90bc9d36ef9681d114c1f4de3db3",
+      "verified_file_blobs": {
+        "data_inventory": "b00f9d8be52d8ce3356aead9afdf8f2ff24eb7ba",
+        "release_checklist": "b00f9d8be52d8ce3356aead9afdf8f2ff24eb7ba",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/Adaptive-Landscape-Android",
+      "source_sha": "ac7a613e2b049535a413f1ba2ab71127254186b7",
+      "manifest_git_blob_sha": "7f09c486676fb3d9a94f2531339e4c79edea17af",
+      "verified_file_blobs": {
+        "data_inventory": "f7f0cdbc5409bb5e2bf9bd7dc9cb16b81bde03a3",
+        "release_checklist": "549cfe86d82aa7554ab57b0cdd374146ee726bbe",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    },
+    {
+      "repository": "riccardopinato/GalleryDrift",
+      "source_sha": "18b8703774787121a0ce7a53d0c1a0765cd4e864",
+      "manifest_git_blob_sha": "717742756f52cc390d13329ae691e9809349dddd",
+      "verified_file_blobs": {
+        "data_inventory": "b35e171f827db6ae86e369cad5b4cdd6e590408e",
+        "release_checklist": "b35e171f827db6ae86e369cad5b4cdd6e590408e",
+        "store_listing": null,
+        "privacy_in_app": null
+      }
+    }
+  ]
+}

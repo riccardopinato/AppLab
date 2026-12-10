@@ -8,6 +8,8 @@ on:
       - integration/store-readiness/**
       - frontend/public/store-readiness/reports.json
       - scripts/store_operations.py
+      - scripts/p2_closure.py
+      - tests/store_readiness/test_p2_closure.py
       - tests/store_readiness/test_store_operations.py
 
 permissions:
@@ -27,6 +29,11 @@ jobs:
           python3 scripts/store_operations.py \
             --json build/store-ops/play-handoff.json \
             --markdown build/store-ops/PLAY_HANDOFF.md
+      - name: Produce 25 individual P2 source-only closure worklists
+        run: |
+          python3 scripts/p2_closure.py \
+            --json build/store-ops/P2_CLOSURE_REGISTER.json \
+            --per-app-dir build/store-ops/p2/app-dossiers
       - name: Upload advisory handoff dossier
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
