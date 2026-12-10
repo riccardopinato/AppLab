@@ -21909,8 +21909,8 @@
     {
       "name": "Adaptive Landscape (Deskland)",
       "repository": "riccardopinato/Adaptive-Landscape-Android",
-      "source_sha": "ac7a613e2b049535a413f1ba2ab71127254186b7",
-      "manifest_git_blob_sha": "7f09c486676fb3d9a94f2531339e4c79edea17af",
+      "source_sha": "3ac3cf5d6f90e0af37686519c12eb6839b199c40",
+      "manifest_git_blob_sha": "603912403c1af3688c45b53abbacd0cc221f458d",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
       "store_certified": false,

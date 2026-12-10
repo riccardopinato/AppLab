@@ -143,7 +143,7 @@ def generate(root: Path) -> dict:
             "release_authorized": False, "store_certified": False,
             "status": app["status"],
         })
-    if (len(out) != 25 or total_pins != 64 or len(distinct_files) != 50
+    if (len(out) != 25 or total_pins != 65 or len(distinct_files) != 51
             or not any(a["release_hold"] for a in out)
             or sum(a["release_hold"] for a in out) != 1
             or not next(a for a in out if a["repository"] == "riccardopinato/World-Days")["release_hold"]):
@@ -226,7 +226,7 @@ def main() -> int:
         if not re.fullmatch(r"[A-Za-z0-9._-]+", slug):
             raise ValueError("Unsafe repo slug")
         (args.per_app_dir / (slug + ".md")).write_text(markdown(app, data), encoding="utf-8")
-    print("P2 source-only worklists: 25 apps, 350 gates, 64 declared document references / 50 distinct Git files, zero Store certification")
+    print("P2 source-only worklists: 25 apps, 350 gates, 65 declared document references / 51 distinct Git files, zero Store certification")
     return 0
 
 if __name__ == "__main__":

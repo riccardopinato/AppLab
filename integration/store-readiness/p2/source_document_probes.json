@@ -262,12 +262,12 @@
     },
     {
       "repository": "riccardopinato/Adaptive-Landscape-Android",
-      "source_sha": "ac7a613e2b049535a413f1ba2ab71127254186b7",
-      "manifest_git_blob_sha": "7f09c486676fb3d9a94f2531339e4c79edea17af",
+      "source_sha": "3ac3cf5d6f90e0af37686519c12eb6839b199c40",
+      "manifest_git_blob_sha": "603912403c1af3688c45b53abbacd0cc221f458d",
       "verified_file_blobs": {
-        "data_inventory": "f7f0cdbc5409bb5e2bf9bd7dc9cb16b81bde03a3",
+        "data_inventory": "d97dada5b7b9aa5680e6d1035223141d7665e335",
         "release_checklist": "549cfe86d82aa7554ab57b0cdd374146ee726bbe",
-        "store_listing": null,
+        "store_listing": "f85fed09fcd1f2b847d9e45152cf8391e0a2cca3",
         "privacy_in_app": null
       }
     },

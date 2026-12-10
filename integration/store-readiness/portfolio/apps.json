@@ -388,7 +388,7 @@
     {
       "name": "Adaptive Landscape / Deskland",
       "repository": "riccardopinato/Adaptive-Landscape-Android",
-      "source_main_sha": "ac7a613e2b049535a413f1ba2ab71127254186b7",
+      "source_main_sha": "3ac3cf5d6f90e0af37686519c12eb6839b199c40",
       "proposal_pr": 43,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -400,7 +400,7 @@
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ],
       "proposal_pr_state": "MERGED",
-      "manifest_blob_sha": "7f09c486676fb3d9a94f2531339e4c79edea17af"
+      "manifest_blob_sha": "603912403c1af3688c45b53abbacd0cc221f458d"
     },
     {
       "name": "GalleryDrift",

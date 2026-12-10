@@ -26,7 +26,7 @@ Il blocco di pubblicazione World Days rimane operativo.
 
 ## P2 — worklist di chiusura source-only (10/12/2026)
 
-La nuova ricognizione ha verificato **64 riferimenti documentali (50 file distinti)** presso i commit sorgente immutabili delle 25 app: **25 inventari dati, 25 checklist di release, 11 bozze listing Store e 3 file UI privacy**. La coppia percorso/bloc Git si trova in `integration/store-readiness/p2/source_document_probes.json`. Tutti i 25 branch `main` erano coincidenti con gli SHA registrati alla verifica del 10/12/2026: fotografia storica, non controllo continuo.
+La nuova ricognizione ha verificato **65 riferimenti documentali (51 file distinti)** presso i commit sorgente immutabili delle 25 app: **25 inventari dati, 25 checklist di release, 12 bozze listing Store e 3 file UI privacy**. La coppia percorso/bloc Git si trova in `integration/store-readiness/p2/source_document_probes.json`. Tutti i 25 branch `main` erano coincidenti con gli SHA registrati alla verifica del 10/12/2026: fotografia storica, non controllo continuo.
 
 **Limite probatorio:** un blob Git prova soltanto che il documento era presente e ne identifica i byte. Non verifica qualità del testo, conformità privacy, accesso dentro l'app, pubblicazione HTTPS, Data Safety, merged manifest o AAB, dispositivi reali, account e Play Console.
 
@@ -55,4 +55,8 @@ Resta imposto **World Days HOLD**: nessuna firma, QA fisica finalizzata alla pub
 
 ## P2 — aggiornamento source-pinned (10/12/2026)
 
-Acquisiti i commit post-merge delle PR [GalleryDrift#27](https://github.com/riccardopinato/GalleryDrift/pull/27) e [Phone-Guard#16](https://github.com/riccardopinato/Phone-Guard/pull/16), con Git blob manifest esatto. I documenti sorgente distinti verificati come **presenza file** salgono a **64 riferimenti** (50 file distinti; 25 inventari, 25 checklist, 11 bozze listing, 3 riferimenti UI privacy). Le attività di approvazione, QA e Play restano aperte; i 2.500 controlli restano senza PASS indipendenti. La scheda Store resta una bozza non approvata. Il registro conserva l'attuale fotografia degli altri 23 repository, senza inventare promozioni o automatismi.
+Acquisiti i commit post-merge delle PR [GalleryDrift#27](https://github.com/riccardopinato/GalleryDrift/pull/27) e [Phone-Guard#16](https://github.com/riccardopinato/Phone-Guard/pull/16), con Git blob manifest esatto. I documenti sorgente distinti verificati come **presenza file** salgono a **65 riferimenti** (51 file distinti; 25 inventari, 25 checklist, 12 bozze listing, 3 riferimenti UI privacy). Le attività di approvazione, QA e Play restano aperte; i 2.500 controlli restano senza PASS indipendenti. La scheda Store resta una bozza non approvata. Il registro conserva l'attuale fotografia degli altri 22 repository, senza inventare promozioni o automatismi.
+
+### P2 — Adaptive Landscape #44 integrata (10/12/2026)
+
+Sincronizzato `Adaptive-Landscape-Android@3ac3cf5d6f90e0af37686519c12eb6839b199c40` con blob manifest `603912403c1af3688c45b53abbacd0cc221f458d`. La nuova bozza Store IT/EN (`release-kit/PLAY_LISTING_DRAFT.md`) è rilevata come **FILE_PRESENT_AT_SOURCE_SHA_ONLY**; l'inventario `release-kit/PLAY_PREPARATION.md` è stato aggiornato. Nessun gate legale, fisico, di firma o Play è stato promosso. Le PR non integrate restano escluse dai riferimenti main.
