@@ -99,6 +99,14 @@ def generate(root: Path) -> dict:
             total_pins += 1
             source_documents[key] = {"state": "FILE_PRESENT_AT_SOURCE_SHA_ONLY",
                                      "path": path, "git_blob_sha": blob}
+        conditional = {
+            "account_deletion": "accounts", "ads_consent": "ads",
+            "billing_verification": "in_app_purchases", "fgs_declaration": "foreground_service",
+        }
+        for gate, cap in conditional.items():
+            value = app["capabilities"].get(cap)
+            if type(value) is not bool or ((manifest["gates"][gate]["status"] == "NOT_APPLICABLE") == value):
+                raise ValueError("P2 conditional capability/gate mismatch: " + repo + ":" + gate)
         gates = []
         for gate, (actor, description) in GATE_ACTIONS.items():
             state = manifest["gates"][gate]["status"]
@@ -160,10 +168,10 @@ def markdown(app: dict, summary: dict) -> str:
         "",
         "**SOLO PREPARAZIONE.** Esistenza file Git ≠ conformità privacy/Play, firma, prova dispositivo o PASS.",
         "",
-        "- Repository: \`" + app["repository"] + "\`",
-        "- Package dichiarato: \`" + str(app["package_id"]) + "\`",
-        "- Fonte: \`" + app["source_sha"] + "\`",
-        "- Blob manifest: \`" + app["manifest_git_blob_sha"] + "\`",
+        "- Repository: `" + app["repository"] + "`",
+        "- Package dichiarato: `" + str(app["package_id"]) + "`",
+        "- Fonte: `" + app["source_sha"] + "`",
+        "- Blob manifest: `" + app["manifest_git_blob_sha"] + "`",
         "- Stato: **" + app["status"] + "**" + (" — HOLD del titolare, nessun release/signing." if app["release_hold"] else ""),
         "",
         "## Documenti sorgente verificati come file",
@@ -172,8 +180,8 @@ def markdown(app: dict, summary: dict) -> str:
         "|---|---|---|---|",
     ]
     for key, doc in app["source_documents"].items():
-        lines.append("| " + key + " | \`" + str(doc["path"]) + "\` | " + doc["state"]
-                     + " | \`" + str(doc["git_blob_sha"]) + "\` |")
+        lines.append("| " + key + " | `" + str(doc["path"]) + "` | " + doc["state"]
+                     + " | `" + str(doc["git_blob_sha"]) + "` |")
     lines += ["", "## Registro di chiusura: 14 gate (nessuna evidenza esterna accettata)", "",
               "| Gate | Stato P2 | Responsabili |", "|---|---|---|"]
     for row in app["gate_actions"]:
