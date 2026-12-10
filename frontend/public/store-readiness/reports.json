@@ -19055,8 +19055,8 @@
     {
       "name": "Notification Control",
       "repository": "riccardopinato/Notification-Control",
-      "source_sha": "ce9dd3e25d8d2cc63132b0dac1f27b41eae966cb",
-      "manifest_git_blob_sha": "148a8dedfcaf25e08a5ce7a6382a0a9b0efa8c42",
+      "source_sha": "9c5d70f51ed49af440509612bb57e3a856780466",
+      "manifest_git_blob_sha": "4527cbed96470166554c3f263887043a9155b7d4",
       "manifest_integrity": "EXACT_BLOB_MATCH",
       "verdict": "NOT_STORE_READY",
       "store_certified": false,

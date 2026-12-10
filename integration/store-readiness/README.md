@@ -48,3 +48,7 @@ Resta `CamperBoss#34` aperta, in verifica dopo un errore temporaneo nell'install
 ### P2 — riconciliazione post-merge 10 app (10/12/2026)
 
 I documenti IT/EN e gli inventari Data Safety fonte-only di dieci app sono ora integrati nei relativi `main` e riferiti a SHA immutabili: FrameLab, Tabletop Motion Alarm, FocuSense, Pockara, CashMate AI, GenitoriAI, Corpo Umano, Notes Ecosistema, Wonderlog e TrailPath. **24 app**, **336 gate**, **2.400 controlli**, **74 riferimenti Git** a **71 file distinti** (24 inventari, 24 checklist, 23 Store listing, 3 riferimenti UI privacy); **zero PASS indipendenti**. `Notification-Control#40` rimane esclusa dal resync finché i test trusted runtime non sono completati. La presenza dei documenti non è approvazione legale, QA, AAB, firma o Play Console.
+
+### P2 — Notification Control #40 (10/12/2026)
+
+La PR Notification Control #40 è integrata e il nuovo source SHA è `9c5d70f51ed49af440509612bb57e3a856780466`, con manifest Git blob `4527cbed96470166554c3f263887043a9155b7d4`. Registrata la nuova bozza Store IT/EN. **24/24 dossier con Store listing su main**, **75 riferimenti documentali / 72 file distinti**, **336 gate / 2.400 controlli**, zero PASS indipendenti, zero certificazioni Play. La build AppLab e la verifica trusted della PR documentale sono completate ma non costituiscono QA fisica, firma AAB commerciale, approvazione legale o pubblicazione.

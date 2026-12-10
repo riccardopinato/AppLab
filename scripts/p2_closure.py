@@ -143,7 +143,7 @@ def generate(root: Path) -> dict:
             "release_authorized": False, "store_certified": False,
             "status": app["status"],
         })
-    if (len(out) != 24 or total_pins != 74 or len(distinct_files) != 71
+    if (len(out) != 24 or total_pins != 75 or len(distinct_files) != 72
             or not any(a["release_hold"] for a in out)
             or sum(a["release_hold"] for a in out) != 1
             or not next(a for a in out if a["repository"] == "riccardopinato/World-Days")["release_hold"]):

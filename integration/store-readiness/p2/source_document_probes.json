@@ -229,12 +229,12 @@
     },
     {
       "repository": "riccardopinato/Notification-Control",
-      "source_sha": "ce9dd3e25d8d2cc63132b0dac1f27b41eae966cb",
-      "manifest_git_blob_sha": "148a8dedfcaf25e08a5ce7a6382a0a9b0efa8c42",
+      "source_sha": "9c5d70f51ed49af440509612bb57e3a856780466",
+      "manifest_git_blob_sha": "4527cbed96470166554c3f263887043a9155b7d4",
       "verified_file_blobs": {
         "data_inventory": "06d8fc7d5744f13fc95571f5c70176645c9f6c23",
         "release_checklist": "1025f0a391e0b33081b3b03b767dcd3d84620240",
-        "store_listing": null,
+        "store_listing": "f05cd897197f11136e3afb42a74f29fdcbff1a85",
         "privacy_in_app": null
       }
     },

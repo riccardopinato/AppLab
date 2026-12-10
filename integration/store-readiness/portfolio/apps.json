@@ -213,7 +213,7 @@
     {
       "name": "Notification Control",
       "repository": "riccardopinato/Notification-Control",
-      "source_main_sha": "ce9dd3e25d8d2cc63132b0dac1f27b41eae966cb",
+      "source_main_sha": "9c5d70f51ed49af440509612bb57e3a856780466",
       "proposal_pr": 38,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -223,7 +223,7 @@
       "release_hold": false,
       "owner_blockers": [],
       "proposal_pr_state": "MERGED",
-      "manifest_blob_sha": "148a8dedfcaf25e08a5ce7a6382a0a9b0efa8c42"
+      "manifest_blob_sha": "4527cbed96470166554c3f263887043a9155b7d4"
     },
     {
       "name": "Tabletop Motion Alarm",
