@@ -258,7 +258,7 @@
     {
       "name": "Pockara / Pocket Guard",
       "repository": "riccardopinato/Pocket-Guard",
-      "source_main_sha": "bcb11df5dee86fd7d43a3802c2c31b4b1d3afafe",
+      "source_main_sha": "3caa2020ee90975a3636153b8476708dd6a75281",
       "proposal_pr": 11,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
