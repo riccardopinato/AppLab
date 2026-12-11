@@ -42,12 +42,17 @@
       "repository": "riccardopinato/Android-Omni-Cleaner",
       "pr": 98,
       "pr_head_sha": "1fe9be61c8f9e1e3e6df033be01ea1c109418194",
-      "ci": "RUNNING_AT_OBSERVATION",
+      "ci": "SUCCESS",
       "run_id": 48774438602,
-      "report_artifact_id": null,
-      "dex_uncompressed_bytes_local": null,
+      "report_artifact_id": 16517881590,
+      "dex_uncompressed_bytes_local": 7339724,
       "store_ready": false,
-      "memory_p90": "NOT_VERIFIED"
+      "memory_p90": "NOT_VERIFIED",
+      "tested_workflow_sha": "e236f63ad2bab4800deb537d561d62b97de10a21",
+      "main_merge_sha": "7a4107083a917b701f2f9ad0200807e98aa3a51d",
+      "apk_qa_artifact_id": 16518466117,
+      "apk_scope": "INTERNAL_UNSIGNED_QA_RELEASE_APK",
+      "note": "CI PASS on PR source head; tested merge SHA differs from head; no commercial signature, Play AAB, or RAM P90 verification."
     }
   ]
 }
