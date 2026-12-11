@@ -50,3 +50,27 @@ su Play e non assegna alcun PASS indipendente.
 
 I 192 slot sono una *worklist tecnica*, non 192 test eseguiti. Per chiudere un
 gate servono le evidenze reali definite in `scripts/p2_closure.py`.
+
+## Risultati CI source-only — 11/12/2026
+
+Registro machine-readable: [BATCH2_ANDROID_CI_EVIDENCE_20261211.json](BATCH2_ANDROID_CI_EVIDENCE_20261211.json).
+Queste sono **prove eseguite su revisioni di merge sintetiche delle PR**:
+non equivalgono a verifiche dei commit `main` risultanti dal merge,
+né a evidenze di un AAB commerciale firmato.
+
+| App | PR | CI Android | DEX locali non compressi | Report GitHub | Integrazione |
+|---|---|---|---:|---|---|
+| Art Drift | #142 | SUCCESS | 871.868 byte | artifact 16510344963 | MERGED |
+| Gallery Drift | #29 | SUCCESS | 2.466.648 byte | artifact 16510708055 | MERGED |
+| FrameLab | #14 | SUCCESS dopo fix icona mancante | non letto dall'archivio report | artifact 16510994706 | OPEN DRAFT alla verifica |
+
+Art Drift e Gallery Drift hanno inoltre gli APK interni archiviati come artifact
+16510238280 e 16511167743. FrameLab ha prodotto l'APK interno in CI,
+ma non un artifact APK separato: è stato archiviato soltanto il report.
+Un tentativo di portare FrameLab #14 fuori da Draft ha restituito errore
+dell'integrazione GitHub; **non dichiarare il merge finché confermato da GitHub**.
+
+I valori DEX sono suggerimenti quantitativi locali derivati dai log CI;
+non sono percentuali R8/DEX di Play Bundle Explorer. Mancano ancora prove
+memoria P90 Android vitals, test hardware, privacy pubblica approvata,
+firma AAB commerciale e approvazioni Play Console. **Zero gate Store promossi.**
