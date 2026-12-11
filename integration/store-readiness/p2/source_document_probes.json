@@ -75,12 +75,12 @@
     },
     {
       "repository": "riccardopinato/TrailPath",
-      "source_sha": "cda2af9a7c583e4adeac7c5d522fbb447e91fa1f",
-      "manifest_git_blob_sha": "66341e1eb405a9e73553a2dfe25ef8db44d5e0ae",
+      "source_sha": "797c9344ab92f61a25f543742a722c63fac093a4",
+      "manifest_git_blob_sha": "b0f403072868a71ebe26332689f7509f712cbd58",
       "verified_file_blobs": {
-        "data_inventory": "b714eb152263fde6a33cfd5c97d1c190fbbc7c95",
+        "data_inventory": "b2becb1d522504b8d800c7664832b279077d170f",
         "release_checklist": "8d079451d55af96fd85d266b446b7a9f48b796aa",
-        "store_listing": null,
+        "store_listing": "305fb8d6a3cc9f428ed7ca53d9f08b05ad0ca526",
         "privacy_in_app": null
       }
     },
@@ -119,12 +119,12 @@
     },
     {
       "repository": "riccardopinato/FrameLab-Google-AI-Studio",
-      "source_sha": "440a643def7858e609a9b20747bada10908f00ba",
-      "manifest_git_blob_sha": "696f35d14d074cbd3b3ada2b8831063d3d6cf9a3",
+      "source_sha": "ce81582b0ad71d3f9d408fe66347c8f0f6243875",
+      "manifest_git_blob_sha": "2fdc077bd992593968d107a174fa30d25291185d",
       "verified_file_blobs": {
-        "data_inventory": "65f3ce565066195ea6dc82921ac11e4bb7281062",
+        "data_inventory": "541049ba02d58dabff1a38afb9a99e8451479208",
         "release_checklist": "65f3ce565066195ea6dc82921ac11e4bb7281062",
-        "store_listing": null,
+        "store_listing": "0dace643d7355cd826f9908bd8d9eafc1ca81dc2",
         "privacy_in_app": null
       }
     },
@@ -141,100 +141,100 @@
     },
     {
       "repository": "riccardopinato/Tabletop-Motion-Alarm",
-      "source_sha": "425af4a2da8e9475b38f1c7935a4d4f7311ba6f6",
-      "manifest_git_blob_sha": "e29c1cbe439b61ffe9b3aed75cf93be1169b2290",
+      "source_sha": "8619fdb8ed8f5a960a8db29d8c21f8e47ed38ab3",
+      "manifest_git_blob_sha": "a311870ee5babfd1fb53e3e479bee8a6149aee2f",
       "verified_file_blobs": {
-        "data_inventory": "c5be5e49cfe2fabdd21312fb73fcaf5e0ebf15ef",
+        "data_inventory": "80fa2f85ac3f4b4689dd77ee4372325374188f15",
         "release_checklist": "c5be5e49cfe2fabdd21312fb73fcaf5e0ebf15ef",
-        "store_listing": null,
+        "store_listing": "9e26599d67a02d7b83caca3df1cac4d27a807753",
         "privacy_in_app": null
       }
     },
     {
       "repository": "riccardopinato/FocuSense",
-      "source_sha": "8ac0b00f480572eea05e2b217b56990697513f6c",
-      "manifest_git_blob_sha": "86278ddf57d7892b7312a097fa969525f3049dc7",
+      "source_sha": "42f43c624ef01055bd0b21ce2267907318b30278",
+      "manifest_git_blob_sha": "e852e292b57252a7088639fd960213df1243c09e",
       "verified_file_blobs": {
-        "data_inventory": "b25edd4e81703b1067989a69f23148859e53ebdc",
+        "data_inventory": "9913fe8a3fce067deca9dc0e522caa978ac0bb0a",
         "release_checklist": "b25edd4e81703b1067989a69f23148859e53ebdc",
-        "store_listing": null,
+        "store_listing": "cef3ae7826693c2edf4ca7dcc24e98809d89ef02",
         "privacy_in_app": null
       }
     },
     {
       "repository": "riccardopinato/Pocket-Guard",
-      "source_sha": "c0a773116295f98846a84d6da10ef570d19a969d",
-      "manifest_git_blob_sha": "8534d907183416527f5c380ec3b3db38b6923804",
+      "source_sha": "3caa2020ee90975a3636153b8476708dd6a75281",
+      "manifest_git_blob_sha": "3f9db69c13468cfa4b9a5f6541ac23477f5542bc",
       "verified_file_blobs": {
-        "data_inventory": "cd6aa1238805a5eed73861706409a6cf84ba5fdf",
+        "data_inventory": "fc35f55ce4c272608d2bec4ac62291fcdad6ce11",
         "release_checklist": "cd6aa1238805a5eed73861706409a6cf84ba5fdf",
-        "store_listing": null,
+        "store_listing": "7b0f52b082a9fa1ef052fe614538c93b6ff7a74a",
         "privacy_in_app": null
       }
     },
     {
       "repository": "riccardopinato/CashMateAI",
-      "source_sha": "a0c9ee1740d32e80f9a7d895cfaa5bf259aa4019",
-      "manifest_git_blob_sha": "57b8263e571ae600a9aa4e91ca24f849dccfb229",
+      "source_sha": "a7503530e5ba5f080e90e8e2a849b35db31c74e0",
+      "manifest_git_blob_sha": "d9006f4382dc8e7f80b5b140373d5a8ef95b6aa5",
       "verified_file_blobs": {
-        "data_inventory": "cca94e44306ae0c33466c0bb113351dc546e2685",
+        "data_inventory": "dd0c6c00e5a37607a10ff0ffd6d34fb0095c86af",
         "release_checklist": "cca94e44306ae0c33466c0bb113351dc546e2685",
-        "store_listing": null,
+        "store_listing": "96a1779dd3baf8df21e26513fe5e22aa17e707f0",
         "privacy_in_app": null
       }
     },
     {
       "repository": "riccardopinato/ParentsAI",
-      "source_sha": "ac01f55ceee050481abcd8d9db740157814e081d",
-      "manifest_git_blob_sha": "303fa2ae03d1d6ffe36bda4d4009220590c94065",
+      "source_sha": "d41cb80952255da7926284d33e62501a76835a0b",
+      "manifest_git_blob_sha": "ea35abf2dc86ae87c200e5b3ef20e057f98b7a88",
       "verified_file_blobs": {
-        "data_inventory": "c54f460dc3a5354e0e4d6aa7be4c0575611107a0",
+        "data_inventory": "c544b92222db220e133400b9f927a9add7cba2f1",
         "release_checklist": "c54f460dc3a5354e0e4d6aa7be4c0575611107a0",
-        "store_listing": null,
+        "store_listing": "4f415a99ffb5d0112dffa0900d0c95e234a8f357",
         "privacy_in_app": null
       }
     },
     {
       "repository": "riccardopinato/App-corpo-umano",
-      "source_sha": "890b3345eef503bef360043c7442d537dd3c917e",
-      "manifest_git_blob_sha": "1678d20a278f06f1c3b81f22dcf0a28393e76d9d",
+      "source_sha": "8e039f869c02cf88bf6173d084ad087526b69611",
+      "manifest_git_blob_sha": "25c9084f1203bb2815b401258f4b86173bd9f93c",
       "verified_file_blobs": {
-        "data_inventory": "6b0813d7756769f2994d5c0d6b8c961c77863b5b",
+        "data_inventory": "578cea0a0d24d04e7cfbee801e5d0e7b40e3c39e",
         "release_checklist": "6b0813d7756769f2994d5c0d6b8c961c77863b5b",
-        "store_listing": null,
+        "store_listing": "ce18d79c5b815e7221e418425ff665a1d2d36449",
         "privacy_in_app": null
       }
     },
     {
       "repository": "riccardopinato/Notes-Ecosistema",
-      "source_sha": "ed5cada6bc0f04e68c3ababd0c1be84b9e271920",
-      "manifest_git_blob_sha": "aa555eea49217e1091a6642237797994e85646bc",
+      "source_sha": "e14627db10199a40c9c15d50df84cb4f1277cace",
+      "manifest_git_blob_sha": "dc1246bc4b2fcc3b562070f1c1310f6d3f326feb",
       "verified_file_blobs": {
-        "data_inventory": "06f0ba935a5777eae5f5ed36d396e0c63ee50965",
+        "data_inventory": "200a9629c4c8a00623e52db75d92314612e60129",
         "release_checklist": "06f0ba935a5777eae5f5ed36d396e0c63ee50965",
-        "store_listing": null,
+        "store_listing": "52ab95a5d22b55d44433c6688a2864488569ae0c",
         "privacy_in_app": null
       }
     },
     {
       "repository": "riccardopinato/Wonderlog",
-      "source_sha": "e34a262ed6b39dd54206a2a74601f09ff69b5549",
-      "manifest_git_blob_sha": "9c554390d8cfd694fb3466722972580f6d5ed87b",
+      "source_sha": "fb1f8ffe192d45716be45e0028706cfa99560d91",
+      "manifest_git_blob_sha": "9f6719e080d0859ba05821c0d77a1d465f4be8b7",
       "verified_file_blobs": {
-        "data_inventory": "ac34a94be6fe924ce19e588182b200fadb7c4314",
+        "data_inventory": "bfcd06c75b87a4583a0ace3ceb754075589f514a",
         "release_checklist": "ac34a94be6fe924ce19e588182b200fadb7c4314",
-        "store_listing": null,
+        "store_listing": "1a0ab0267fd8f9db99d16b72e800c32bfc604853",
         "privacy_in_app": null
       }
     },
     {
       "repository": "riccardopinato/Notification-Control",
-      "source_sha": "ce9dd3e25d8d2cc63132b0dac1f27b41eae966cb",
-      "manifest_git_blob_sha": "148a8dedfcaf25e08a5ce7a6382a0a9b0efa8c42",
+      "source_sha": "9c5d70f51ed49af440509612bb57e3a856780466",
+      "manifest_git_blob_sha": "4527cbed96470166554c3f263887043a9155b7d4",
       "verified_file_blobs": {
         "data_inventory": "06d8fc7d5744f13fc95571f5c70176645c9f6c23",
         "release_checklist": "1025f0a391e0b33081b3b03b767dcd3d84620240",
-        "store_listing": null,
+        "store_listing": "f05cd897197f11136e3afb42a74f29fdcbff1a85",
         "privacy_in_app": null
       }
     },

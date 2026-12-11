@@ -44,3 +44,31 @@ Resta `CamperBoss#34` aperta, in verifica dopo un errore temporaneo nell'install
 ## Stato corrente — 10/12/2026
 
 **24 app**, **2.400 controlli**, **336 gate**, zero PASS indipendenti, zero certificazioni Store. Il singolo FrameLab attivo è `riccardopinato/FrameLab-Google-AI-Studio`: `app-fotografia` non è più reperibile al link GitHub precedentemente registrato. Gli aggiornamenti post-merge PDF Unifier #5 e Notification Control #39 sono pin al `main` corrente, con **64 riferimenti documentali / 52 file distinti** (solo presenza Git). Le fotografie a 21 e 25 app sopra sono ricostruzioni storiche. World Days rimane in HOLD; niente upload Play o certificazioni automatiche.
+
+### P2 — riconciliazione post-merge 10 app (10/12/2026)
+
+I documenti IT/EN e gli inventari Data Safety fonte-only di dieci app sono ora integrati nei relativi `main` e riferiti a SHA immutabili: FrameLab, Tabletop Motion Alarm, FocuSense, Pockara, CashMate AI, GenitoriAI, Corpo Umano, Notes Ecosistema, Wonderlog e TrailPath. **24 app**, **336 gate**, **2.400 controlli**, **74 riferimenti Git** a **71 file distinti** (24 inventari, 24 checklist, 23 Store listing, 3 riferimenti UI privacy); **zero PASS indipendenti**. `Notification-Control#40` rimane esclusa dal resync finché i test trusted runtime non sono completati. La presenza dei documenti non è approvazione legale, QA, AAB, firma o Play Console.
+
+### P2 — Notification Control #40 (10/12/2026)
+
+La PR Notification Control #40 è integrata e il nuovo source SHA è `9c5d70f51ed49af440509612bb57e3a856780466`, con manifest Git blob `4527cbed96470166554c3f263887043a9155b7d4`. Registrata la nuova bozza Store IT/EN. **24/24 dossier con Store listing su main**, **75 riferimenti documentali / 72 file distinti**, **336 gate / 2.400 controlli**, zero PASS indipendenti, zero certificazioni Play. La build AppLab e la verifica trusted della PR documentale sono completate ma non costituiscono QA fisica, firma AAB commerciale, approvazione legale o pubblicazione.
+
+## Google Play 2027 — policy memoria e DEX (Factory 0e05783c15be)
+
+AppLab importa il catalogo centrale aggiornato (Core Git blob
+`706bef207787f46a7db1b2cc0d5768aad321744c`) nei **100 ID stabili**, senza creare un altro manifest
+o inventare nuovi PASS. PER-03: P90 RAM anon RSS+swap e bitmap per fascia RAM,
+app state e metrica osservati in Android vitals. PER-08: dimensione DEX e
+percentuali disponibili di ottimizzazione, riduzione e offuscamento in App
+bundle explorer, se applicabili.
+
+Scadenza policy: **15 febbraio 2027**. Core aggiunge un preflight opzionale
+su APK/AAB (nessuna build implicita) in
+`release-kit/v1/product-quality-2027/inspect_artifact.py`: la somma
+delle dimensioni DEX e solo un indicatore locale, NON verifica Play.
+
+Nessuna app diventa STORE_READY, zero verifiche Play Console P90/DEX nuove.
+Per i prossimi test, dare priorita alle gallerie/canvas (Art Drift,
+Gallery Drift, FrameLab) per rischio bitmap, poi alle app con molte
+dipendenze DEX. Non avviare 24 build o emulazioni senza motivo.
+Policy: https://support.google.com/googleplay/android-developer/answer/18852573

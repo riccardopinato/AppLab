@@ -214,7 +214,7 @@
     {
       "id": "PER-03",
       "group": "PER",
-      "title": "Memoria entro limiti ragionevoli"
+      "title": "P90 memoria (anon RSS+swap e bitmap) verificato in Android vitals"
     },
     {
       "id": "PER-04",
@@ -239,7 +239,7 @@
     {
       "id": "PER-08",
       "group": "PER",
-      "title": "Asset compressi senza degradare qualità"
+      "title": "Asset e DEX: ottimizzazione Play verificata se applicabile"
     },
     {
       "id": "PER-09",
