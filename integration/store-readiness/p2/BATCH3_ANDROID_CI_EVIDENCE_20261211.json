@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "record_type": "P2_BATCH3_ANDROID_CI_TECHNICAL_EVIDENCE",
+  "observed_on": "2026-12-11",
+  "authority": "INTERNAL_CI_ARTIFACT_SOURCE_ONLY",
+  "release_authority": "NONE",
+  "independent_store_pass": 0,
+  "interpretation": "PR-tested source SHA can differ from workflow merge SHA; measurements refer to exact internal CI APK, not Play AAB. No store gates closed.",
+  "apps": [
+    {
+      "name": "Battery Guard",
+      "repository": "riccardopinato/Battery_Guard",
+      "pr": 22,
+      "pr_head_sha": "5f12a8fc771351bef2126aabcf718477c16e7671",
+      "tested_workflow_sha": "32d8eeb82392311a1435d3e5aaedac3568498cb8",
+      "main_merge_sha": "13b3478071020558803410584dca0503dced63b2",
+      "run_id": 48772321942,
+      "report_artifact_id": 16516422911,
+      "ci": "SUCCESS",
+      "apk_scope": "PR_DEBUG_ARM64",
+      "dex_uncompressed_bytes_local": 21948628,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "Cooking Anime",
+      "repository": "riccardopinato/CookingAnime",
+      "pr": 103,
+      "pr_head_sha": "4baf7451943749d6658c0e62aad988821f5bde1a",
+      "tested_workflow_sha": "29a7e23b4b0a4508654191ea2808dfb597d37e15",
+      "main_merge_sha": "6bc9bd94ff60c6e9385a54c0804c7249822809f8",
+      "run_id": 48772335275,
+      "report_artifact_id": 16515943973,
+      "ci": "SUCCESS",
+      "apk_scope": "INTERNAL_ARM64_RELEASE_NO_PLAY_AUTHORITY",
+      "dex_uncompressed_bytes_local": 864232,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "Android Omni Cleaner",
+      "repository": "riccardopinato/Android-Omni-Cleaner",
+      "pr": 98,
+      "pr_head_sha": "1fe9be61c8f9e1e3e6df033be01ea1c109418194",
+      "ci": "RUNNING_AT_OBSERVATION",
+      "run_id": 48774438602,
+      "report_artifact_id": null,
+      "dex_uncompressed_bytes_local": null,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    }
+  ]
+}
