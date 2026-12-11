@@ -23,7 +23,7 @@ class P2ClosureTests(unittest.TestCase):
             "gates_open_for_evidence": sum(
                 gate["p2_status"] == "OPEN_REQUIRES_INDEPENDENT_EVIDENCE"
                 for row in data["apps"] for gate in row["gate_actions"]),
-            "source_file_presence_proofs": 64, "distinct_source_files": 52,
+            "source_file_presence_proofs": 75, "distinct_source_files": 72,
             "store_certified": 0, "independent_pass": 0,
         })
         self.assertEqual(len({a["repository"] for a in data["apps"]}), 24)
@@ -46,7 +46,7 @@ class P2ClosureTests(unittest.TestCase):
         self.assertEqual(sum(a["source_documents"]["release_checklist"]["state"] ==
                              "FILE_PRESENT_AT_SOURCE_SHA_ONLY" for a in rows), 24)
         self.assertEqual(sum(a["source_documents"]["store_listing"]["state"] ==
-                             "FILE_PRESENT_AT_SOURCE_SHA_ONLY" for a in rows), 13)
+                             "FILE_PRESENT_AT_SOURCE_SHA_ONLY" for a in rows), 24)
         self.assertEqual(sum(a["source_documents"]["privacy_in_app"]["state"] ==
                              "FILE_PRESENT_AT_SOURCE_SHA_ONLY" for a in rows), 3)
         by_repo = {a["repository"]: a for a in rows}

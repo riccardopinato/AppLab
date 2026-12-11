@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "record_type": "P2_BATCH2_ANDROID_CI_TECHNICAL_EVIDENCE",
+  "observed_on": "2026-12-11",
+  "authority": "INTERNAL_CI_ARTIFACT_SOURCE_ONLY",
+  "release_authority": "NONE",
+  "independent_store_pass": 0,
+  "notice": "CI artifacts are from GitHub pull_request synthetic merge SHA. Do not equate to signed production AAB or post-merge main commit. Store and device gate statuses unchanged.",
+  "apps": [
+    {
+      "name": "Art Drift",
+      "repository": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
+      "pr": 142,
+      "pr_head_sha": "49fa16e654799ace460e197b8062e12aa4e80157",
+      "pr_tested_merge_sha": "a0fd8cc501476d15ab93cbf024a738ecd4eb802f",
+      "main_merge_sha": "65dcaf7ad2c0f04927bbc029eb3c68d86eebcb3a",
+      "ci": "SUCCESS",
+      "run_id": 48761325591,
+      "technical_report_artifact_id": 16510344963,
+      "apk_artifact_id": 16510238280,
+      "local_dex_uncompressed_bytes": 871868,
+      "report_existence": "VERIFIED_BY_GITHUB_ACTIONS",
+      "store_ready": false,
+      "physical_memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "Gallery Drift",
+      "repository": "riccardopinato/GalleryDrift",
+      "pr": 29,
+      "pr_head_sha": "a5abef8ee74bf083cecb013295a36eb10a175f53",
+      "pr_tested_merge_sha": "f174db61053d3f07ba8da8feaccddc4bb7ba78a0",
+      "main_merge_sha": "a55e315a45e266caeec100d505a8005a545171c9",
+      "ci": "SUCCESS",
+      "run_id": 48761330439,
+      "technical_report_artifact_id": 16510708055,
+      "apk_artifact_id": 16511167743,
+      "local_dex_uncompressed_bytes": 2466648,
+      "report_existence": "VERIFIED_BY_GITHUB_ACTIONS",
+      "store_ready": false,
+      "physical_memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "FrameLab",
+      "repository": "riccardopinato/FrameLab-Google-AI-Studio",
+      "pr": 14,
+      "pr_head_sha": "7c60f00a27c26f1bdb3c140a54bad103b195087e",
+      "pr_tested_merge_sha": "3e3d825c319dad429ee039d520df6c31dbd6ffa2",
+      "ci": "SUCCESS",
+      "run_id": 48762645498,
+      "technical_report_artifact_id": 16510994706,
+      "apk_artifact_id": null,
+      "local_dex_uncompressed_bytes": null,
+      "report_existence": "VERIFIED_BY_GITHUB_ACTIONS",
+      "integration_state": "MERGED",
+      "store_ready": false,
+      "physical_memory_p90": "NOT_VERIFIED",
+      "note": "CI produced internal APK and source-only technical report; numerical DEX not independently extracted from archive. PR #14 merged with green exact-head CI; main artifact not independently rebuilt.",
+      "main_merge_sha": "2974123fb5b6526f1a7c0154a4bdb7fb0cf0d72c"
+    }
+  ]
+}

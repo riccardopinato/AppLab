@@ -107,7 +107,7 @@
     {
       "name": "TrailPath",
       "repository": "riccardopinato/TrailPath",
-      "source_main_sha": "cda2af9a7c583e4adeac7c5d522fbb447e91fa1f",
+      "source_main_sha": "797c9344ab92f61a25f543742a722c63fac093a4",
       "proposal_pr": null,
       "release_kit": "ON_MAIN_DECLARATION",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -183,7 +183,7 @@
     {
       "name": "FrameLab",
       "repository": "riccardopinato/FrameLab-Google-AI-Studio",
-      "source_main_sha": "440a643def7858e609a9b20747bada10908f00ba",
+      "source_main_sha": "ce81582b0ad71d3f9d408fe66347c8f0f6243875",
       "proposal_pr": 11,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -192,7 +192,7 @@
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [],
-      "manifest_blob_sha": "696f35d14d074cbd3b3ada2b8831063d3d6cf9a3",
+      "manifest_blob_sha": "2fdc077bd992593968d107a174fa30d25291185d",
       "proposal_pr_state": "MERGED"
     },
     {
@@ -213,7 +213,7 @@
     {
       "name": "Notification Control",
       "repository": "riccardopinato/Notification-Control",
-      "source_main_sha": "ce9dd3e25d8d2cc63132b0dac1f27b41eae966cb",
+      "source_main_sha": "9c5d70f51ed49af440509612bb57e3a856780466",
       "proposal_pr": 38,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -223,12 +223,12 @@
       "release_hold": false,
       "owner_blockers": [],
       "proposal_pr_state": "MERGED",
-      "manifest_blob_sha": "148a8dedfcaf25e08a5ce7a6382a0a9b0efa8c42"
+      "manifest_blob_sha": "4527cbed96470166554c3f263887043a9155b7d4"
     },
     {
       "name": "Tabletop Motion Alarm",
       "repository": "riccardopinato/Tabletop-Motion-Alarm",
-      "source_main_sha": "425af4a2da8e9475b38f1c7935a4d4f7311ba6f6",
+      "source_main_sha": "8619fdb8ed8f5a960a8db29d8c21f8e47ed38ab3",
       "proposal_pr": 11,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -237,13 +237,13 @@
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [],
-      "manifest_blob_sha": "e29c1cbe439b61ffe9b3aed75cf93be1169b2290",
+      "manifest_blob_sha": "a311870ee5babfd1fb53e3e479bee8a6149aee2f",
       "proposal_pr_state": "MERGED"
     },
     {
       "name": "FocuSense",
       "repository": "riccardopinato/FocuSense",
-      "source_main_sha": "8ac0b00f480572eea05e2b217b56990697513f6c",
+      "source_main_sha": "42f43c624ef01055bd0b21ce2267907318b30278",
       "proposal_pr": 9,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -252,13 +252,13 @@
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [],
-      "manifest_blob_sha": "86278ddf57d7892b7312a097fa969525f3049dc7",
+      "manifest_blob_sha": "e852e292b57252a7088639fd960213df1243c09e",
       "proposal_pr_state": "MERGED"
     },
     {
       "name": "Pockara / Pocket Guard",
       "repository": "riccardopinato/Pocket-Guard",
-      "source_main_sha": "c0a773116295f98846a84d6da10ef570d19a969d",
+      "source_main_sha": "3caa2020ee90975a3636153b8476708dd6a75281",
       "proposal_pr": 11,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -267,7 +267,7 @@
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [],
-      "manifest_blob_sha": "8534d907183416527f5c380ec3b3db38b6923804",
+      "manifest_blob_sha": "3f9db69c13468cfa4b9a5f6541ac23477f5542bc",
       "proposal_pr_state": "MERGED"
     },
     {
@@ -288,7 +288,7 @@
     {
       "name": "CashMate AI",
       "repository": "riccardopinato/CashMateAI",
-      "source_main_sha": "a0c9ee1740d32e80f9a7d895cfaa5bf259aa4019",
+      "source_main_sha": "a7503530e5ba5f080e90e8e2a849b35db31c74e0",
       "proposal_pr": 6,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -297,13 +297,13 @@
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [],
-      "manifest_blob_sha": "57b8263e571ae600a9aa4e91ca24f849dccfb229",
+      "manifest_blob_sha": "d9006f4382dc8e7f80b5b140373d5a8ef95b6aa5",
       "proposal_pr_state": "MERGED"
     },
     {
       "name": "GenitoriAI / ParentsAI",
       "repository": "riccardopinato/ParentsAI",
-      "source_main_sha": "ac01f55ceee050481abcd8d9db740157814e081d",
+      "source_main_sha": "d41cb80952255da7926284d33e62501a76835a0b",
       "proposal_pr": 3,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -312,13 +312,13 @@
       "release_authorized": false,
       "release_hold": false,
       "owner_blockers": [],
-      "manifest_blob_sha": "303fa2ae03d1d6ffe36bda4d4009220590c94065",
+      "manifest_blob_sha": "ea35abf2dc86ae87c200e5b3ef20e057f98b7a88",
       "proposal_pr_state": "MERGED"
     },
     {
       "name": "Corpo Umano",
       "repository": "riccardopinato/App-corpo-umano",
-      "source_main_sha": "890b3345eef503bef360043c7442d537dd3c917e",
+      "source_main_sha": "8e039f869c02cf88bf6173d084ad087526b69611",
       "proposal_pr": 5,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -330,12 +330,12 @@
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ],
       "proposal_pr_state": "MERGED",
-      "manifest_blob_sha": "1678d20a278f06f1c3b81f22dcf0a28393e76d9d"
+      "manifest_blob_sha": "25c9084f1203bb2815b401258f4b86173bd9f93c"
     },
     {
       "name": "Notes Ecosistema",
       "repository": "riccardopinato/Notes-Ecosistema",
-      "source_main_sha": "ed5cada6bc0f04e68c3ababd0c1be84b9e271920",
+      "source_main_sha": "e14627db10199a40c9c15d50df84cb4f1277cace",
       "proposal_pr": 110,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -347,12 +347,12 @@
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ],
       "proposal_pr_state": "MERGED",
-      "manifest_blob_sha": "aa555eea49217e1091a6642237797994e85646bc"
+      "manifest_blob_sha": "dc1246bc4b2fcc3b562070f1c1310f6d3f326feb"
     },
     {
       "name": "Wonderlog",
       "repository": "riccardopinato/Wonderlog",
-      "source_main_sha": "e34a262ed6b39dd54206a2a74601f09ff69b5549",
+      "source_main_sha": "fb1f8ffe192d45716be45e0028706cfa99560d91",
       "proposal_pr": 32,
       "release_kit": "MAIN_MANIFEST_IN_APPLAB_SNAPSHOT",
       "platform_stage": "ANDROID_SOURCE_RECORDED",
@@ -364,7 +364,7 @@
         "Generated Android identity explicitly verified by workflow/scripts, but candidate signed AAB and device/Play QA remain NOT_VERIFIED"
       ],
       "proposal_pr_state": "MERGED",
-      "manifest_blob_sha": "9c554390d8cfd694fb3466722972580f6d5ed87b"
+      "manifest_blob_sha": "9f6719e080d0859ba05821c0d77a1d465f4be8b7"
     },
     {
       "name": "Adaptive Landscape / Deskland",

@@ -24,6 +24,10 @@ class CommittedReadinessSnapshotTests(unittest.TestCase):
         self.assertEqual(sr.git_blob_sha(catalog_raw), inventory["catalog_blob_sha"])
         canonical = json.loads(catalog_raw)
         controls = sr.validate_catalog(canonical)
+        self.assertIn("P90", next(c for c in controls if c["id"] == "PER-03")["title"])
+        self.assertIn("DEX", next(c for c in controls if c["id"] == "PER-08")["title"])
+        self.assertEqual(inventory["catalog_candidate_sha"], "0e05783c15be1537b01661ffe9474075190777fc")
+        self.assertEqual(inventory["catalog_blob_sha"], "706bef207787f46a7db1b2cc0d5768aad321744c")
         expected = [(c["id"], c["group"], c["title"], c.get("manifest_gate")) for c in controls]
         self.assertEqual(len(set(c[0] for c in expected)), 100)
         mapped_gates = {c[3] for c in expected if c[3]}
