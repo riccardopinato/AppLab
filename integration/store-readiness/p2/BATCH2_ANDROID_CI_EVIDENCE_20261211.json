@@ -51,10 +51,11 @@
       "apk_artifact_id": null,
       "local_dex_uncompressed_bytes": null,
       "report_existence": "VERIFIED_BY_GITHUB_ACTIONS",
-      "integration_state": "OPEN_DRAFT_AT_OBSERVATION",
+      "integration_state": "MERGED",
       "store_ready": false,
       "physical_memory_p90": "NOT_VERIFIED",
-      "note": "Internal APK built successfully during CI but not separately uploaded; technical report artifact includes DEX and aapt metadata; numeric DEX not independently extracted from archive."
+      "note": "CI produced internal APK and source-only technical report; numerical DEX not independently extracted from archive. PR #14 merged with green exact-head CI; main artifact not independently rebuilt.",
+      "main_merge_sha": "2974123fb5b6526f1a7c0154a4bdb7fb0cf0d72c"
     }
   ]
 }
