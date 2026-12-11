@@ -62,13 +62,15 @@ né a evidenze di un AAB commerciale firmato.
 |---|---|---|---:|---|---|
 | Art Drift | #142 | SUCCESS | 871.868 byte | artifact 16510344963 | MERGED |
 | Gallery Drift | #29 | SUCCESS | 2.466.648 byte | artifact 16510708055 | MERGED |
-| FrameLab | #14 | SUCCESS dopo fix icona mancante | non letto dall'archivio report | artifact 16510994706 | OPEN DRAFT alla verifica |
+| FrameLab | #14 | SUCCESS dopo fix icona mancante | non letto dall'archivio report | artifact 16510994706 | MERGED |
 
 Art Drift e Gallery Drift hanno inoltre gli APK interni archiviati come artifact
 16510238280 e 16511167743. FrameLab ha prodotto l'APK interno in CI,
 ma non un artifact APK separato: è stato archiviato soltanto il report.
-Un tentativo di portare FrameLab #14 fuori da Draft ha restituito errore
-dell'integrazione GitHub; **non dichiarare il merge finché confermato da GitHub**.
+FrameLab #14 è stata successivamente portata fuori da Draft e integrata
+su `main` (`2974123fb5b6526f1a7c0154a4bdb7fb0cf0d72c`),
+con CI della PR completata con successo. La precedente difficoltà del
+connettore GitHub è risolta.
 
 I valori DEX sono suggerimenti quantitativi locali derivati dai log CI;
 non sono percentuali R8/DEX di Play Bundle Explorer. Mancano ancora prove
