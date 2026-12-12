@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "record_type": "P2_BATCH5_ANDROID_CI_TECHNICAL_EVIDENCE",
+  "observed_on": "2026-12-12",
+  "authority": "INTERNAL_CI_ARTIFACT_SOURCE_ONLY",
+  "release_authority": "NONE",
+  "independent_store_pass": 0,
+  "interpretation": "Exact PR CI APK observations only; debug DEX size not comparable to optimized AAB. No device P90 or Play compliance certification.",
+  "apps": [
+    {
+      "name": "Tabletop Motion Alarm",
+      "repository": "riccardopinato/Tabletop-Motion-Alarm",
+      "pr": 13,
+      "pr_head_sha": "e42f52ef7e405aa3f0d45567a08ae83c26c24298",
+      "tested_workflow_sha": "745e9b4025fe5529415df20b0876660ee0cf1f16",
+      "main_merge_sha": "fed2f15c79b934b626ef1ae3b264d1907d243216",
+      "run_id": 48974832205,
+      "report_artifact_id": 16617255578,
+      "ci": "SUCCESS",
+      "apk_scope": "CI_DEBUG_APK",
+      "dex_uncompressed_bytes_local": 34095948,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "TasteAI",
+      "repository": "riccardopinato/TasteAI",
+      "pr": 15,
+      "pr_head_sha": "0cc829a71a262c065f3f82c7b5af5225c31799a0",
+      "ci": "RUNNING_AT_OBSERVATION",
+      "run_id": 48974829991,
+      "report_artifact_id": null,
+      "dex_uncompressed_bytes_local": null,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "FocuSense",
+      "repository": "riccardopinato/FocuSense",
+      "pr": 11,
+      "pr_head_sha": "7993e3290a60abd62e53f17df90d2e6d663e99ac",
+      "ci": "RUNNING_AT_OBSERVATION",
+      "run_id": 48974835726,
+      "report_artifact_id": null,
+      "dex_uncompressed_bytes_local": null,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    }
+  ]
+}
