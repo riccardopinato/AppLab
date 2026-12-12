@@ -200,9 +200,16 @@ def analyze_ui(
         clickable = attrs.get("clickable") == "true"
         enabled = attrs.get("enabled", "true") == "true"
         class_name = attrs.get("class", "")
-        interactive = clickable or attrs.get("checkable") == "true" or any(
-            token in class_name
-            for token in ("Button", "EditText", "Switch", "CheckBox", "RadioButton")
+        # Native widget classes can appear as zero-sized accessibility placeholders.
+        # Treat them as actionable only when the node exposes an interactive flag;
+        # an enabled but non-clickable/non-checkable/non-focusable CheckBox is inert.
+        focusable = attrs.get("focusable") == "true"
+        interactive = clickable or attrs.get("checkable") == "true" or (
+            focusable
+            and any(
+                token in class_name
+                for token in ("Button", "EditText", "Switch", "CheckBox", "RadioButton")
+            )
         )
         if clickable:
             clickable_nodes += 1
