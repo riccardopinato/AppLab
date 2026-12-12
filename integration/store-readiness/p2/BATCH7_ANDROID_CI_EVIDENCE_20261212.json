@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "record_type": "P2_BATCH7_ANDROID_CI_TECHNICAL_EVIDENCE",
+  "observed_on": "2026-12-12",
+  "authority": "INTERNAL_CI_ARTIFACT_SOURCE_ONLY",
+  "release_authority": "NONE",
+  "independent_store_pass": 0,
+  "interpretation": "Exact PR-branch/internal CI APK observations, not Play AAB compliance. No physical device RAM P90 verification.",
+  "apps": [
+    {
+      "name": "Send to PC",
+      "repository": "riccardopinato/Send-to-pc",
+      "pr": 77,
+      "pr_head_sha": "4471f5cfda3db42a7d22c59500cd98601294b11c",
+      "tested_workflow_sha": "f23f08a4633c4d199a495c93682141947e03d465",
+      "main_merge_sha": "4c7a6dddf1f541b849174932f3310e4dc83b6269",
+      "run_id": 48987618177,
+      "report_artifact_id": 16621668863,
+      "qa_artifact_id": 16621723902,
+      "ci": "SUCCESS",
+      "apk_scope": "CI_INTERNAL_SLIM_APK_NOT_STORE",
+      "dex_uncompressed_bytes_local": 6061196,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "Pocket Guard",
+      "repository": "riccardopinato/Pocket-Guard",
+      "pr": 14,
+      "pr_head_sha": "186f48fc8d6012a00a6e9f83398b949c803b9d29",
+      "tested_workflow_sha": "d52730a23e007528aefc4973661730dafcb9cfe0",
+      "main_merge_sha": "dc9b739d5c54926afb43337e5f60041ed2192894",
+      "run_id": 48987621590,
+      "report_artifact_id": 16622571285,
+      "ci": "SUCCESS",
+      "apk_scope": "CI_DEBUG_APK",
+      "dex_uncompressed_bytes_local": 34281248,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "Deskland",
+      "repository": "riccardopinato/Adaptive-Landscape-Android",
+      "pr": 45,
+      "pr_head_sha": "65b8d48da1d503fdf2743b687927b1e7d544a38c",
+      "run_id": 48987625462,
+      "ci": "SUCCESS",
+      "report_artifact_id": 16622711812,
+      "main_merge_sha": "b5693197e3e6643fae963df57f00998080a1752d",
+      "apk_scope": "CI_INTERNAL_ARM64_RELEASE_APK_NOT_PLAY_SIGNED",
+      "dex_uncompressed_bytes_local": 1068684,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED",
+      "tested_workflow_sha": "98a98c895010ab231baae8e57fac07d700239439",
+      "apk_artifact_id": 16622139582,
+      "debug_apk_artifact_id": 16622781369,
+      "note": "Android ARM64 internal release-mode APK built and web build PASS; Pages deployment skipped on PR. Not Play-signed or certified."
+    }
+  ]
+}
