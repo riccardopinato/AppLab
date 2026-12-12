@@ -27,24 +27,34 @@
       "repository": "riccardopinato/TasteAI",
       "pr": 15,
       "pr_head_sha": "0cc829a71a262c065f3f82c7b5af5225c31799a0",
-      "ci": "RUNNING_AT_OBSERVATION",
+      "ci": "SUCCESS",
       "run_id": 48974829991,
-      "report_artifact_id": null,
-      "dex_uncompressed_bytes_local": null,
+      "report_artifact_id": 16617461083,
+      "dex_uncompressed_bytes_local": 3261056,
       "store_ready": false,
-      "memory_p90": "NOT_VERIFIED"
+      "memory_p90": "NOT_VERIFIED",
+      "tested_workflow_sha": "b631bb1353b3564d8ad48d2b8b2b6112d5a6426d",
+      "main_merge_sha": "65a41ccfbc8df0bc248dab5e42f872aa689b13db",
+      "qa_bundle_artifact_id": 16617171532,
+      "apk_scope": "QA_INTERNAL_ARM64_APK",
+      "note": "Android and iOS CI jobs PASS; DEX sourced from internal PR Android APK, not commercial Play AAB."
     },
     {
       "name": "FocuSense",
       "repository": "riccardopinato/FocuSense",
       "pr": 11,
       "pr_head_sha": "7993e3290a60abd62e53f17df90d2e6d663e99ac",
-      "ci": "RUNNING_AT_OBSERVATION",
+      "ci": "SUCCESS",
       "run_id": 48974835726,
-      "report_artifact_id": null,
-      "dex_uncompressed_bytes_local": null,
+      "report_artifact_id": 16616634410,
+      "dex_uncompressed_bytes_local": 46834860,
       "store_ready": false,
-      "memory_p90": "NOT_VERIFIED"
+      "memory_p90": "NOT_VERIFIED",
+      "tested_workflow_sha": "77703124c00f8bbabd8ef6dc12f62e2367276b5e",
+      "main_merge_sha": "e812a824aebfd00c4137da6fcc25a82a77decdb3",
+      "android_artifact_id": 16616714034,
+      "apk_scope": "CI_DEBUG_APK",
+      "note": "Debug APK DEX measurements not comparable with optimized Play AAB."
     }
   ]
 }
