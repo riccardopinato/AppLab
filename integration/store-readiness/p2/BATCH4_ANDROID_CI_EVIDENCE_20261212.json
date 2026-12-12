@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "record_type": "P2_BATCH4_ANDROID_CI_TECHNICAL_EVIDENCE",
+  "observed_on": "2026-12-12",
+  "authority": "INTERNAL_CI_ARTIFACT_SOURCE_ONLY",
+  "release_authority": "NONE",
+  "independent_store_pass": 0,
+  "interpretation": "CI evidence measured on PR source/synthetic merge revisions, not verified production AAB or post-merge main. No Play Store gates closed.",
+  "apps": [
+    {
+      "name": "TrailPath",
+      "repository": "riccardopinato/TrailPath",
+      "pr": 47,
+      "pr_head_sha": "9bd2f437bfe1c5ad2e22cc1eb93168fd72b68223",
+      "tested_workflow_sha": "10897d93824a9ff8476ba6047de1957ccb714cdc",
+      "main_merge_sha": "2ec332fa023500bdec3e5efbf828a0bf461d0461",
+      "run_id": 48800860532,
+      "report_artifact_id": 16530369357,
+      "apk_artifact_id": 16530613890,
+      "android_emulator_e2e": "SUCCESS",
+      "ci": "SUCCESS",
+      "apk_scope": "INTERNAL_ARM64_RELEASE_APK",
+      "dex_uncompressed_bytes_local": 1568248,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "Rotate 180°",
+      "repository": "riccardopinato/180FlipCharge",
+      "pr": 25,
+      "pr_head_sha": "92421f42a2ddff5aeb7a4cef867305d63f80545e",
+      "tested_workflow_sha": "44da5637882e561cf510c4d5d36c6ab851a9b43c",
+      "main_merge_sha": "da0ea13eda1c180fe1f553300e200501708232b1",
+      "run_id": 48800901504,
+      "report_artifact_id": 16529619677,
+      "qa_bundle_artifact_id": 16530990173,
+      "ci": "SUCCESS",
+      "apk_scope": "INTERNAL_UNSIGNED_QA_APK",
+      "dex_uncompressed_bytes_local": 1713376,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "Anna's Diary",
+      "repository": "riccardopinato/Agenda-per-Anna",
+      "pr": 382,
+      "pr_head_sha": "83d7b56bf5279f37a3956efa7a69d1bed3000ea4",
+      "main_merge_sha": "3c9706bf379968e0f9f9944027778ba08f842302",
+      "run_id": 48800909623,
+      "ci": "SUCCESS_SOURCE_ONLY",
+      "report_artifact_id": null,
+      "dex_uncompressed_bytes_local": null,
+      "apk_scope": "NO_ANDROID_APK_BUILT_WORKFLOW_DISPATCH_ONLY",
+      "audit_workflow": ".github/workflows/android-size-audit.yml",
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED",
+      "note": "PR source checks passed; Android APK size/DEX report requires explicit workflow_dispatch and does not run on PR/push."
+    }
+  ]
+}
