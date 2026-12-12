@@ -44,13 +44,17 @@
       "pr": 45,
       "pr_head_sha": "65b8d48da1d503fdf2743b687927b1e7d544a38c",
       "run_id": 48987625462,
-      "ci": "RUNNING_AT_OBSERVATION",
-      "report_artifact_id": null,
-      "main_merge_sha": null,
+      "ci": "SUCCESS",
+      "report_artifact_id": 16622711812,
+      "main_merge_sha": "b5693197e3e6643fae963df57f00998080a1752d",
       "apk_scope": "CI_INTERNAL_ARM64_RELEASE_APK_NOT_PLAY_SIGNED",
-      "dex_uncompressed_bytes_local": null,
+      "dex_uncompressed_bytes_local": 1068684,
       "store_ready": false,
-      "memory_p90": "NOT_VERIFIED"
+      "memory_p90": "NOT_VERIFIED",
+      "tested_workflow_sha": "98a98c895010ab231baae8e57fac07d700239439",
+      "apk_artifact_id": 16622139582,
+      "debug_apk_artifact_id": 16622781369,
+      "note": "Android ARM64 internal release-mode APK built and web build PASS; Pages deployment skipped on PR. Not Play-signed or certified."
     }
   ]
 }
