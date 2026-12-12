@@ -44,20 +44,22 @@
       "pr": 41,
       "pr_head_sha": "1869953df8620ff955c0b41b23ea67f970204ba6",
       "tested_workflow_sha": "661a3d9fba1f767896f8e972ad0e29cfd27d2c26",
-      "main_merge_sha": null,
+      "main_merge_sha": "379d521ebef59b2a83d03abd232885037dc74e9f",
       "android_ci": "SUCCESS",
       "certified_qa": "SUCCESS",
-      "applab_full_runtime_gate": "FAIL_VISUAL_JOURNEY",
+      "applab_full_runtime_gate": "SUCCESS_ON_RERUN",
       "applab_runtime_failed_job_id": 150640635431,
       "android_ci_run_id": 48976126241,
       "runtime_run_id": 48976126972,
       "report_artifact_id": 16617164239,
       "apk_scope": "CI_OPTIMIZED_PERF_TEST_APK_NOT_STORE",
       "dex_uncompressed_bytes_local": 3705008,
-      "merge_state": "OPEN_DRAFT",
+      "merge_state": "MERGED",
       "store_ready": false,
       "memory_p90": "NOT_VERIFIED",
-      "note": "AppLab Multi-Screen Visual Journey reported high-confidence visual regression after functional app-flow completed; no proven causal link to the DEX workflow change. Do not merge until runtime gate triaged."
+      "note": "AppLab FULL runtime original visual result FAIL, then PASS on rerun against workflow pinned to c4333be0bacb2caecade95ae0901f84524a752c6. CI DEX workflow-only change does not alter app UI. Separate AppLab visual QA false-positive correction merged as #269 (38c0ea71589ef06fd61e3e11c0de4abbddedf757), NOT used by this pinned Notification runtime workflow. No Store gates promoted.",
+      "applab_runtime_original_failure": "FAIL_VISUAL_JOURNEY",
+      "applab_runtime_success_job_id": 150666905665
     }
   ]
 }
