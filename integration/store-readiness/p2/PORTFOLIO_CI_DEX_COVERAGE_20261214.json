@@ -5,12 +5,12 @@
   "authority": "INTERNAL_CI_ARTIFACT_SOURCE_ONLY",
   "factory_baseline": "0e05783c15be1537b01661ffe9474075190777fc",
   "total_apps": 24,
-  "measured_ci_dex": 21,
+  "measured_ci_dex": 22,
   "release_ready_certified": 0,
   "interpretation": "Coverage counts exact APK local uncompressed DEX evidence only; noncomparable debug/QA/release-mode variants and no production AAB, physical memory P90 or Play certification. Portfolio registry is a snapshot, not freshness proof for every individual app.",
   "remaining_constraints": {
     "cashmate": "PR #8 CI PASS and merged af32524df48e7ed5c95438dd913f92259f1cd35b; report 16735603553; DEX 84,322,528 bytes debug APK",
-    "pdf_unifier": "PR #6 Robolectric SDK 35 fix; CI rerun pending",
+    "pdf_unifier": "PR #6 CI PASS after Robolectric SDK35 correction and merged f8d3c27bba3456a718a6a31cc6373bfcad5ab903; report artifact 16761575768; DEX 91,909,336 bytes debug APK on CI ephemeral debug key",
     "anna": "source CI only; APK DEX workflow_dispatch requires explicit separate authorization",
     "world_days": "RELEASE_HOLD; no launch/publishing"
   },
@@ -95,9 +95,9 @@
     {
       "name": "PDF Unifier",
       "repository": "riccardopinato/PDF-Unifier",
-      "status": "CI_DEX_PENDING",
-      "dex_uncompressed_bytes_local": null,
-      "source_registry": "NOT_YET_RECORDED"
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 91909336,
+      "source_registry": "P2_PDF_UNIFIER_20261214_CI"
     },
     {
       "name": "Tabletop Motion Alarm",
