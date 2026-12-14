@@ -49,12 +49,12 @@
       "run_id": 48762645498,
       "technical_report_artifact_id": 16510994706,
       "apk_artifact_id": null,
-      "local_dex_uncompressed_bytes": null,
-      "report_existence": "VERIFIED_BY_GITHUB_ACTIONS",
+      "local_dex_uncompressed_bytes": 532996,
+      "report_existence": "VERIFIED_BY_GITHUB_ACTIONS_AND_REPORT_ARCHIVE",
       "integration_state": "MERGED",
       "store_ready": false,
       "physical_memory_p90": "NOT_VERIFIED",
-      "note": "CI produced internal APK and source-only technical report; numerical DEX not independently extracted from archive. PR #14 merged with green exact-head CI; main artifact not independently rebuilt.",
+      "note": "Exact DEX 532,996 bytes extracted on 2026-12-14 from original CI artifact 16510994706 (dex-report.json), source_sha 3e3d825c319dad429ee039d520df6c31dbd6ffa2, authority SOURCE_ONLY_ESTIMATE_NOT_PLAY_VERIFIED. No new build, signing or Store authority.",
       "main_merge_sha": "2974123fb5b6526f1a7c0154a4bdb7fb0cf0d72c"
     }
   ]
