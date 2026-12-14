@@ -47,14 +47,17 @@
       "pr_head_sha": "83d7b56bf5279f37a3956efa7a69d1bed3000ea4",
       "main_merge_sha": "3c9706bf379968e0f9f9944027778ba08f842302",
       "run_id": 48800909623,
-      "ci": "SUCCESS_SOURCE_ONLY",
-      "report_artifact_id": null,
-      "dex_uncompressed_bytes_local": null,
-      "apk_scope": "NO_ANDROID_APK_BUILT_WORKFLOW_DISPATCH_ONLY",
+      "ci": "SUCCESS_SOURCE_AND_MANUAL_APK_AUDIT",
+      "report_artifact_id": 16769710082,
+      "dex_uncompressed_bytes_local": 5873876,
+      "apk_scope": "MANUAL_DISPATCH_DISPOSABLE_SIGNING_AUDIT_APK",
       "audit_workflow": ".github/workflows/android-size-audit.yml",
       "store_ready": false,
       "memory_p90": "NOT_VERIFIED",
-      "note": "PR source checks passed; Android APK size/DEX report requires explicit workflow_dispatch and does not run on PR/push."
+      "note": "Source checks PASS on PR #382; separate user-triggered workflow_dispatch Android size audit run 49318035287 SUCCESS on main commit 3c9706bf379968e0f9f9944027778ba08f842302; measured 5,873,876 bytes uncompressed local DEX on internal ARM64 audit APK with ephemeral signing. No production signed AAB, physical memory P90 or Play authority.",
+      "source_ci_run_id": 48800909623,
+      "audit_run_id": 49318035287,
+      "size_report_artifact_id": 16767349059
     }
   ]
 }
