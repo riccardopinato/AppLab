@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "record_type": "P2_BATCH8_ANDROID_CI_TECHNICAL_EVIDENCE",
+  "observed_on": "2026-12-12",
+  "authority": "INTERNAL_CI_ARTIFACT_SOURCE_ONLY",
+  "release_authority": "NONE",
+  "independent_store_pass": 0,
+  "interpretation": "Exact PR-branch/internal CI APK observations, not Play AAB compliance. No physical RAM P90 verification. Artifact names containing Play are CI-only unless separately proven production signed.",
+  "apps": [
+    {
+      "name": "Wonderlog",
+      "repository": "riccardopinato/Wonderlog",
+      "pr": 34,
+      "pr_head_sha": "23917c149a1f67655737f1f3dfe973b03cb2e149",
+      "tested_workflow_sha": "d07ed42836cb5096901c1209baba54a5e20f6f7c",
+      "main_merge_sha": "9b1286c8c85ada6c1ae750637d6dbd5379a249ec",
+      "run_id": 48989859112,
+      "report_artifact_id": 16623483536,
+      "qa_android_artifact_id": 16623996229,
+      "ci": "SUCCESS",
+      "apk_scope": "CI_INTERNAL_ARM64_RELEASE_APK_NOT_PLAY_SIGNED",
+      "dex_uncompressed_bytes_local": 4345124,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "Notes Ecosistema",
+      "repository": "riccardopinato/Notes-Ecosistema",
+      "pr": 113,
+      "pr_head_sha": "93008a24ce8d03e7974b6e5da413413d780a51a5",
+      "tested_workflow_sha": "bb82df49539c728dae2616e12cebdcba65a54470",
+      "main_merge_sha": "320c2f55391219623671b713480b1f50a129a1e9",
+      "run_id": 48989863128,
+      "report_artifact_id": 16623786626,
+      "debug_apk_artifact_id": 16623687467,
+      "ci": "SUCCESS",
+      "apk_scope": "CI_DEBUG_APK",
+      "dex_uncompressed_bytes_local": 32899348,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    },
+    {
+      "name": "Corpo Umano",
+      "repository": "riccardopinato/App-corpo-umano",
+      "pr": 7,
+      "pr_head_sha": "baf896ad533e004649a3e9112d5fccf85a5d7731",
+      "tested_workflow_sha": "6ced5a66f2968bfe0a162abf6a15b8ed94cac692",
+      "main_merge_sha": "02c8328f9d7ed635cfd6f9a732861e58c67b8ee9",
+      "run_id": 48989867181,
+      "report_artifact_id": 16623610940,
+      "arm64_apk_artifact_id": 16623082797,
+      "ci": "SUCCESS",
+      "apk_scope": "CI_INTERNAL_ARM64_RELEASE_APK_NOT_PLAY_SIGNED",
+      "dex_uncompressed_bytes_local": 856316,
+      "store_ready": false,
+      "memory_p90": "NOT_VERIFIED"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "record_type": "P2_PORTFOLIO_TECHNICAL_COVERAGE",
+  "observed_on": "2026-12-14",
+  "authority": "INTERNAL_CI_ARTIFACT_SOURCE_ONLY",
+  "factory_baseline": "0e05783c15be1537b01661ffe9474075190777fc",
+  "total_apps": 24,
+  "measured_ci_dex": 23,
+  "release_ready_certified": 0,
+  "interpretation": "Coverage counts exact APK local uncompressed DEX evidence only; noncomparable debug/QA/release-mode variants and no production AAB, physical memory P90 or Play certification. Portfolio registry is a snapshot, not freshness proof for every individual app.",
+  "remaining_constraints": {
+    "cashmate": "PR #8 CI PASS and merged af32524df48e7ed5c95438dd913f92259f1cd35b; report 16735603553; DEX 84,322,528 bytes debug APK",
+    "pdf_unifier": "PR #6 CI PASS after Robolectric SDK35 correction and merged f8d3c27bba3456a718a6a31cc6373bfcad5ab903; report artifact 16761575768; DEX 91,909,336 bytes debug APK on CI ephemeral debug key",
+    "anna": "Manual workflow_dispatch Android size audit run 49318035287 SUCCESS, report 16769710082, 5,873,876 bytes uncompressed DEX on ARM64 audit APK with disposable signing key; no Store authority",
+    "world_days": "RELEASE_HOLD; no launch/publishing"
+  },
+  "apps": [
+    {
+      "name": "Battery Guard",
+      "repository": "riccardopinato/Battery_Guard",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 21948628,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Android Omni Cleaner",
+      "repository": "riccardopinato/Android-Omni-Cleaner",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 7339724,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Anna's Diary",
+      "repository": "riccardopinato/Agenda-per-Anna",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 5873876,
+      "source_registry": "P2_ANNA_MANUAL_AUDIT_20261214",
+      "run_id": 49318035287,
+      "report_artifact_id": 16769710082,
+      "source_sha": "3c9706bf379968e0f9f9944027778ba08f842302",
+      "apk_scope": "MANUAL_DISPATCH_DISPOSABLE_SIGNING_AUDIT_APK"
+    },
+    {
+      "name": "Art Drift",
+      "repository": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 871868,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "World Days",
+      "repository": "riccardopinato/World-Days",
+      "status": "RELEASE_HOLD",
+      "dex_uncompressed_bytes_local": null,
+      "source_registry": "NOT_YET_RECORDED"
+    },
+    {
+      "name": "Cooking Anime",
+      "repository": "riccardopinato/CookingAnime",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 864232,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "TrailPath",
+      "repository": "riccardopinato/TrailPath",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 1568248,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Rotate 180°",
+      "repository": "riccardopinato/180FlipCharge",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 1713376,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Send to PC",
+      "repository": "riccardopinato/Send-to-pc",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 6061196,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "TasteAI",
+      "repository": "riccardopinato/TasteAI",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 3261056,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "FrameLab",
+      "repository": "riccardopinato/FrameLab-Google-AI-Studio",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 532996,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "PDF Unifier",
+      "repository": "riccardopinato/PDF-Unifier",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 91909336,
+      "source_registry": "P2_PDF_UNIFIER_20261214_CI"
+    },
+    {
+      "name": "Tabletop Motion Alarm",
+      "repository": "riccardopinato/Tabletop-Motion-Alarm",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 34095948,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "FocuSense",
+      "repository": "riccardopinato/FocuSense",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 46834860,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Pockara / Pocket Guard",
+      "repository": "riccardopinato/Pocket-Guard",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 34281248,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "CashMate AI",
+      "repository": "riccardopinato/CashMateAI",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 84322528,
+      "source_registry": "P2_CASHMATE_20261214_CI"
+    },
+    {
+      "name": "GenitoriAI / ParentsAI",
+      "repository": "riccardopinato/ParentsAI",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 71241564,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Corpo Umano",
+      "repository": "riccardopinato/App-corpo-umano",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 856316,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Notes Ecosistema",
+      "repository": "riccardopinato/Notes-Ecosistema",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 32899348,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Wonderlog",
+      "repository": "riccardopinato/Wonderlog",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 4345124,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Notification Control",
+      "repository": "riccardopinato/Notification-Control",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 3705008,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Phone Guard",
+      "repository": "riccardopinato/Phone-Guard",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 35737872,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Adaptive Landscape (Deskland)",
+      "repository": "riccardopinato/Adaptive-Landscape-Android",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 1068684,
+      "source_registry": "BATCH_EVIDENCE"
+    },
+    {
+      "name": "Gallery Drift",
+      "repository": "riccardopinato/GalleryDrift",
+      "status": "MEASURED_CI_INTERNAL",
+      "dex_uncompressed_bytes_local": 2466648,
+      "source_registry": "BATCH_EVIDENCE"
+    }
+  ]
+}
