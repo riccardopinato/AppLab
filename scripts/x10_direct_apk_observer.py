@@ -26,11 +26,22 @@ import physical_evidence as hub
 from x10_signed_release_provenance import ProvenanceGateError, SHA256, assess, digest_file, require
 
 
+# Pin the AppLab identity as well as its name; an unrelated fork is not the Hub.
+HUB_REPO_ID = 1382433587
+JSON_LIMIT = 1048576
+
+
 def pinned(path, digest):
-    require(path.is_file() and not path.is_symlink() and path.stat().st_size <= 1048576,
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size <= JSON_LIMIT,
             "UNSAFE_INPUT")
     data = path.read_bytes()
     require(hashlib.sha256(data).hexdigest() == digest, "PIN_MISMATCH")
+
+    return strict_object(data)
+
+
+def strict_object(data):
+    require(len(data) <= JSON_LIMIT, "JSON_TOO_LARGE")
 
     def unique(pairs):
         require(len(dict(pairs)) == len(pairs), "DUPLICATE_KEY")
@@ -91,19 +102,25 @@ def bind_archive(root, anchor, artifact_id):
     run = hub.verify_hub_run(repo, anchor["workflow_run_id"], token)
     require(run["run_attempt"] == anchor["workflow_run_attempt"]
             and run["head_sha"] == anchor["trusted_applab_sha"], "UNBOUND_RUN")
-    request = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/artifacts/{artifact_id}",
-                                     headers={"Authorization": f"Bearer {token}"})
+    url = f"https://api.github.com/repos/{repo}/actions/artifacts/{artifact_id}"
+    request = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json",
+                                                   "X-GitHub-Api-Version": "2022-11-28"})
+    request.add_unredirected_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(request, timeout=20) as response:
-        meta = json.loads(response.read(1048577))
+        require(response.status == 200 and response.geturl() == url, "UNEXPECTED_ARTIFACT_RESPONSE")
+        meta = strict_object(response.read(JSON_LIMIT + 1))
     owner = meta["workflow_run"]
     require(type(meta["id"]) is int and str(meta["id"]) == artifact_id
             and meta["name"] == run["artifact_name"] and meta["expired"] is False
             and type(owner["id"]) is int and str(owner["id"]) == run["run_id"]
-            and owner["head_sha"] == run["head_sha"], "UNBOUND_HUB_ARTIFACT")
+            and owner["head_sha"] == run["head_sha"] and owner["head_branch"] == "main"
+            and all(type(owner[k]) is int and owner[k] == HUB_REPO_ID
+                    for k in ("repository_id", "head_repository_id")), "UNBOUND_HUB_ARTIFACT")
     path = root / "hub.zip"
     require(path.is_file() and not path.is_symlink() and path.stat().st_size <= 4194304, "UNSAFE_ARCHIVE")
     raw = path.read_bytes()
-    require(meta["digest"] == "sha256:" + hub.sha256_bytes(raw), "HUB_ARCHIVE_DIGEST")
+    require(type(meta["size_in_bytes"]) is int and meta["size_in_bytes"] == len(raw)
+            and meta["digest"] == "sha256:" + hub.sha256_bytes(raw), "HUB_ARCHIVE_DIGEST")
     with ZipFile(io.BytesIO(raw)) as archive:
         entry, = (i for i in archive.infolist() if i.filename == "physical-session.json")
         require(entry.file_size <= 1048576 and hub.sha256_bytes(archive.read(entry)) == anchor["sha256"],

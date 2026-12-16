@@ -110,7 +110,9 @@ def mock_hub(root, case, monkeypatch):
         zip_path.write_bytes(b"not-a-zip")
     artifact = dict(id=555, name="applab-physical-evidence-55-1", expired=case == "remote_expired",
                     digest="sha256:" + hashlib.sha256(zip_path.read_bytes()).hexdigest(),
-                    workflow_run=dict(id=55, head_sha=sample.ENGINE))
+                    size_in_bytes=zip_path.stat().st_size,
+                    workflow_run=dict(id=55, head_sha=sample.ENGINE, head_branch="main",
+                                      repository_id=1382433587, head_repository_id=1382433587))
     run = dict(repository=dict(full_name=repo), path=".github/workflows/physical-evidence-hub.yml",
                event="workflow_dispatch", conclusion="success", head_branch="main",
                head_sha=sample.ENGINE, run_attempt=1)
@@ -129,12 +131,40 @@ def mock_hub(root, case, monkeypatch):
     if case == "remote_branch":
         run["head_branch"] = "feature"
 
+    owner = artifact["workflow_run"]
+    if case == "remote_meta_fork":
+        owner["head_repository_id"] = 42
+    if case == "remote_meta_other":
+        owner.update(repository_id=42, head_repository_id=42)
+    if case == "remote_meta_branch":
+        owner["head_branch"] = "topic"
+    if case == "remote_meta_missing":
+        del owner["repository_id"]
+    if case == "remote_meta_size":
+        artifact["size_in_bytes"] += 1
+    if case == "remote_meta_float":
+        artifact["size_in_bytes"] = float(artifact["size_in_bytes"])
+
     def provider(req, timeout):
         assert req.get_method() == "GET" and 0 < timeout <= 20
         if case == "remote_unavailable":
             raise TimeoutError
         data = {base + "runs/55": run, base + "artifacts/555": artifact}[req.full_url]
-        return io.BytesIO(json.dumps(data).encode())
+        raw_meta = json.dumps(data).encode()
+        if data is run:
+            return io.BytesIO(raw_meta)
+        assert req.get_header("Authorization") == "Bearer fixture-token"
+        assert "Authorization" not in req.headers  # not propagated by urllib on redirects
+        if case == "remote_meta_duplicate":
+            raw_meta = b'{"expired":true,' + raw_meta[1:]
+        if case == "remote_meta_large":
+            raw_meta = raw_meta.ljust(1048577)
+        if case == "remote_meta_nonfinite":
+            raw_meta = b'{"extra":1e9999,' + raw_meta[1:]
+        response = io.BytesIO(raw_meta)
+        response.status = 206 if case == "remote_meta_partial" else 200
+        response.geturl = lambda: base + "artifacts/56" if case == "remote_meta_redirect" else req.full_url
+        return response
     monkeypatch.setattr(urllib.request, "urlopen", provider)
     monkeypatch.setenv("GITHUB_TOKEN", "" if case == "remote_no_token" else "fixture-token")
     return ["--hub-artifact-id", "555"]
@@ -147,7 +177,9 @@ def mock_hub(root, case, monkeypatch):
     "invented_trust", "no_storage", "reinstalled", "non_finite", "wrong_top_level",
     "remote_match", "remote_expired", "remote_record", "remote_digest", "remote_workflow", "remote_attempt",
     "remote_artifact", "remote_sha", "remote_failure", "remote_branch", "remote_unavailable", "remote_no_token",
-    "remote_archive",
+    "remote_archive", "remote_meta_fork", "remote_meta_other", "remote_meta_missing", "remote_meta_branch",
+    "remote_meta_size", "remote_meta_float", "remote_meta_large", "remote_meta_duplicate",
+    "remote_meta_nonfinite", "remote_meta_partial", "remote_meta_redirect",
     "physical", "pin", "missing", "debug", "split", "multi", "wrong_cert", "testOnly", "unknown", "duplicate",
 ])
 def test_observer(case, monkeypatch, tmp_path, capsys):
