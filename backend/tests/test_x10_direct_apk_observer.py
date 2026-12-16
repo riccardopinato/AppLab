@@ -1,6 +1,8 @@
 """Synthetic ZIPs and SDK transcripts only. No signing, install or device evidence."""
 import hashlib
+import io
 import json
+import urllib.request
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -53,6 +55,8 @@ def fixture(root, module, case):
                      sentinel_before="f"*64, sentinel_after="f"*64)
         if case in ("sentinel_after", "backup_readback", "previous_sha256"):
             claim[case] = "1" * 64
+        if case == "reinstalled":
+            claim["reinstalled"] = True
         report = save(root / "upgrade.json", claim)
         anchor = dict(workflow_run_id="55", workflow_run_attempt="1", trusted_applab_sha=sample.ENGINE)
         record = module.hub.make_record(
@@ -64,17 +68,86 @@ def fixture(root, module, case):
             expected_result="test", observed_result="test", result="PASS", captured_at="2026-01-01T00:00:00Z",
             evidence_refs=[dict(kind="report", uri="file-sha256://" + report, sha256=report)],
             workflow_repository="riccardopinato/AppLab", **anchor)
+        # These contradictions survive ordinary digest checks: repin all local inputs.
+        if case == "wrong_uri":
+            record["evidence_refs"][0]["uri"] = "file-sha256://" + "f" * 64
+        if case == "forged_id":
+            record["record_id"] = "0" * 64
+        if case == "injected_verification":
+            record["verification"] = {"state": "VERIFIED"}
+        if case == "boolean_schema":
+            record["schema_version"] = True
+        if case == "wrong_os":
+            record["device"]["os_name"] = "other"
+        if case == "invented_trust":
+            record["evidence_reference_integrity"]["reference_bytes_verified_by_hub"] = True
+        if case == "no_operator":
+            record["capture"].pop("operator")
+        if case == "no_storage":
+            record["scenario"]["capabilities"] = ["gps"]
+        record["attestation"]["record_digest_sha256"] = module.hub.compute_record_digest(record)
         policy["hub"] = dict(anchor, sha256=save(root / "physical.json", record))
         if case == "wrong_run":
             policy["hub"]["workflow_run_id"] = "56"
         if case in ("upgrade", "physical"):
             save(root / (case + ".json"), {})
+    if case == "non_finite":
+        policy["x"] = float("nan")
+    if case == "wrong_top_level":
+        policy = []
     return save(root / "policy.json", policy, duplicate=case == "duplicate")
+
+
+def mock_hub(root, case, monkeypatch):
+    # No real credentials or network. A trusted-looking run alone must not be enough.
+    repo = "riccardopinato/AppLab"
+    base = f"https://api.github.com/repos/{repo}/actions/"
+    raw = (root / "physical.json").read_bytes()
+    zip_path = root / "hub.zip"
+    with ZipFile(zip_path, "w") as archive:
+        archive.writestr("physical-session.json", b"{}" if case == "remote_record" else raw)
+    if case == "remote_archive":
+        zip_path.write_bytes(b"not-a-zip")
+    artifact = dict(id=555, name="applab-physical-evidence-55-1", expired=case == "remote_expired",
+                    digest="sha256:" + hashlib.sha256(zip_path.read_bytes()).hexdigest(),
+                    workflow_run=dict(id=55, head_sha=sample.ENGINE))
+    run = dict(repository=dict(full_name=repo), path=".github/workflows/physical-evidence-hub.yml",
+               event="workflow_dispatch", conclusion="success", head_branch="main",
+               head_sha=sample.ENGINE, run_attempt=1)
+    if case == "remote_digest":
+        artifact["digest"] = "sha256:" + "0" * 64
+    if case == "remote_workflow":
+        run["path"] = ".github/workflows/other.yml"
+    if case == "remote_attempt":
+        run["run_attempt"] = 2
+    if case == "remote_artifact":
+        artifact["workflow_run"]["id"] = 56
+    if case == "remote_sha":
+        run["head_sha"] = "f" * 40
+    if case == "remote_failure":
+        run["conclusion"] = "failure"
+    if case == "remote_branch":
+        run["head_branch"] = "feature"
+
+    def provider(req, timeout):
+        assert req.get_method() == "GET" and 0 < timeout <= 20
+        if case == "remote_unavailable":
+            raise TimeoutError
+        data = {base + "runs/55": run, base + "artifacts/555": artifact}[req.full_url]
+        return io.BytesIO(json.dumps(data).encode())
+    monkeypatch.setattr(urllib.request, "urlopen", provider)
+    monkeypatch.setenv("GITHUB_TOKEN", "" if case == "remote_no_token" else "fixture-token")
+    return ["--hub-artifact-id", "555"]
 
 
 @pytest.mark.parametrize("case", [
     "pair", "no_receipt", "hold", "rotation", "play", "stale", "tamper", "package", "uninstall", "resign",
     "clear", "migration", "sentinel_after", "backup_readback", "previous_sha256", "wrong_run", "upgrade",
+    "wrong_uri", "forged_id", "injected_verification", "boolean_schema", "wrong_os", "no_operator",
+    "invented_trust", "no_storage", "reinstalled", "non_finite", "wrong_top_level",
+    "remote_match", "remote_expired", "remote_record", "remote_digest", "remote_workflow", "remote_attempt",
+    "remote_artifact", "remote_sha", "remote_failure", "remote_branch", "remote_unavailable", "remote_no_token",
+    "remote_archive",
     "physical", "pin", "missing", "debug", "split", "multi", "wrong_cert", "testOnly", "unknown", "duplicate",
 ])
 def test_observer(case, monkeypatch, tmp_path, capsys):
@@ -98,11 +171,16 @@ def test_observer(case, monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(mod.shutil, "which", lambda name: None if case == "missing" else name)
     monkeypatch.setattr(mod.sdk, "run_text", fake)
     pin = fixture(tmp_path, mod, case)
-    rc = mod.main([str(tmp_path), "--policy-sha256", "0"*64 if case == "pin" else pin])
+    flags = mock_hub(tmp_path, case, monkeypatch) if case.startswith("remote_") else []
+    rc = mod.main([str(tmp_path), "--policy-sha256", "0"*64 if case == "pin" else pin, *flags])
     out = json.loads(capsys.readouterr().out)
     assert not any(out[k] for k in ("physical_device_verified", "data_retention_verified", "delivery_authorized",
                                      "independent_provenance_verified", "store_ready"))
-    if case in ("pair", "no_receipt"):
+    assert "fixture-token" not in json.dumps(out)
+    if case == "remote_match":
+        assert rc == 0 and out["state"] == "PAIR_MATCH_ONLY"
+        assert out["receipt"] == "BOUND_CLAIM_ONLY" and out["hub_binding"] == "RUN_AND_ARCHIVE_MATCH_ONLY"
+    elif case in ("pair", "no_receipt"):
         assert rc == 0 and out["state"] == "PAIR_MATCH_ONLY"
         assert out["receipt"] == ("BOUND_CLAIM_ONLY" if case == "pair" else "NOT_VERIFIED")
     else:
