@@ -29,6 +29,20 @@ WARNING_TEXT = (
 )
 
 
+# Exactly the inert UIAutomator placeholder shape observed in runtime evidence.
+# Missing flags or extra (possibly action-bearing) metadata are not evidence of
+# inertness. Keep the existing class-based safety net for those nodes.
+_INERT_CHECKBOX_FLAGS = (
+    "clickable", "checkable", "focusable", "long-clickable", "scrollable",
+    "focused", "checked", "selected", "password",
+)
+_INERT_CHECKBOX_LABELS = ("text", "content-desc", "resource-id")
+_INERT_CHECKBOX_ATTRIBUTES = {
+    "index", "class", "package", "bounds", "enabled",
+    *_INERT_CHECKBOX_LABELS, *_INERT_CHECKBOX_FLAGS,
+}
+
+
 @dataclass
 class Finding:
     severity: str
@@ -204,12 +218,22 @@ def analyze_ui(
             token in class_name
             for token in ("Button", "EditText", "Switch", "CheckBox", "RadioButton")
         )
+        bounds = parse_bounds(attrs.get("bounds", ""))
+        if (
+            class_name == "android.widget.CheckBox"
+            and bounds == (0, 0, 0, 0)
+            and not len(node)
+            and not (node.text or "").strip()
+            and attrs.keys() <= _INERT_CHECKBOX_ATTRIBUTES
+            and all(key in attrs and not attrs[key].strip() for key in _INERT_CHECKBOX_LABELS)
+            and all(attrs.get(key) == "false" for key in _INERT_CHECKBOX_FLAGS)
+        ):
+            interactive = False
         if clickable:
             clickable_nodes += 1
         if interactive and enabled:
             enabled_clickables += 1
 
-        bounds = parse_bounds(attrs.get("bounds", ""))
         if not interactive or not enabled or bounds is None:
             continue
 
