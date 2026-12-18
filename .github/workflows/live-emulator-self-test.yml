@@ -57,7 +57,8 @@ jobs:
   live-browser-e2e:
     needs: scope
     if: github.event_name != 'pull_request' || needs.scope.outputs.run == 'true'
-    runs-on: ubuntu-latest
+    # Playwright 1.55.0 ships Chromium for Ubuntu 24.04, not Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
 
     steps:
@@ -122,6 +123,11 @@ jobs:
           set -Eeuo pipefail
           chmod +x scripts/restore_runtime_fixture.sh
           ./scripts/restore_runtime_fixture.sh "$GITHUB_WORKSPACE/runtime-fixture"
+
+      - name: Setup Node for Playwright
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "22"
 
       - name: Install Playwright Chromium
         working-directory: frontend/e2e
