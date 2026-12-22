@@ -14,6 +14,9 @@ from pathlib import Path
 from typing import Any
 
 
+VISUAL_REGRESSION_VERSION = "0.6.6"
+
+
 BOUNDS_RE = re.compile(r"\[(\-?\d+),(\-?\d+)\]\[(\-?\d+),(\-?\d+)\]")
 DYNAMIC_VIEW_TOKENS = (
     "MapView",
@@ -209,12 +212,15 @@ def dynamic_masks_from_ui(
     path: Path,
     width: int,
     height: int,
-) -> list[dict[str, float]]:
-    if width <= 0 or height <= 0:
-        return []
+    package_id: str,
+) -> dict[tuple[str, str], list[dict[str, float]]]:
+    if width <= 0 or height <= 0 or not package_id:
+        return {}
     root = ET.parse(path).getroot()
-    masks: list[dict[str, float]] = []
+    masks: dict[tuple[str, str], list[dict[str, float]]] = {}
     for node in root.iter("node"):
+        if node.attrib.get("package", "").strip() != package_id:
+            continue
         class_name = node.attrib.get("class", "")
         if not any(token in class_name for token in DYNAMIC_VIEW_TOKENS):
             continue
@@ -228,7 +234,12 @@ def dynamic_masks_from_ui(
         y2 = max(0, min(height, y2))
         if x2 <= x1 or y2 <= y1:
             continue
-        masks.append(
+        resource_id = node.attrib.get("resource-id", "").strip()
+        # A class alone does not establish that the same dynamic view survives.
+        if not resource_id:
+            continue
+        key = (class_name, resource_id)
+        masks.setdefault(key, []).append(
             {
                 "x": x1 / width,
                 "y": y1 / height,
@@ -236,6 +247,28 @@ def dynamic_masks_from_ui(
                 "height": (y2 - y1) / height,
             }
         )
+    return masks
+
+
+def shared_dynamic_masks(
+    baseline: dict[tuple[str, str], list[dict[str, float]]],
+    current: dict[tuple[str, str], list[dict[str, float]]],
+) -> list[dict[str, float]]:
+    # Exclude only the overlapping area of matching target-owned views.
+    # A newly appearing, disappearing or moved view must not hide layout change.
+    masks: list[dict[str, float]] = []
+    for key in sorted(baseline.keys() & current.keys()):
+        # Ambiguous duplicates are not safely correlatable. Do not mask them,
+        # and avoid quadratic comparisons for large or malformed hierarchies.
+        if len(baseline[key]) != 1 or len(current[key]) != 1:
+            continue
+        before, after = baseline[key][0], current[key][0]
+        x1 = max(before["x"], after["x"])
+        y1 = max(before["y"], after["y"])
+        x2 = min(before["x"] + before["width"], after["x"] + after["width"])
+        y2 = min(before["y"] + before["height"], after["y"] + after["height"])
+        if x2 > x1 and y2 > y1:
+            masks.append({"x": x1, "y": y1, "width": x2 - x1, "height": y2 - y1})
     return masks
 
 
@@ -453,8 +486,10 @@ def evaluate(
     if policy.get("auto_mask_dynamic_views", True):
         bw, bh, _ = decode_png_rgb(baseline_screenshot)
         cw, ch, _ = decode_png_rgb(current_screenshot)
-        masks.extend(dynamic_masks_from_ui(baseline_ui, bw, bh))
-        masks.extend(dynamic_masks_from_ui(current_ui, cw, ch))
+        masks.extend(shared_dynamic_masks(
+            dynamic_masks_from_ui(baseline_ui, bw, bh, package_id),
+            dynamic_masks_from_ui(current_ui, cw, ch, package_id),
+        ))
 
     image = image_difference(
         baseline_screenshot,
@@ -494,10 +529,11 @@ def evaluate(
     if image["masked_ratio"] >= 0.90:
         findings.append(
             Finding(
-                "warning",
+                "error",
                 "excessive_visual_mask",
-                "More than 90% of the normalized screen is excluded from image comparison.",
-                {"masked_ratio": image["masked_ratio"]},
+                "Visual comparison is not verified: at least 90% of the normalized screen is excluded.",
+                {"masked_ratio": image["masked_ratio"],
+                 "compared_cells": image["compared_cells"]},
             )
         )
 
@@ -565,7 +601,7 @@ def evaluate(
 
     return {
         "schema_version": 1,
-        "visual_regression_version": "0.6.5",
+        "visual_regression_version": VISUAL_REGRESSION_VERSION,
         "result": result,
         "errors": len(errors),
         "warnings": len(warnings),
@@ -762,6 +798,63 @@ def self_test() -> None:
 
         baseline_ui = root / "baseline.xml"
         current_ui = root / "current.xml"
+
+        def hierarchy(path: Path, views: str) -> None:
+            path.write_text(xml.replace("</hierarchy>", views + "</hierarchy>"), encoding="utf-8")
+
+        def view(package: str, bounds: str, resource_id: str = "preview") -> str:
+            return (f'<node package="{package}" class="android.webkit.WebView" '
+                    f'resource-id="{resource_id}" bounds="{bounds}"/>')
+
+        target = "com.example.app"
+        half = "[0,0][48,160]"
+        full = "[0,0][96,160]"
+
+        def compare(before_views: str, after_views: str, package: str = target) -> dict[str, Any]:
+            hierarchy(baseline_ui, before_views)
+            hierarchy(current_ui, after_views)
+            return evaluate(before, baseline_ui, after, current_ui, package, {})
+
+        owned = view(target, half)
+        foreign = view("com.foreign.app", half)
+        for before_views, after_views in (("", foreign), (foreign, foreign), (owned, foreign),
+                                         ("", owned), (owned, ""), (owned, view(target, half, "other"))):
+            report = compare(before_views, after_views)
+            assert report["result"] != "PASS", report
+            assert report["image_difference"]["masked_cells"] == 0
+        blank_id = compare(view(target, half, ""), view(target, half, ""))
+        assert blank_id["result"] != "PASS", blank_id
+        assert blank_id["image_difference"]["masked_cells"] == 0
+        legitimate = compare(owned, owned)
+        assert legitimate["result"] == "PASS", legitimate
+        assert legitimate["visual_regression_version"] == "0.6.6"
+        assert legitimate["image_difference"]["masked_ratio"] == 0.5
+        unknown_owner = compare(owned, owned, "")
+        assert unknown_owner["image_difference"]["masked_cells"] == 0
+        moved = compare(owned, view(target, "[24,0][72,160]"))
+        assert moved["image_difference"]["masked_ratio"] == 0.25
+        assert moved["result"] != "PASS", moved
+        duplicates = compare(owned + owned, owned)
+        assert duplicates["image_difference"]["masked_cells"] == 0
+        assert duplicates["result"] != "PASS", duplicates
+        nearly_all = view(target, "[0,0][87,160]")
+        insufficient = compare(nearly_all, nearly_all)
+        assert insufficient["result"] == "FAIL", insufficient
+        assert insufficient["image_difference"]["masked_ratio"] >= 0.90
+        assert insufficient["image_difference"]["compared_cells"] > 0
+        all_masked = compare(view(target, full), view(target, full))
+        assert all_masked["result"] == "FAIL", all_masked
+        assert all_masked["image_difference"]["compared_cells"] == 0
+        assert any(item["code"] == "excessive_visual_mask" for item in all_masked["findings"])
+        # Explicit policies are preserved, but never turn zero evidence into PASS.
+        policy = dict(profile="standard", auto_mask_dynamic_views=False, masks=[
+            {"x": 0.0, "y": 0.0, "width": 1.0, "height": 1.0}],
+            thresholds=legitimate["policy"]["thresholds"])
+        explicit = evaluate(before, baseline_ui, after, current_ui, target, {}, policy=policy)
+        assert explicit["result"] == "FAIL", explicit
+        assert explicit["policy"]["manual_mask_count"] == 1
+        print("Shared target-owned mask regressions: 14 cases PASS")
+
         baseline_ui.write_text(
             '<hierarchy><node package="com.example.app" class="android.widget.TextView" '
             'text="Time 12:34" bounds="[0,0][80,40]"/></hierarchy>',
