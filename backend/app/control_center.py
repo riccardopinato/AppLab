@@ -105,11 +105,20 @@ def load_snapshot(
     ):
         return empty_snapshot("INVALID")
 
+    # Validate aggregation against the entire source list before truncating the
+    # read-only projection. A contradictory snapshot is never shown as CURRENT.
+    pass_count = sum(item.get("result") == "PASS" for item in projects)
+    fail_count = sum(item.get("result") == "FAIL" for item in projects)
+    expected_summary = {
+        "projects": len(projects),
+        "pass": pass_count,
+        "fail": fail_count,
+        "not_run": len(projects) - pass_count - fail_count,
+    }
     normalized_summary = dict(summary)
-    for name in ("projects", "pass", "fail", "not_run"):
-        default = len(projects) if name == "projects" else 0
-        value = summary.get(name, default)
-        if type(value) is not int or value < 0:
+    for name, expected in expected_summary.items():
+        value = summary.get(name, expected)
+        if type(value) is not int or value != expected:
             return empty_snapshot("INVALID")
         normalized_summary[name] = value
 

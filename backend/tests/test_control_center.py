@@ -140,3 +140,35 @@ def test_control_center_snapshot_age(tmp_path: Path, offset: timedelta, status: 
 def test_control_center_unreadable_snapshot_is_not_missing(tmp_path: Path) -> None:
     payload = load_snapshot(tmp_path, now=NOW)
     assert (payload["snapshot_status"], payload["available"]) == ("INVALID", False)
+
+
+@pytest.mark.parametrize("summary, projects", [
+    ({"projects": 0, "pass": 1, "fail": 0, "not_run": 0}, []),
+    ({"projects": 2}, [{"result": "PASS"}]),
+    ({"pass": 0}, [{"result": "PASS"}]),
+    ({"fail": 1}, [{"result": "PASS"}]),
+    ({"not_run": 0}, [{"result": "NOT_RUN"}]),
+])
+def test_control_center_inconsistent_aggregates(tmp_path: Path, summary: dict, projects: list) -> None:
+    source = tmp_path / "inconsistent.json"
+    source.write_text(json.dumps(snapshot_at(NOW) | {"summary": summary, "projects": projects}), encoding="utf-8")
+    payload = load_snapshot(source, now=NOW)
+    assert (payload["snapshot_status"], payload["available"]) == ("INVALID", False)
+    assert payload["projects"] == [] and payload["summary"]["pass"] == 0
+
+
+@pytest.mark.parametrize("projects, expected", [
+    ([], {"projects": 0, "pass": 0, "fail": 0, "not_run": 0}),
+    ([{"result": "PASS"}, {"result": "FAIL"}, {"result": "NOT_RUN"}, {}],
+     {"projects": 4, "pass": 1, "fail": 1, "not_run": 2}),
+    ([{"result": "PASS"}] * 100 + [{"result": "FAIL"}],
+     {"projects": 101, "pass": 100, "fail": 1, "not_run": 0}),
+])
+def test_control_center_derives_full_aggregates(tmp_path: Path, projects: list, expected: dict) -> None:
+    source = tmp_path / "valid.json"
+    for summary in ({}, expected):
+        source.write_text(json.dumps(snapshot_at(NOW) | {"summary": summary, "projects": projects}), encoding="utf-8")
+        payload = load_snapshot(source, now=NOW)
+        assert (payload["snapshot_status"], payload["available"]) == ("CURRENT", True)
+        assert payload["summary"] == expected
+        assert len(payload["projects"]) == min(100, len(projects))
