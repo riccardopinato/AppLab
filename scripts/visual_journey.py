@@ -89,7 +89,7 @@ def evaluate(
         else:
             regression = {
                 "schema_version": 1,
-                "visual_regression_version": "0.6.5",
+                "visual_regression_version": visual_regression.VISUAL_REGRESSION_VERSION,
                 "result": "NO_BASELINE",
                 "errors": 0,
                 "warnings": 0,
@@ -127,7 +127,7 @@ def evaluate(
 
     return {
         "schema_version": 1,
-        "visual_journey_version": "0.6.5",
+        "visual_journey_version": "0.6.6",
         "result": overall,
         "visual_qa": qa_result,
         "visual_regression": regression_result,
@@ -291,6 +291,12 @@ def self_test() -> None:
         assert (current / "final" / "visual-diff-heatmap.png").is_file()
 
         first_run = evaluate(current, None, "com.example.app")
+        assert final["visual_regression"]["visual_regression_version"] == "0.6.6"
+        assert all(
+            item["visual_regression"]["visual_regression_version"] == "0.6.6"
+            for item in first_run["checkpoints"]
+        )
+        assert report["visual_journey_version"] == "0.6.6"
         compat = root / "compat-first-run"
         write_compat_reports(compat, first_run)
         assert (compat / "visual-qa.json").is_file()
