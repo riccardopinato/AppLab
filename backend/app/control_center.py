@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import math
 import os
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -9,6 +11,18 @@ from typing import Any
 DEFAULT_PATH = Path(
     os.getenv("APPLAB_CONTROL_CENTER_PATH", "/data/control-center.json")
 )
+
+
+# Advisory age for this on-demand projection only; not a certification gate.
+MAX_SNAPSHOT_AGE = timedelta(days=7)
+MAX_CLOCK_SKEW = timedelta(minutes=5)
+
+
+def _finite_float(value: str) -> float:
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError("Non-finite snapshot number")
+    return parsed
 
 
 def empty_agent_operations() -> dict[str, Any]:
@@ -32,10 +46,13 @@ def empty_agent_operations() -> dict[str, Any]:
     }
 
 
-def empty_snapshot() -> dict[str, Any]:
+def empty_snapshot(
+    status: str = "MISSING", *, generated_at: str = ""
+) -> dict[str, Any]:
     return {
         "schema_version": 1,
-        "generated_at": "",
+        "generated_at": generated_at,
+        "snapshot_status": status,
         "summary": {
             "projects": 0,
             "pass": 0,
@@ -49,45 +66,63 @@ def empty_snapshot() -> dict[str, Any]:
     }
 
 
-def load_snapshot(path: Path | None = None) -> dict[str, Any]:
+def load_snapshot(
+    path: Path | None = None, *, now: datetime | None = None
+) -> dict[str, Any]:
     source = path or DEFAULT_PATH
-    if not source.is_file():
-        return empty_snapshot()
-
     try:
-        payload = json.loads(source.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+        payload = json.loads(
+            source.read_text(encoding="utf-8"), parse_constant=_finite_float, parse_float=_finite_float
+        )
+    except FileNotFoundError:
         return empty_snapshot()
+    except (OSError, ValueError, RecursionError):
+        return empty_snapshot("INVALID")
 
-    if not isinstance(payload, dict) or payload.get("schema_version") != 1:
-        return empty_snapshot()
+    if not isinstance(payload, dict) or type(payload.get("schema_version")) is not int:
+        return empty_snapshot("INVALID")
+    if payload["schema_version"] != 1:
+        return empty_snapshot("INVALID")
 
+    generated_at = payload.get("generated_at")
+    try:
+        timestamp = datetime.fromisoformat(generated_at)
+    except (TypeError, ValueError):
+        return empty_snapshot("INVALID")
+    if timestamp.tzinfo is None:
+        return empty_snapshot("INVALID")
     projects = payload.get("projects")
     recent = payload.get("recent")
     summary = payload.get("summary")
-    agent_operations = payload.get("agent_operations")
-    if not isinstance(projects, list):
-        projects = []
-    if not isinstance(recent, list):
-        recent = []
-    if not isinstance(summary, dict):
-        summary = {}
-    if not isinstance(agent_operations, dict):
-        agent_operations = empty_agent_operations()
+    agent_operations = payload.get("agent_operations", empty_agent_operations())
+    if (
+        not isinstance(projects, list)
+        or not all(isinstance(item, dict) for item in projects)
+        or not isinstance(recent, list)
+        or not all(isinstance(item, dict) for item in recent)
+        or not isinstance(summary, dict)
+        or not isinstance(agent_operations, dict)
+    ):
+        return empty_snapshot("INVALID")
 
     normalized_summary = dict(summary)
-    normalized_summary.update(
-        {
-            "projects": int(summary.get("projects", len(projects)) or 0),
-            "pass": int(summary.get("pass", 0) or 0),
-            "fail": int(summary.get("fail", 0) or 0),
-            "not_run": int(summary.get("not_run", 0) or 0),
-        }
-    )
+    for name in ("projects", "pass", "fail", "not_run"):
+        default = len(projects) if name == "projects" else 0
+        value = summary.get(name, default)
+        if type(value) is not int or value < 0:
+            return empty_snapshot("INVALID")
+        normalized_summary[name] = value
+
+    age = (now or datetime.now(timezone.utc)) - timestamp
+    if age < -MAX_CLOCK_SKEW:
+        return empty_snapshot("INVALID")
+    if age > MAX_SNAPSHOT_AGE:
+        return empty_snapshot("STALE", generated_at=generated_at)
 
     return {
         "schema_version": 1,
-        "generated_at": str(payload.get("generated_at", "")),
+        "generated_at": generated_at,
+        "snapshot_status": "CURRENT",
         "summary": normalized_summary,
         "projects": projects[:100],
         "recent": recent[:100],

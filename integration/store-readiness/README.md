@@ -72,3 +72,21 @@ Per i prossimi test, dare priorita alle gallerie/canvas (Art Drift,
 Gallery Drift, FrameLab) per rischio bitmap, poi alle app con molte
 dipendenze DEX. Non avviare 24 build o emulazioni senza motivo.
 Policy: https://support.google.com/googleplay/android-developer/answer/18852573
+
+## Diagnosi della deriva dei pin
+
+`scripts/store_source_drift.py` accetta osservazioni GitHub di sola lettura
+(`GITHUB_HEAD_OBSERVATION_ONLY`). Per ogni repository il record può includere,
+oltre a `head_sha`, il campo opzionale `manifest_blob_sha`: rilevare il Git
+blob di `release-kit/manifest.json` risolvendo il tree dell'esatto `head_sha`,
+non leggendo il branch mobile o il blob dello snapshot stesso. Omettere il
+campo quando la lettura del blob non è verificabile.
+
+`release_kit_manifest.state` è `SAME_BLOB`, `CHANGED_BLOB` o `NOT_COMPARED`.
+Solo `SAME_BLOB` rende riutilizzabili i byte del manifest. Documenti
+richiamati dal manifest, build, firme, verifiche runtime e Console non sono
+coperti dal confronto. `exact_build_evidence_state` distingue sorgente
+obsoleta (`STALE_SOURCE`), non osservata (`SOURCE_NOT_OBSERVED`) e
+corrispondenza del solo SHA (`SOURCE_MATCH_ONLY`). Quest'ultima non certifica
+alcun artefatto. Pin, gate di rilascio, HOLD ed exit code restano invariati;
+anche con manifest uguale un pin obsoleto continua a produrre exit 2.

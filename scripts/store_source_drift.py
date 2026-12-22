@@ -41,15 +41,42 @@ def compare(snapshot: dict, observations: dict) -> dict:
         if (not isinstance(repo, str) or not REPO.fullmatch(repo)
                 or not isinstance(sha, str) or not SHA.fullmatch(sha) or repo in heads):
             raise ValueError("Duplicate or invalid observed HEAD")
-        heads[repo] = sha
+        manifest_blob = row.get("manifest_blob_sha")
+        if "manifest_blob_sha" in row and (
+                not isinstance(manifest_blob, str) or not SHA.fullmatch(manifest_blob)):
+            raise ValueError("Invalid observed release-kit manifest blob")
+        heads[repo] = (sha, manifest_blob)
 
     results = []
     for repo, app in sorted(pins.items()):
-        pin, head = app["source_sha"], heads.get(repo)
+        pin = app["source_sha"]
+        head, observed_blob = heads.get(repo, (None, None))
         state = "NOT_OBSERVED" if head is None else ("UNCHANGED" if pin == head else "STALE_PIN")
+        pinned_blob = app.get("manifest_blob_sha")
+        if "manifest_blob_sha" in app and (
+                not isinstance(pinned_blob, str) or not SHA.fullmatch(pinned_blob)):
+            raise ValueError("Invalid pinned release-kit manifest blob")
+        manifest_state = "NOT_COMPARED"
+        if observed_blob is not None and pinned_blob is not None:
+            manifest_state = ("SAME_BLOB" if observed_blob == pinned_blob else "CHANGED_BLOB")
+            if state == "UNCHANGED" and manifest_state == "CHANGED_BLOB":
+                raise ValueError("Conflicting manifest blobs for the same source commit")
+        evidence_state = {
+            "UNCHANGED": "SOURCE_MATCH_ONLY",
+            "STALE_PIN": "STALE_SOURCE",
+            "NOT_OBSERVED": "SOURCE_NOT_OBSERVED",
+        }[state]
         results.append({
             "repository": repo, "dossier_name": app["name"],
             "pinned_source_sha": pin, "observed_head_sha": head, "state": state,
+            "exact_build_evidence_state": evidence_state,
+            "release_kit_manifest": {
+                "path": "release-kit/manifest.json",
+                "state": manifest_state,
+                "pinned_blob_sha": pinned_blob,
+                "observed_blob_sha": observed_blob,
+                "bytes_reusable": manifest_state == "SAME_BLOB",
+            },
             "next_gate": ("NO_NEW_HEAD_DELTA; RECHECK_RELEASE_GATE_EVIDENCE" if state == "UNCHANGED"
                           else "REVERIFY_GITHUB_ACCESS" if state == "NOT_OBSERVED"
                           else "REGENERATE_SOURCE_RELEASE_KIT_AND_DOCUMENT_PROBES"),
