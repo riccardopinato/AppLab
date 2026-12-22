@@ -142,7 +142,7 @@ type Snapshot = {
     not_certified: number;
     lanes?: Record<string, number>;
     shadow_runs?: number;
-    shadow_false_negatives?: number;
+    shadow_false_negatives?: number | null;
     retryable_failures?: number;
     flaky_suspects?: number;
     release_ready?: number;
@@ -176,10 +176,12 @@ type Snapshot = {
       avd_cache_hit_ratio?: number | null;
       maestro_cache_hit_ratio?: number | null;
       shadow_runs?: number;
-      shadow_false_negatives?: number;
-      shadow_missed_warnings?: number;
-      shadow_over_selections?: number;
-      budget_exceeded_runs?: number;
+      shadow_requested_runs?: number;
+      budget_observed_runs?: number;
+      shadow_false_negatives?: number | null;
+      shadow_missed_warnings?: number | null;
+      shadow_over_selections?: number | null;
+      budget_exceeded_runs?: number | null;
       learning_applied_runs?: number;
     };
   };
@@ -1445,20 +1447,24 @@ export default function ControlCenter({ backend, staticBase }: { backend: string
                 </strong>
               </div>
               <div>
+                <span>Shadow observations</span>
+                <strong>{snapshot.summary.adaptive_metrics.shadow_runs ?? "—"} / {snapshot.summary.adaptive_metrics.shadow_requested_runs ?? "—"}</strong>
+              </div>
+              <div>
                 <span>Shadow false negatives</span>
-                <strong>{snapshot.summary.adaptive_metrics.shadow_false_negatives ?? 0}</strong>
+                <strong>{snapshot.summary.adaptive_metrics.shadow_false_negatives ?? "—"}</strong>
               </div>
               <div>
                 <span>Shadow missed WARN</span>
-                <strong>{snapshot.summary.adaptive_metrics.shadow_missed_warnings ?? 0}</strong>
+                <strong>{snapshot.summary.adaptive_metrics.shadow_missed_warnings ?? "—"}</strong>
               </div>
               <div>
                 <span>Shadow over-selection</span>
-                <strong>{snapshot.summary.adaptive_metrics.shadow_over_selections ?? 0}</strong>
+                <strong>{snapshot.summary.adaptive_metrics.shadow_over_selections ?? "—"}</strong>
               </div>
               <div>
                 <span>Budget exceeded</span>
-                <strong>{snapshot.summary.adaptive_metrics.budget_exceeded_runs ?? 0}</strong>
+                <strong>{snapshot.summary.adaptive_metrics.budget_exceeded_runs ?? "—"}</strong>
               </div>
               <div>
                 <span>Learning applied</span>

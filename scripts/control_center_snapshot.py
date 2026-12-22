@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from pipeline_metrics import finite_nonnegative, recorded_shadow_counts, SHADOW_COUNT_FIELDS
 import delta_calibration
 import agent_operations_studio_v60i
 
@@ -35,7 +36,7 @@ def read_history(path: Path) -> list[dict[str, Any]]:
 
 
 def percentile(values: list[float], percent: float) -> float | None:
-    clean = sorted(float(v) for v in values if isinstance(v, (int, float)) and v >= 0)
+    clean = sorted(n for v in values if (n:=finite_nonnegative(v)) is not None)
     if not clean:
         return None
     if len(clean) == 1:
@@ -45,6 +46,24 @@ def percentile(values: list[float], percent: float) -> float | None:
     upper = min(len(clean) - 1, lower + 1)
     weight = position - lower
     return round(clean[lower] * (1 - weight) + clean[upper] * weight, 3)
+
+
+def history_shadow_counts(item: dict[str, Any]) -> dict[str, int] | None:
+    # Prefer the source sidecar for legacy metrics; historical default zeroes
+    # are ambiguous and cannot be promoted to recorded observations.
+    metrics=item.get("pipeline_metrics")
+    metrics=metrics if isinstance(metrics,dict) else {}
+    flags = [source["shadow_full"] for source in (item, metrics) if "shadow_full" in source]
+    if not flags or any(flag is not True for flag in flags):
+        return None
+    # An explicitly present malformed sidecar never falls back to derived counts.
+    if "shadow_calibration" in item:
+        return recorded_shadow_counts(item["shadow_calibration"])
+    if metrics.get("schema_version") == 4 and metrics.get("shadow_evidence_recorded") is True:
+        snapshot={"schema_version":2,"shadow_full":True,"divergences":[],
+                  **{k:metrics.get("shadow_"+k) for k in SHADOW_COUNT_FIELDS}}
+        return recorded_shadow_counts(snapshot)
+    return None
 
 
 def adaptive_history_metrics(history: list[dict[str, Any]]) -> dict[str, Any]:
@@ -57,13 +76,14 @@ def adaptive_history_metrics(history: list[dict[str, Any]]) -> dict[str, Any]:
     avd_hits = avd_observed = maestro_hits = maestro_observed = 0
     shadow_runs = shadow_false_negatives = shadow_missed_warnings = 0
     shadow_over_selections = 0
-    budget_exceeded_runs = 0
+    budget_exceeded_runs = budget_observed_runs = shadow_requested_runs = 0
     learning_applied_runs = 0
 
     for item in history:
-        metrics = item.get("pipeline_metrics")
-        if not isinstance(metrics, dict):
+        if not isinstance(item, dict):
             continue
+        metrics = item.get("pipeline_metrics")
+        metrics = metrics if isinstance(metrics, dict) else {}
         for key, target in (
             ("planner_ms", planner_ms),
             ("total_observed_seconds", total_seconds),
@@ -71,18 +91,22 @@ def adaptive_history_metrics(history: list[dict[str, Any]]) -> dict[str, Any]:
             ("runtime_seconds", runtime_seconds),
             ("quality_seconds", quality_seconds),
         ):
-            value = metrics.get(key)
-            if isinstance(value, (int, float)):
-                target.append(float(value))
+            value = finite_nonnegative(metrics.get(key))
+            # Legacy producer silently supplied zero for absent evidence.
+            if (key != "wall_clock_seconds" and value == 0 and metrics.get("schema_version") != 4
+                and not (key == "quality_seconds" and metrics.get("build_cache_hit") is True)):
+                continue
+            if value is not None:
+                target.append(value)
 
         lane = str(
             item.get("analysis_lane")
             or metrics.get("lane")
             or "UNKNOWN"
         ).strip() or "UNKNOWN"
-        wall = metrics.get("wall_clock_seconds")
-        if isinstance(wall, (int, float)):
-            lane_wall.setdefault(lane, []).append(float(wall))
+        wall = finite_nonnegative(metrics.get("wall_clock_seconds"))
+        if wall is not None:
+            lane_wall.setdefault(lane, []).append(wall)
 
         avd = metrics.get("avd_cache_hit")
         if isinstance(avd, bool):
@@ -92,19 +116,21 @@ def adaptive_history_metrics(history: list[dict[str, Any]]) -> dict[str, Any]:
         if isinstance(maestro, bool):
             maestro_observed += 1
             maestro_hits += int(maestro)
-        if bool(metrics.get("shadow_full")):
+        shadow_requested_runs += int(metrics.get("shadow_full") is True or item.get("shadow_full") is True)
+        counts=history_shadow_counts(item)
+        if counts is not None:
             shadow_runs += 1
-        shadow_false_negatives += int(
-            metrics.get("shadow_false_negative_count", 0) or 0
-        )
-        shadow_missed_warnings += int(
-            metrics.get("shadow_missed_warning_count", 0) or 0
-        )
-        shadow_over_selections += int(
-            metrics.get("shadow_over_selection_count", 0) or 0
-        )
-        budget_exceeded_runs += int(bool(metrics.get("budget_exceeded", False)))
-        learning_applied_runs += int(int(metrics.get("learning_applied_lab_count", 0) or 0) > 0)
+            shadow_false_negatives += counts["false_negative_count"]
+            shadow_missed_warnings += counts["missed_warning_count"]
+            shadow_over_selections += counts["over_selection_count"]
+        if isinstance(metrics.get("budget_exceeded"),bool) and (
+            finite_nonnegative(metrics.get("wall_clock_seconds")) is not None
+            and (finite_nonnegative(metrics.get("verification_budget_seconds")) or 0)>0
+        ):
+            budget_observed_runs += 1
+            budget_exceeded_runs += int(metrics["budget_exceeded"])
+        learning_count=metrics.get("learning_applied_lab_count")
+        learning_applied_runs += int(type(learning_count) is int and learning_count > 0)
 
     lane_metrics = {
         lane: {
@@ -148,11 +174,13 @@ def adaptive_history_metrics(history: list[dict[str, Any]]) -> dict[str, Any]:
             if maestro_observed
             else None
         ),
+        "shadow_requested_runs": shadow_requested_runs,
         "shadow_runs": shadow_runs,
-        "shadow_false_negatives": shadow_false_negatives,
-        "shadow_missed_warnings": shadow_missed_warnings,
-        "shadow_over_selections": shadow_over_selections,
-        "budget_exceeded_runs": budget_exceeded_runs,
+        "shadow_false_negatives": shadow_false_negatives if shadow_runs else None,
+        "shadow_missed_warnings": shadow_missed_warnings if shadow_runs else None,
+        "shadow_over_selections": shadow_over_selections if shadow_runs else None,
+        "budget_observed_runs": budget_observed_runs,
+        "budget_exceeded_runs": budget_exceeded_runs if budget_observed_runs else None,
         "learning_applied_runs": learning_applied_runs,
     }
 
@@ -245,7 +273,7 @@ def build_snapshot(
                 "analysis_lane": result.get("analysis_lane", "FULL_RUNTIME"),
                 "risk_score": result.get("risk_score"),
                 "confidence": result.get("confidence"),
-                "shadow_full": bool(result.get("shadow_full", False)),
+                "shadow_full": result.get("shadow_full") is True,
                 "pipeline_metrics": result.get("pipeline_metrics", {}),
                 "shadow_calibration": result.get("shadow_calibration", {}),
                 "failure_intelligence": result.get("failure_intelligence", {}),
@@ -290,11 +318,9 @@ def build_snapshot(
         lane: sum(1 for item in projects if item.get("analysis_lane") == lane)
         for lane in ("NO_RUNTIME_CHANGE", "STATIC_ONLY", "FAST_RUNTIME", "FULL_RUNTIME", "CERTIFICATION")
     }
-    shadow_runs = sum(1 for item in projects if item.get("shadow_full"))
-    shadow_false_negatives = sum(
-        int((item.get("shadow_calibration") or {}).get("false_negative_count", 0) or 0)
-        for item in projects
-    )
+    shadow_counts = [counts for result in latest.values() if (counts:=history_shadow_counts(result)) is not None]
+    shadow_runs = len(shadow_counts)
+    shadow_false_negatives = sum(counts["false_negative_count"] for counts in shadow_counts) if shadow_runs else None
     retryable_failures = sum(
         1 for item in projects
         if bool((item.get("failure_intelligence") or {}).get("retryable", False))
@@ -406,7 +432,10 @@ def self_test() -> None:
                     "wall_clock_seconds": 10.0,
                     "runtime_seconds": 3.0,
                     "quality_seconds": 0.9,
+                    "schema_version": 4,
                     "shadow_full": True,
+                    "shadow_evidence_recorded": True,
+                    "shadow_missing_baseline_count": 0,
                     "shadow_false_negative_count": 0,
                     "shadow_missed_warning_count": 1,
                     "shadow_over_selection_count": 2,
@@ -427,6 +456,45 @@ def self_test() -> None:
     assert adaptive["wall_clock_seconds"]["p50"] == 15.0
     assert adaptive["lane_metrics"]["FAST_RUNTIME"]["sample_count"] == 2
     assert adaptive["shadow_missed_warnings"] == 1
+    assert adaptive["shadow_runs"]==1
+    from pipeline_metrics import summarize
+    unknown=adaptive_history_metrics([{"pipeline_metrics":summarize({"shadow_full":True})}])
+    assert unknown["sample_count"]==0 and unknown["runtime_seconds"]["p95"] is None
+    assert unknown["shadow_requested_runs"]==1 and unknown["shadow_runs"]==0
+    assert unknown["shadow_false_negatives"] is None and unknown["budget_exceeded_runs"] is None
+    legacy=adaptive_history_metrics([{"pipeline_metrics":{"schema_version":3,
+        "shadow_full":True,"shadow_false_negative_count":0,"runtime_seconds":0,"total_observed_seconds":0}}])
+    assert legacy["sample_count"]==0 and legacy["runtime_seconds"]["p95"] is None
+    assert legacy["shadow_false_negatives"] is None
+    measured=adaptive_history_metrics([{"pipeline_metrics":summarize({"planner_ms":0},
+        runtime={"runtime_seconds":0})}])
+    assert measured["sample_count"]==1 and measured["runtime_seconds"]["p95"]==0
+    malformed=adaptive_history_metrics([{"shadow_full":True,"shadow_calibration":{"schema_version":2},
+        "pipeline_metrics":{"schema_version":4,"shadow_full":True,"shadow_evidence_recorded":True,
+        **{"shadow_"+k:0 for k in SHADOW_COUNT_FIELDS}}}])
+    assert malformed["shadow_runs"]==0 and malformed["shadow_false_negatives"] is None
+    for bad_sidecar in (None, False, 0, [], {}, ""):
+        bad=adaptive_history_metrics([{"shadow_full":True,"shadow_calibration":bad_sidecar,
+            "pipeline_metrics":{"schema_version":4,"shadow_full":True,"shadow_evidence_recorded":True,
+            **{"shadow_"+k:0 for k in SHADOW_COUNT_FIELDS}}}])
+        assert bad["shadow_runs"]==0 and bad["shadow_false_negatives"] is None
+    valid_record={"repository":"owner/test","result":"PASS","recorded_at":"2026-01-01T00:00:00Z",
+        "pipeline_metrics":{"schema_version":4,"shadow_full":True,"shadow_evidence_recorded":True,
+        **{"shadow_"+k:0 for k in SHADOW_COUNT_FIELDS}}}
+    for variant, expected in ((valid_record,0),({**valid_record,"shadow_calibration":None},None),
+        ({**valid_record,"shadow_full":False},None),({**valid_record,"shadow_full":"true"},None)):
+        assert adaptive_history_metrics([variant])["shadow_false_negatives"]==expected
+        assert build_snapshot({"repositories":[]},[variant])["summary"]["shadow_false_negatives"]==expected
+    raw_only={"repository":"owner/test","result":"PASS","recorded_at":"2026-01-01T00:00:00Z",
+        "shadow_full":True,"shadow_calibration":{"schema_version":2,"shadow_full":True,"divergences":[],
+        **{k:0 for k in SHADOW_COUNT_FIELDS}}}
+    assert adaptive_history_metrics([raw_only])["shadow_runs"]==1
+    assert build_snapshot({"repositories":[]},[raw_only])["summary"]["shadow_false_negatives"]==0
+    assert adaptive_history_metrics([{"pipeline_metrics":{"learning_applied_lab_count":float("nan")}}])["learning_applied_runs"]==0
+    cached=adaptive_history_metrics([{"pipeline_metrics":{"schema_version":3,"build_cache_hit":True,"quality_seconds":0}}])
+    assert cached["quality_seconds"]["p95"]==0
+    assert percentile([True,float("nan"),float("inf"),-1],0.95) is None
+    json.dumps(unknown,allow_nan=False)
 
     watchlist = {
         "repositories": [
