@@ -50,6 +50,48 @@ class SourceHeadDriftTests(unittest.TestCase):
                                         "--out", str(base / "out.json")]), 2)
             self.assertEqual(json.loads((base / "out.json").read_text())["counts"]["STALE_PIN"], 1)
 
+    def test_equal_manifest_blob_does_not_refresh_source_or_build_evidence(self):
+        pin = self.snapshot["apps"][0]
+        self.observed["repositories"][0].update(
+            head_sha="0" * 40, manifest_blob_sha=pin["manifest_blob_sha"])
+        result = drift.compare(self.snapshot, self.observed)
+        row = next(a for a in result["apps"] if a["repository"] == pin["repository"])
+        self.assertEqual(row["release_kit_manifest"]["state"], "SAME_BLOB")
+        self.assertTrue(row["release_kit_manifest"]["bytes_reusable"])
+        self.assertEqual(row["pinned_source_sha"], pin["source_sha"])
+        self.assertEqual(row["exact_build_evidence_state"], "STALE_SOURCE")
+        self.assertEqual(row["state"], "STALE_PIN")
+        self.assertFalse(result["all_pins_current_in_supplied_observation"])
+        self.assertFalse(row["release_authorized"] or row["store_certified"])
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            (base / "obs.json").write_text(json.dumps(self.observed), encoding="utf-8")
+            self.assertEqual(drift.main(["--observations", str(base / "obs.json"),
+                                         "--out", str(base / "out.json")]), 2)
+            self.assertEqual(json.loads((base / "out.json").read_text())["counts"]["STALE_PIN"], 1)
+
+    def test_changed_manifest_is_not_reusable(self):
+        pin = self.snapshot["apps"][0]
+        self.observed["repositories"][0].update(head_sha="0" * 40, manifest_blob_sha="1" * 40)
+        row = next(a for a in drift.compare(self.snapshot, self.observed)["apps"]
+                   if a["repository"] == pin["repository"])
+        self.assertEqual(row["release_kit_manifest"]["state"], "CHANGED_BLOB")
+        self.assertFalse(row["release_kit_manifest"]["bytes_reusable"])
+
+    def test_old_head_only_inputs_do_not_imply_document_or_build_verification(self):
+        rows = drift.compare(self.snapshot, self.observed)["apps"]
+        self.assertTrue(all(a["release_kit_manifest"]["state"] == "NOT_COMPARED"
+                            and not a["release_kit_manifest"]["bytes_reusable"]
+                            and a["exact_build_evidence_state"] == "SOURCE_MATCH_ONLY" for a in rows))
+
+    def test_invalid_blob_or_same_commit_conflict_fails_closed(self):
+        self.observed["repositories"][0]["manifest_blob_sha"] = "short"
+        with self.assertRaisesRegex(ValueError, "Invalid observed release-kit manifest blob"):
+            drift.compare(self.snapshot, self.observed)
+        self.observed["repositories"][0]["manifest_blob_sha"] = "1" * 40
+        with self.assertRaisesRegex(ValueError, "Conflicting manifest blobs"):
+            drift.compare(self.snapshot, self.observed)
+
     def test_absence_is_not_a_pass(self):
         self.observed["repositories"].pop()
         result = drift.compare(self.snapshot, self.observed)
