@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, json
+import argparse, json, math
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -29,6 +29,33 @@ def parse_started_at(value:str)->datetime|None:
     except ValueError:
         return None
 
+def finite_nonnegative(value: Any) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    try:
+        number = float(value)
+    except OverflowError:
+        return None
+    return number if math.isfinite(number) and number >= 0 else None
+
+
+SHADOW_COUNT_FIELDS = (
+    "false_negative_count", "missed_warning_count",
+    "missing_baseline_count", "over_selection_count",
+)
+
+
+def recorded_shadow_counts(value: Any) -> dict[str, int] | None:
+    # Shape-valid recorded evidence, not independent runtime certification.
+    if not isinstance(value, dict) or value.get("schema_version") != 2:
+        return None
+    if value.get("shadow_full") is not True or not isinstance(value.get("divergences"), list):
+        return None
+    if any(type(value.get(k)) is not int or value[k] < 0 for k in SHADOW_COUNT_FIELDS):
+        return None
+    return {k: value[k] for k in SHADOW_COUNT_FIELDS}
+
+
 def summarize(plan:dict,quality:dict|None=None,shadow:dict|None=None,runtime:dict|None=None,
               avd_cache_hit:bool|None=None,maestro_cache_hit:bool|None=None,
               workflow_started_at:str="", execution:dict|None=None)->dict:
@@ -53,13 +80,20 @@ def summarize(plan:dict,quality:dict|None=None,shadow:dict|None=None,runtime:dic
     unmatched=[value for value in raw_unmatched if isinstance(value,str)][:100]
     selected=plan.get("selected_journeys")
     selected=selected if isinstance(selected,list) else []
-    producer_timings={k:float(v) for k,v in (q.get("timings") or {}).items() if isinstance(v,(int,float))}
+    raw_timings=q.get("timings")
+    raw_timings=raw_timings if isinstance(raw_timings,dict) else {}
+    producer_timings={k:number for k,v in raw_timings.items()
+                      if (number:=finite_nonnegative(v)) is not None}
+    shadow_counts=recorded_shadow_counts(s) if plan.get("shadow_full") is True else None
     cached_quality_timings_ignored=bool(build_cache_hit is True and producer_timings)
     timings={} if build_cache_hit is True else producer_timings
-    runtime_seconds=float(r.get("runtime_seconds",0) or 0)
-    quality_seconds=sum(timings.values())
-    planner_seconds=float(plan.get("planner_ms",0) or 0)/1000.0
-    observed=round(planner_seconds+quality_seconds+runtime_seconds,3)
+    runtime_seconds=finite_nonnegative(r.get("runtime_seconds"))
+    quality_seconds=0.0 if build_cache_hit is True else (finite_nonnegative(sum(timings.values())) if timings else None)
+    planner_ms=finite_nonnegative(plan.get("planner_ms"))
+    planner_seconds=planner_ms/1000.0 if planner_ms is not None else None
+    observed_parts=[v for v in (planner_seconds,quality_seconds,runtime_seconds) if v is not None]
+    raw_observed=finite_nonnegative(sum(observed_parts)) if observed_parts else None
+    observed=round(raw_observed,3) if raw_observed is not None else None
     started=parse_started_at(workflow_started_at)
     wall_clock_seconds=None
     setup_overhead_seconds=None
@@ -68,19 +102,18 @@ def summarize(plan:dict,quality:dict|None=None,shadow:dict|None=None,runtime:dic
         if started.tzinfo is None:
             started=started.replace(tzinfo=timezone.utc)
         wall_clock_seconds=round(max(0.0,(now-started).total_seconds()),3)
-        setup_overhead_seconds=round(max(0.0,wall_clock_seconds-observed),3)
+        if len(observed_parts)==3 and observed is not None:
+            setup_overhead_seconds=round(max(0.0,wall_clock_seconds-observed),3)
     budget_raw=plan.get("verification_budget_seconds")
-    budget_seconds=float(budget_raw) if isinstance(budget_raw,(int,float)) and budget_raw>0 else None
+    budget_seconds=finite_nonnegative(budget_raw) or None
     budget_exceeded=(
-        bool(wall_clock_seconds is not None and budget_seconds is not None and wall_clock_seconds>budget_seconds)
+        wall_clock_seconds>budget_seconds if wall_clock_seconds is not None and budget_seconds is not None else None
     )
-    budget_ratio=(
-        round(wall_clock_seconds/budget_seconds,4)
-        if wall_clock_seconds is not None and budget_seconds is not None else None
-    )
+    ratio=finite_nonnegative(wall_clock_seconds/budget_seconds) if wall_clock_seconds is not None and budget_seconds is not None else None
+    budget_ratio=round(ratio,4) if ratio is not None else None
     return {
-      "schema_version":3,
-      "planner_ms":plan.get("planner_ms",0),
+      "schema_version":4,
+      "planner_ms":planner_ms,
       "lane":plan.get("lane"),
       "risk_score":plan.get("risk_score"),
       "confidence":plan.get("confidence"),
@@ -93,16 +126,16 @@ def summarize(plan:dict,quality:dict|None=None,shadow:dict|None=None,runtime:dic
       "journey_unmatched_path_count":len(unmatched),
       "journey_unmatched_paths":unmatched[:25],
       "journey_enforcement_eligible":selection.get("enforcement_eligible") is True,
-      "shadow_full":bool(plan.get("shadow_full")),
-      "shadow_divergence_count":len(s.get("divergences",[])),
-      "shadow_false_negative_count":int(s.get("false_negative_count",0) or 0),
-      "shadow_missed_warning_count":int(s.get("missed_warning_count",0) or 0),
-      "shadow_missing_baseline_count":int(s.get("missing_baseline_count",0) or 0),
-      "shadow_over_selection_count":int(s.get("over_selection_count",0) or 0),
-      "predicted_selection_ratio":s.get("predicted_selection_ratio"),
+      "shadow_full":plan.get("shadow_full") is True,
+      "shadow_evidence_recorded":shadow_counts is not None,
+      "shadow_divergence_count":len(s["divergences"]) if shadow_counts is not None else None,
+      **{"shadow_"+field: shadow_counts[field] if shadow_counts is not None else None
+         for field in SHADOW_COUNT_FIELDS},
+      "predicted_selection_ratio":finite_nonnegative(s.get("predicted_selection_ratio")) if shadow_counts is not None else None,
       "timings":timings,
-      "runtime_seconds":round(runtime_seconds,3),
-      "quality_seconds":round(quality_seconds,3),
+      "runtime_seconds":round(runtime_seconds,3) if runtime_seconds is not None else None,
+      "quality_seconds":round(quality_seconds,3) if quality_seconds is not None else None,
+      "observed_component_count":len(observed_parts),
       "total_observed_seconds":observed,
       "wall_clock_seconds":wall_clock_seconds,
       "setup_overhead_seconds":setup_overhead_seconds,
@@ -186,6 +219,26 @@ def main()->int:
         assert eligible["journey_enforcement_eligible"] is True
         invalid=summarize({"selected_labs":{},"journey_selection":{"unmatched_paths":"bad"}})
         assert invalid["journey_unmatched_path_count"]==0
+        empty=summarize({"selected_labs":{},"shadow_full":True})
+        assert empty["shadow_full"] and not empty["shadow_evidence_recorded"]
+        assert empty["shadow_false_negative_count"] is None
+        assert empty["runtime_seconds"] is None and empty["total_observed_seconds"] is None
+        assert empty["budget_exceeded"] is None and empty["planner_ms"] is None
+        measured_zero=summarize({"planner_ms":0,"shadow_full":True},
+            quality={"timings":{"build_seconds":0}},
+            shadow={"schema_version":2,"shadow_full":True,"divergences":[],
+                    **{k:0 for k in SHADOW_COUNT_FIELDS}},
+            runtime={"runtime_seconds":0})
+        assert measured_zero["shadow_evidence_recorded"] and measured_zero["shadow_false_negative_count"]==0
+        assert measured_zero["runtime_seconds"]==0 and measured_zero["total_observed_seconds"]==0
+        for invalid_value in (True, -1, float("nan"), float("inf"), 10**400, "0"):
+            invalid=summarize({"planner_ms":invalid_value},runtime={"runtime_seconds":invalid_value},
+                              quality={"timings":{"test_seconds":invalid_value}})
+            assert invalid["runtime_seconds"] is None and invalid["total_observed_seconds"] is None
+            json.dumps(invalid,allow_nan=False)
+        tiny_budget=summarize({"verification_budget_seconds":5e-324},workflow_started_at="2000-01-01T00:00:00Z")
+        assert tiny_budget["budget_exceeded"] is True and tiny_budget["budget_ratio"] is None
+        json.dumps(tiny_budget,allow_nan=False)
         print("AppLab pipeline metrics self-test PASS"); return 0
     if not a.plan or not a.output: raise SystemExit("--plan and --output are required")
     p=read_json(a.plan); q=read_json(a.quality); s=read_json(a.shadow); r=read_json(a.runtime_timing); e=read_json(a.execution_plan)
