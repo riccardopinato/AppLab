@@ -12,6 +12,19 @@ import re
 import sys
 
 VALID = {"PASS", "FAIL", "BLOCKED", "NOT_VERIFIED", "NOT_APPLICABLE"}
+# Mirror the existing Release Kit v1 applicability contract at Core 74280186.
+REQUIRED_GATES = frozenset((
+    "privacy_public", "privacy_in_app", "data_safety", "permission_disclosures",
+    "support_contact", "signed_release", "physical_qa", "store_listing",
+    "store_assets", "play_console",
+))
+CONDITIONAL_GATES = {
+    "account_deletion": "accounts", "ads_consent": "ads",
+    "billing_verification": "in_app_purchases", "fgs_declaration": "foreground_service",
+}
+FEATURES = ("accounts", "ads", "in_app_purchases", "cloud_sync",
+            "foreground_service", "sensitive_permissions")
+EXPECTED_GATES = REQUIRED_GATES | set(CONDITIONAL_GATES)
 SHA40 = re.compile(r"^[0-9a-f]{40}$")
 REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
@@ -33,10 +46,41 @@ def validate_catalog(catalog: dict) -> list:
             or catalog.get("authority") != "ADVISORY_CHECKLIST_ONLY"
             or not isinstance(controls, list) or len(controls) != 100):
         raise ValueError("Expected the canonical 100-control advisory catalog")
-    ids = [row.get("id") for row in controls if isinstance(row, dict)]
-    if len(ids) != 100 or len(set(ids)) != 100:
+    if any(not isinstance(row, dict) or any(
+            not isinstance(row.get(key), str) or not row[key].strip()
+            for key in ("id", "group", "title")) for row in controls):
+        raise ValueError("Malformed catalog control")
+    ids = [row["id"] for row in controls]
+    if len(set(ids)) != 100:
         raise ValueError("Invalid/duplicate catalog control IDs")
+    mapped = [row["manifest_gate"] for row in controls if row.get("manifest_gate") is not None]
+    if (any(not isinstance(gate, str) for gate in mapped)
+            or len(mapped) != len(EXPECTED_GATES) or set(mapped) != EXPECTED_GATES):
+        raise ValueError("Invalid/duplicate Release Kit gate mapping")
     return controls
+
+
+def validate_gate_applicability(gates: dict, capabilities: dict) -> dict:
+    """Check declared applicability only; never certify capability truth or PASS."""
+    if not isinstance(gates, dict) or set(gates) != EXPECTED_GATES:
+        raise ValueError("Missing or unknown Release Kit gate")
+    if (not isinstance(capabilities, dict) or set(capabilities) != set(FEATURES)
+            or any(type(capabilities.get(k)) is not bool for k in FEATURES)):
+        raise ValueError("Release Kit capabilities must contain all six boolean flags")
+    declared_na = {}
+    for name in sorted(EXPECTED_GATES):
+        gate = gates[name]
+        if not isinstance(gate, dict) or not isinstance(gate.get("status"), str) or gate["status"] not in VALID:
+            raise ValueError(f"Release Kit gate {name}: missing/malformed object or status")
+        feature = CONDITIONAL_GATES.get(name)
+        applies = feature is None or capabilities[feature] is True
+        if applies and gate["status"] == "NOT_APPLICABLE":
+            raise ValueError(f"Release Kit gate {name}: cannot be NOT_APPLICABLE")
+        if not applies:
+            if gate["status"] != "NOT_APPLICABLE":
+                raise ValueError(f"Release Kit gate {name}: NOT_APPLICABLE required when capabilities.{feature}=false")
+            declared_na[name] = feature
+    return declared_na
 
 
 def project(app: dict, base: Path, controls: list) -> dict:
@@ -94,27 +138,14 @@ def project(app: dict, base: Path, controls: list) -> dict:
         summary["verdict"] = "INVALID_SOURCE"
         summary["blockers"].append("Release Kit v1 identity or shape mismatch")
         return summary
-    # A malformed per-app manifest is isolated instead of aborting the dashboard.
-    # A declarative PASS is not trusted proof; reject malformed gate structures.
-    mapped_gate_names = {
-        row["manifest_gate"] for row in controls if row.get("manifest_gate")
-    }
-    for gate_name in sorted(mapped_gate_names):
-        gate = gates.get(gate_name)
-        if not isinstance(gate, dict):
-            summary["verdict"] = "INVALID_SOURCE"
-            summary["blockers"].append(f"Release Kit gate {gate_name}: missing/malformed object")
-            return summary
-        declared = gate.get("status")
-        if not isinstance(declared, str) or declared not in VALID:
-            summary["verdict"] = "INVALID_SOURCE"
-            summary["blockers"].append(f"Release Kit gate {gate_name}: invalid status")
-            return summary
-    for gate_name, gate in gates.items():
-        if not isinstance(gate, dict) or not isinstance(gate.get("status"), str) or gate["status"] not in VALID:
-            summary["verdict"] = "INVALID_SOURCE"
-            summary["blockers"].append(f"Release Kit gate {gate_name}: malformed value")
-            return summary
+    # Keep one invalid app isolated; a claimed N/A is only admissible for an
+    # explicitly false conditional capability, not an independently proven exemption.
+    try:
+        declared_na = validate_gate_applicability(gates, capabilities)
+    except ValueError as err:
+        summary["verdict"] = "INVALID_SOURCE"
+        summary["blockers"].append(str(err))
+        return summary
 
     summary["package_id"] = identity.get("application_id")
     for item in controls:
@@ -129,11 +160,15 @@ def project(app: dict, base: Path, controls: list) -> dict:
             "declared_status": declared if gate_name else None,
             "independently_verified": False,
         }
+        if gate_name in declared_na:
+            row["declared_applicability_basis"] = f"capabilities.{declared_na[gate_name]}=false"
         summary["controls"].append(row)
     summary["counts"] = dict(Counter({state: sum(x["status"] == state for x in summary["controls"]) for state in VALID}))
     summary["gates"] = {key: value.get("status", "NOT_VERIFIED") for key, value in gates.items() if isinstance(value, dict)}
     for key, state in summary["gates"].items():
-        if state not in {"PASS", "NOT_APPLICABLE"}:
+        if state == "PASS":
+            summary["blockers"].append(f"Release Kit gate {key}: NOT_VERIFIED (declared PASS is not independent evidence)")
+        elif state != "NOT_APPLICABLE":
             summary["blockers"].append(f"Release Kit gate {key}: {state}")
     # Deliberately never promote a manifest-only projection to Store Ready.
     summary["verdict"] = "FAIL" if any(x["status"] == "FAIL" for x in summary["controls"]) else "NOT_STORE_READY"

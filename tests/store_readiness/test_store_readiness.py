@@ -14,15 +14,19 @@ class ReadinessProjectionTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
+        gate_names = ["privacy_public", *sorted(sr.EXPECTED_GATES - {"privacy_public"})]
         self.catalog = {"schema_version": 1, "authority": "ADVISORY_CHECKLIST_ONLY",
                         "controls": [{"id": f"TST-{i:02}", "group": "TEST",
                                       "title": f"Control {i}",
-                                      **({"manifest_gate": "privacy_public"} if i == 1 else {})}
+                                      **({"manifest_gate": gate_names[i - 1]} if i <= len(gate_names) else {})}
                                      for i in range(1, 101)]}
         self.manifest = {"release_kit_version": 1,
                          "app": {"repository": "test/Battery", "application_id": "test.battery"},
-                         "capabilities": {"accounts": False},
-                         "gates": {"privacy_public": {"status": "PASS", "evidence": ["claimed"]}}}
+                         "capabilities": {"accounts": False, "ads": True, "in_app_purchases": True,
+                                          "cloud_sync": False, "foreground_service": True, "sensitive_permissions": True},
+                         "gates": {gate: {"status": "NOT_APPLICABLE" if gate == "account_deletion" else "NOT_VERIFIED",
+                                          "evidence": []} for gate in gate_names}}
+        self.manifest["gates"]["privacy_public"] = {"status": "PASS", "evidence": ["claimed"]}
         self.raw = json.dumps(self.manifest).encode()
         (self.root / "manifest.json").write_bytes(self.raw)
         self.record = {"name": "Battery", "repository": "test/Battery",
