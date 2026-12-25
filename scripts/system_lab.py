@@ -118,7 +118,15 @@ def load_config(path: Path | None) -> dict[str, Any]:
 
 def pid_of(package_id: str) -> str:
     result = run("adb", "shell", "pidof", package_id)
-    return result.stdout.strip().split()[0] if result.stdout.strip() else ""
+    output = result.stdout.strip()
+    # pidof returns 1 without output when the process is absent. Any other
+    # failed or malformed observation is infrastructure uncertainty: run()
+    # combines stderr with stdout, so a diagnostic is not a process ID.
+    if result.returncode == 1 and not output:
+        return ""
+    if result.returncode != 0 or not re.fullmatch(r"[1-9][0-9]*(?:\s+[1-9][0-9]*)*", output):
+        raise RuntimeError(f"ADB PID probe unavailable (exit {result.returncode})")
+    return output.split()[0]
 
 
 def wait_for_pid(package_id: str, timeout: float = 30.0) -> str:
@@ -286,9 +294,26 @@ def exercise_process_restart(
     findings: list[Finding],
 ) -> dict[str, Any]:
     before = pid_of(package_id)
-    run("adb", "shell", "am", "force-stop", package_id)
+    stop = run("adb", "shell", "am", "force-stop", package_id)
+    if stop.returncode != 0:
+        raise RuntimeError(f"ADB force-stop unavailable (exit {stop.returncode})")
     time.sleep(0.5)
     after_stop = pid_of(package_id)
+    if after_stop:
+        findings.append(
+            Finding(
+                "error",
+                "restart_failed",
+                "Application process is still running after force-stop.",
+                {"pid_after_force_stop": after_stop},
+            )
+        )
+        return {
+            "pid_before": before,
+            "pid_after_force_stop": after_stop,
+            "pid_after_restart": "",
+            "restart_success": False,
+        }
     restarted = relaunch(package_id)
 
     if not restarted:
@@ -562,6 +587,101 @@ def self_test() -> None:
         pass
     else:
         raise AssertionError("invalid permission must fail")
+
+    # Exercise the actual PID seam; adb stderr is merged into stdout by run().
+    from unittest.mock import patch
+
+    for returncode, output, expected in (
+        (0, "421\n", "421"),
+        (0, "421 422\n", "421"),
+        (1, "", ""),
+        (1, " \n", ""),
+    ):
+        result = subprocess.CompletedProcess([], returncode, stdout=output)
+        with patch(__name__ + ".run", return_value=result):
+            assert pid_of("com.example.app") == expected
+
+    for returncode, output in (
+        (1, "adb: device offline\n"),
+        (1, "error: no devices/emulators found\n"),
+        (1, "421\n"),
+        (0, "421\nadb: device offline\n"),
+        (0, "0\n"),
+        (0, "-421\n"),
+        (0, ""),
+        (2, ""),
+        (0, "１２３\n"),
+    ):
+        result = subprocess.CompletedProcess([], returncode, stdout=output)
+        with patch(__name__ + ".run", return_value=result):
+            try:
+                pid_of("com.example.app")
+            except RuntimeError:
+                pass
+            else:
+                raise AssertionError("indeterminate PID probe must fail closed")
+
+    # A transport error during force-stop cannot be counted as restart evidence.
+    with patch(__name__ + ".run", side_effect=[
+        subprocess.CompletedProcess([], 0, stdout="421\n"),
+        subprocess.CompletedProcess([], 0, stdout=""),
+        subprocess.CompletedProcess([], 1, stdout="adb: device offline\n"),
+    ]), patch(__name__ + ".time.sleep"), patch(__name__ + ".relaunch") as launch:
+        try:
+            exercise_process_restart("com.example.app", [])
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("restart probe must fail closed")
+        launch.assert_not_called()
+
+    # A nonzero force-stop is not evidence that the old process stopped.
+    with patch(__name__ + ".run", side_effect=[
+        subprocess.CompletedProcess([], 0, stdout="421\n"),
+        subprocess.CompletedProcess([], 1, stdout="adb: device offline\n"),
+        subprocess.CompletedProcess([], 1, stdout=""),
+    ]), patch(__name__ + ".time.sleep"), patch(__name__ + ".relaunch", return_value="422") as launch:
+        try:
+            exercise_process_restart("com.example.app", [])
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("failed force-stop must fail closed")
+        launch.assert_not_called()
+
+    # A successful command can still leave the process running. Treat that
+    # observation as failure instead of counting the old PID as a restart.
+    findings: list[Finding] = []
+    with patch(__name__ + ".run", side_effect=[
+        subprocess.CompletedProcess([], 0, stdout="421\n"),
+        subprocess.CompletedProcess([], 0, stdout=""),
+        subprocess.CompletedProcess([], 0, stdout="421\n"),
+    ]), patch(__name__ + ".time.sleep"), patch(__name__ + ".relaunch", return_value="421") as launch:
+        restart = exercise_process_restart("com.example.app", findings)
+        assert not restart["restart_success"], "surviving process is not restart evidence"
+        assert restart["pid_after_force_stop"] == "421"
+        assert restart["pid_after_restart"] == ""
+        assert any(item.severity == "error" and item.code == "restart_failed" for item in findings)
+        launch.assert_not_called()
+
+    # Preserve the actual stopped -> relaunched success path and existing
+    # structured restart-failure semantics when no new PID is observed.
+    for new_pid in ("422", ""):
+        findings = []
+        with patch(__name__ + ".run", side_effect=[
+            subprocess.CompletedProcess([], 0, stdout="421\n"),
+            subprocess.CompletedProcess([], 0, stdout=""),
+            subprocess.CompletedProcess([], 1, stdout=""),
+        ]), patch(__name__ + ".time.sleep"), patch(__name__ + ".relaunch", return_value=new_pid) as launch:
+            restart = exercise_process_restart("com.example.app", findings)
+            assert restart == {
+                "pid_before": "421",
+                "pid_after_force_stop": "",
+                "pid_after_restart": new_pid,
+                "restart_success": bool(new_pid),
+            }
+            assert bool(findings) == (not new_pid)
+            launch.assert_called_once_with("com.example.app")
 
     print("AppLab System UI Lab self-test PASS")
 
