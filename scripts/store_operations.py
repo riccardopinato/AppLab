@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import sys
 
-from store_readiness import git_blob_sha, validate_catalog
+from store_readiness import git_blob_sha, validate_catalog, validate_gate_applicability
 
 SHA = re.compile(r"^[0-9a-f]{40}$")
 VALID = {"PASS", "FAIL", "BLOCKED", "NOT_VERIFIED", "NOT_APPLICABLE"}
@@ -108,6 +108,10 @@ def build(root: Path) -> dict:
                 or not isinstance(gates, dict) or set(gates) != set(GATE_ACTIONS)
                 or not isinstance(caps, dict)):
             raise HandoffError("Snapshot integrity/shape mismatch: " + repo)
+        try:
+            declared_na = validate_gate_applicability(gates, caps)
+        except ValueError as err:
+            raise HandoffError(f"Invalid declared applicability: {repo}: {err}") from err
         if (report.get("source_sha") != source_sha
                 or report.get("manifest_git_blob_sha") != manifest_blob
                 or report.get("verdict") != "NOT_STORE_READY"
@@ -136,9 +140,11 @@ def build(root: Path) -> dict:
             claimed = gates_from_source[gate] if gate else None
             expected = (claimed if claimed in {"FAIL", "BLOCKED", "NOT_APPLICABLE"}
                         else "NOT_VERIFIED")
+            basis = f"capabilities.{declared_na[gate]}=false" if gate in declared_na else None
             if (control.get("declared_status") != claimed
                     or control.get("status") != expected
-                    or control.get("independently_verified") is not False):
+                    or control.get("independently_verified") is not False
+                    or ("declared_applicability_basis" in control and control["declared_applicability_basis"] != basis)):
                 raise HandoffError("Untrusted control state: " + repo)
         tasks = {"engineering": ["Verificare targetSdk >= 36 per nuove app e aggiornamenti Android smartphone da agosto 2026; controllare merged manifest e requisiti Play correnti."], "device": list(COMMON_DEVICE), "owner": list(OWNER_CHOICES)}
         gate_states = {}
