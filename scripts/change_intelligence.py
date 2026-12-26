@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 SCHEMA_VERSION = 1
-ENGINE_VERSION = "2.4.0"
+ENGINE_VERSION = "2.4.1"
 
 
 def read_json(path: Path) -> dict[str, Any]:
@@ -151,6 +151,24 @@ def build_diff(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
         finding_view(before_findings[key]) for key in resolved_finding_ids
     ]
 
+    # Finding identities deliberately omit severity. A persistent finding may
+    # become more urgent even if neither its ID nor product surface changed.
+    severity_changed = [
+        {"id": key, "before": finding_view(before_findings[key]),
+         "after": finding_view(after_findings[key])}
+        for key in persistent_finding_ids
+        if before_findings[key].get("severity") != after_findings[key].get("severity")
+    ]
+    severity_rank = {"INFO": 0, "REVIEW": 1, "HIGH_REVIEW": 2}
+    escalated = [
+        row for row in severity_changed
+        if row["after"]["severity"] in {"REVIEW", "HIGH_REVIEW"}
+        and severity_rank[row["after"]["severity"]]
+            > severity_rank.get(row["before"]["severity"], -1)
+    ]
+    escalated_high = sum(row["after"]["severity"] == "HIGH_REVIEW" for row in escalated)
+    escalated_review = sum(row["after"]["severity"] == "REVIEW" for row in escalated)
+
     new_high = sum(
         1 for row in new_findings if row.get("severity") == "HIGH_REVIEW"
     )
@@ -172,11 +190,12 @@ def build_diff(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
             surfaces_removed,
             new_findings,
             resolved_findings,
+            severity_changed,
         )
     )
-    if new_high:
+    if new_high or escalated_high:
         review_state = "HIGH_REVIEW"
-    elif new_review:
+    elif new_review or escalated_review:
         review_state = "REVIEW"
     elif changed:
         review_state = "CHANGED"
@@ -222,6 +241,7 @@ def build_diff(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
             "new_findings": new_findings,
             "resolved_findings": resolved_findings,
             "persistent_finding_ids": persistent_finding_ids,
+            "persistent_severity_changes": severity_changed,
         },
         "summary": {
             "feature_truth_changes": len(truth_changed),
@@ -236,6 +256,9 @@ def build_diff(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
             "new_review": new_review,
             "resolved_findings": len(resolved_findings),
             "persistent_findings": len(persistent_finding_ids),
+            "persistent_severity_changes": len(severity_changed),
+            "escalated_high_review": escalated_high,
+            "escalated_review": escalated_review,
         },
         "guardrails": {
             "advisory_only": True,
@@ -269,6 +292,7 @@ def markdown(report: dict[str, Any]) -> str:
         f"- Surfaces + / -: **{summary.get('surfaces_added', 0)} / {summary.get('surfaces_removed', 0)}**",
         f"- New findings: **{summary.get('new_findings', 0)}**",
         f"- Resolved findings: **{summary.get('resolved_findings', 0)}**",
+        f"- Persistent severity changes: **{summary.get('persistent_severity_changes', 0)}**",
         "",
     ]
 
@@ -303,6 +327,15 @@ def markdown(report: dict[str, Any]) -> str:
                     f"- **{row.get('severity', '')} / {row.get('domain', '')} / "
                     f"{row.get('kind', '')}**{subject}"
                 )
+        lines.append("")
+
+    severity_changes = consistency.get("persistent_severity_changes", [])
+    if isinstance(severity_changes, list) and severity_changes:
+        lines.extend(["## Persistent Finding Severity Changes", ""])
+        for row in severity_changes[:30]:
+            lines.append(
+                f"- **{row['id']}**: {row['before']['severity']} → {row['after']['severity']}"
+            )
         lines.append("")
 
     resolved = (
@@ -410,6 +443,29 @@ def self_test() -> None:
     assert report["summary"]["surfaces_added"] == 1
     assert report["summary"]["new_findings"] == 1
     assert report["summary"]["resolved_findings"] == 1
+
+    def severity_snapshot(severity: str) -> dict[str, Any]:
+        return {"product_consistency": {"findings": [
+            {"id": "persistent", "severity": severity, "subject": "existing concern"}
+        ]}}
+
+    for before, after, expect, high, review in (
+        ("REVIEW", "HIGH_REVIEW", "HIGH_REVIEW", 1, 0),
+        ("INFO", "REVIEW", "REVIEW", 0, 1),
+        ("HIGH_REVIEW", "REVIEW", "CHANGED", 0, 0),
+        ("REVIEW", "REVIEW", "NO_MATERIAL_CHANGE", 0, 0),
+    ):
+        delta = build_diff(severity_snapshot(before), severity_snapshot(after))
+        assert delta["review_state"] == expect
+        assert delta["summary"]["new_findings"] == 0
+        assert delta["summary"]["resolved_findings"] == 0
+        assert delta["summary"]["persistent_findings"] == 1
+        assert delta["summary"]["escalated_high_review"] == high
+        assert delta["summary"]["escalated_review"] == review
+        assert delta["guardrails"]["advisory_only"] is True
+        assert delta["guardrails"]["no_runtime_verdict_override"] is True
+        if before != after:
+            assert f"{before} → {after}" in markdown(delta)
 
     with tempfile.TemporaryDirectory() as raw:
         out = Path(raw)
